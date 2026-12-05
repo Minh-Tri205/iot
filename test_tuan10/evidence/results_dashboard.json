@@ -1,0 +1,152 @@
+[
+ {
+  "code": "H1",
+  "name": "Header: ESP32 Online, MQTT đã kết nối",
+  "ok": true,
+  "detail": "MQTT BROKER Đã kết nối / ESP32 Online"
+ },
+ {
+  "code": "S1",
+  "name": "Nhiệt độ 36°C, độ ẩm 40% → hệ thống phun",
+  "ok": true,
+  "detail": "Pump KPI = ĐANG CHẠY sau 1.5 s; Temperature: TEMPERATURE Nhiệt độ 30,0°C 0–50 °C Bình thường"
+ },
+ {
+  "code": "S2",
+  "name": "Có mưa → hệ thống dừng phun",
+  "ok": true,
+  "detail": "Rain = CÓ MƯA, Pump = ĐANG TẮT sau 3.1 s; R2: Đang mưa – khóa phun"
+ },
+ {
+  "code": "S3",
+  "name": "Bồn dưới 10 % → khóa bơm",
+  "ok": true,
+  "detail": "Cảnh báo: Bồn cạn; Pump: PUMP STATUS Bơm phun sương ĐANG TẮT dừng an toàn (R4) Đang khóa (R4); nút Bật bơm/Bật phun bị khóa: True; Water level: WATER LEVEL Mực nước bồn 6% Bồn cạn – khóa bơm"
+ },
+ {
+  "code": "C7",
+  "name": "ACK từ chối hiển thị (R4: bồn cạn)",
+  "ok": true,
+  "detail": "✕ ESP32 từ chối [R4] Bồn cạn hoặc cảm biến mực nước lỗi – không bật phun Phun = ON · Telegram · 7 ms · 13:27:38"
+ },
+ {
+  "code": "S4",
+  "name": "Bồn dưới 30 % → mở van cấp",
+  "ok": true,
+  "detail": "Valve = ĐANG MỞ; WATER LEVEL Mực nước bồn 6% Bồn cạn – khóa bơm"
+ },
+ {
+  "code": "S5",
+  "name": "Bồn đạt 90 % → đóng van cấp",
+  "ok": true,
+  "detail": "Valve = ĐANG ĐÓNG sau 52 s; WATER LEVEL Mực nước bồn 95% Sắp tràn"
+ },
+ {
+  "code": "S6",
+  "name": "ESP32 mất kết nối → Offline + cảnh báo",
+  "ok": true,
+  "detail": "Header ESP32 = Offline sau 0.8 s, banner đỏ: True, cảnh báo DEVICE_OFFLINE: True, nút bị khóa: True"
+ },
+ {
+  "code": "S6b",
+  "name": "ESP32 kết nối lại → Online",
+  "ok": true,
+  "detail": "ESP32 Online"
+ },
+ {
+  "code": "C1",
+  "name": "Bật bơm (có xác nhận) → ACK",
+  "ok": true,
+  "detail": "hộp xác nhận: có; ACK: ✓ ESP32 đã thực hiện Bơm ON, tự tắt sau 60s (tự về AUTO sau 120s) Bơm = ON · Dashboard · 6 ms · 13:29:02"
+ },
+ {
+  "code": "C2",
+  "name": "Tắt bơm → ACK",
+  "ok": true,
+  "detail": "hộp xác nhận: không; ACK: ✓ ESP32 đã thực hiện Bơm OFF (tự về AUTO sau 120s) Bơm = OFF · Dashboard · 10 ms · 13:29:05"
+ },
+ {
+  "code": "C3",
+  "name": "Mở van cấp (có xác nhận) → ACK",
+  "ok": true,
+  "detail": "hộp xác nhận: có; ACK: ✓ ESP32 đã thực hiện Van cấp ON (tự về AUTO sau 120s) Van cấp = ON · Dashboard · 53 ms · 13:29:07"
+ },
+ {
+  "code": "C3b",
+  "name": "Đóng van cấp → ACK",
+  "ok": true,
+  "detail": "hộp xác nhận: không; ACK: ✓ ESP32 đã thực hiện Van cấp OFF (tự về AUTO sau 120s) Van cấp = OFF · Dashboard · 47 ms · 13:29:09"
+ },
+ {
+  "code": "C4",
+  "name": "Bật phun (có xác nhận) → ACK",
+  "ok": true,
+  "detail": "hộp xác nhận: có; ACK: ✓ ESP32 đã thực hiện Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) Phun = ON · Dashboard · 48 ms · 13:29:11"
+ },
+ {
+  "code": "C4b",
+  "name": "Tắt phun → ACK",
+  "ok": true,
+  "detail": "hộp xác nhận: không; ACK: ✓ ESP32 đã thực hiện Dừng phun (bơm OFF) (tự về AUTO sau 120s) Phun = OFF · Dashboard · 8 ms · 13:29:13"
+ },
+ {
+  "code": "C5",
+  "name": "Chuyển AUTO (có xác nhận) → ACK",
+  "ok": true,
+  "detail": "hộp xác nhận: có; ACK: ✓ ESP32 đã thực hiện Chế độ AUTO (bắt đầu từ IDLE) Chế độ = AUTO · Dashboard · 4 ms · 13:29:15"
+ },
+ {
+  "code": "C6",
+  "name": "Bấm Hủy trong hộp xác nhận → không gửi lệnh",
+  "ok": true,
+  "detail": "số lệnh đã gửi trước/sau: 8/8"
+ },
+ {
+  "code": "L1",
+  "name": "Event Log lọc theo mức độ WARNING",
+  "ok": true,
+  "detail": "4 dòng, tất cả WARNING"
+ },
+ {
+  "code": "L2",
+  "name": "Event Log có thời gian, loại, nội dung, mức độ",
+  "ok": true,
+  "detail": "36 dòng"
+ },
+ {
+  "code": "G1",
+  "name": "Biểu đồ nhiệt độ / độ ẩm / mực nước vẽ từ số liệu thật",
+  "ok": true,
+  "detail": "3 đoạn đường"
+ },
+ {
+  "code": "G2",
+  "name": "Rê chuột trên biểu đồ hiện giá trị theo thời gian",
+  "ok": true,
+  "detail": "tooltip hiện"
+ },
+ {
+  "code": "J1",
+  "name": "Không có lỗi JavaScript trên trình duyệt",
+  "ok": true,
+  "detail": "không có lỗi"
+ },
+ {
+  "code": "RW1920",
+  "name": "Bố cục 1920px không tràn ngang",
+  "ok": true,
+  "detail": "scrollWidth ≤ viewport"
+ },
+ {
+  "code": "RW1024",
+  "name": "Bố cục 1024px không tràn ngang",
+  "ok": true,
+  "detail": "scrollWidth ≤ viewport"
+ },
+ {
+  "code": "RW768",
+  "name": "Bố cục 768px không tràn ngang",
+  "ok": true,
+  "detail": "scrollWidth ≤ viewport"
+ }
+]

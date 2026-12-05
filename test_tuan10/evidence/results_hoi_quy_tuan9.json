@@ -1,0 +1,38 @@
+[
+ {
+  "id": "I9",
+  "group": "Cảnh báo xảy ra lúc ESP32 mất mạng",
+  "steps": "net0 → kéo HC-SR04 95 cm (bồn cạn) → net1",
+  "expect": "Sau khi có mạng lại Node-RED có cảnh báo TANK_DRY, Telegram nhận tin BỒN CẠN",
+  "ok": true,
+  "actual": "sau khi có mạng lại: TANK_DRY có trên Node-RED (2 s), Telegram: Bồn cạn – đang hiệu lực trên ESP32 (đối chiếu trạng thái, có thể đã xảy ra lúc mất kết nối",
+  "scenario": "W9"
+ },
+ {
+  "id": "I10",
+  "group": "Cảnh báo hết lúc ESP32 mất mạng",
+  "steps": "Bồn cạn (có cảnh báo) → net0 → kéo về 40 cm → net1",
+  "expect": "Sau khi có mạng lại Node-RED xóa TANK_DRY, Telegram nhận ✅ Hết cảnh báo",
+  "ok": true,
+  "actual": "TANK_DRY đã xóa sau 2 s; Telegram: ✅ <b>Hết cảnh báo bồn cạn</b>\nHết bồn cạn (đối chiếu trạng thái ESP32)",
+  "scenario": "W9"
+ },
+ {
+  "id": "I11",
+  "group": "Node-RED khởi động lại khi có cảnh báo",
+  "steps": "Bồn cạn (có cảnh báo) → tắt và chạy lại Node-RED",
+  "expect": "Sau khởi động lại vẫn có cảnh báo TANK_DRY (Dashboard, /canhbao, R13 nhắc lại)",
+  "ok": true,
+  "actual": "sau khởi động lại 4 s: cảnh báo đang hiệu lực ['TANK_DRY']",
+  "scenario": "W9"
+ },
+ {
+  "id": "I12",
+  "group": "Cảnh báo không bị ghi trùng khi đang online",
+  "steps": "Đang phun (36 °C / 40 %) → kéo HC-SR04 95 cm → về 40 cm",
+  "expect": "Nhật ký Node-RED có đúng 1 ALERT và 1 ALERT_CLEAR TANK_DRY, Telegram 1 tin BỒN CẠN (đối chiếu không ghi trùng)",
+  "ok": true,
+  "actual": "nhật ký: ALERT TANK_DRY ×1, ALERT_CLEAR ×1; Telegram BỒN CẠN ×1",
+  "scenario": "W9"
+ }
+]
