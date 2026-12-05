@@ -1,0 +1,37 @@
+--- 21:53:17 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 21:53:17
+
+--- 21:53:31 → chat 111111111
+🚰 <b>NGHI RÒ RỈ NƯỚC</b>
+Nghi rò rỉ: bồn giảm 68.7% trong 60s khi bơm và van cấp đều tắt
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 6 %
+👉 Kiểm tra đường ống, bộ lọc và van cấp V2. Bơm và van cấp đang tắt mà mực nước vẫn giảm.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 21:53:31
+
+--- 21:53:31 → chat 111111111
+🪣 <b>BỒN CẠN – BƠM ĐÃ BỊ KHÓA</b>
+Bồn cạn – khóa bơm
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 6 %
+👉 Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 21:53:31
+
+--- 21:53:34 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 21:53:34
+
+--- 21:53:35 → chat 111111111
+🪣 <b>BỒN CẠN – BƠM ĐÃ BỊ KHÓA</b>
+Bồn cạn – đang hiệu lực trên ESP32 (đối chiếu trạng thái, có thể đã xảy ra lúc mất kết nối)
+
+Số đo gần nhất: 🌡 — °C · 💧 — % · 🛢 bồn — %
+👉 Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 21:53:35
+

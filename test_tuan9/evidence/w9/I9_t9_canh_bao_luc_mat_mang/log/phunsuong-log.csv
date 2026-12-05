@@ -1,0 +1,7 @@
+﻿"Thời gian","Loại","Mã","Mức","Nguồn","Nội dung"
+"2026-11-21 21:52:51","ALERT_CLEAR","DEVICE_OFFLINE","info","device","Thiết bị online"
+"2026-11-21 21:52:51","NET","MQTT_CONNECTED","info","device","Kết nối MQTT, số lần kết nối lại: 0"
+"2026-11-21 21:53:04","ALERT","DEVICE_OFFLINE","critical","device","Thiết bị offline (Last Will từ broker)"
+"2026-11-21 21:53:10","ALERT_CLEAR","DEVICE_OFFLINE","info","device","Thiết bị online"
+"2026-11-21 21:53:10","NET","MQTT_RECONNECTED","info","device","Kết nối MQTT, số lần kết nối lại: 1"
+"2026-11-21 21:53:12","ALERT","TANK_DRY","critical","device","Bồn cạn – đang hiệu lực trên ESP32 (đối chiếu trạng thái, có thể đã xảy ra lúc mất kết nối)"

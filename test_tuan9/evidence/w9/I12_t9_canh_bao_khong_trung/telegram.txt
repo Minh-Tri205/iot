@@ -1,0 +1,19 @@
+--- 21:53:51 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 21:53:51
+
+--- 21:54:09 → chat 111111111
+🪣 <b>BỒN CẠN – BƠM ĐÃ BỊ KHÓA</b>
+Bồn cạn – khóa bơm
+
+Số đo gần nhất: 🌡 36,0 °C · 💧 40 % · 🛢 bồn 6 %
+👉 Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 21:54:09
+
+--- 21:54:19 → chat 111111111
+✅ <b>Hết cảnh báo bồn cạn</b>
+Bồn đã có nước trở lại
+🕒 2026-11-21 21:54:19
+

@@ -1,0 +1,70 @@
+{
+ "uplink_dashboard_ms": 863,
+ "uplink_alert_telegram_ms": 117,
+ "downlink_telegram_relay": {
+  "n": 20,
+  "min": 76,
+  "p50": 128,
+  "p95": 191,
+  "max": 191,
+  "avg": 128
+ },
+ "downlink_telegram_reply": {
+  "n": 20,
+  "min": 180,
+  "p50": 275,
+  "p95": 376,
+  "max": 376,
+  "avg": 277
+ },
+ "downlink_dashboard_relay": {
+  "n": 12,
+  "min": 115,
+  "p50": 201,
+  "p95": 220,
+  "max": 220,
+  "avg": 180
+ },
+ "downlink_dashboard_toast": {
+  "n": 12,
+  "min": 376,
+  "p50": 975,
+  "p95": 1017,
+  "max": 1017,
+  "avg": 704
+ },
+ "broker_recover_s": 8,
+ "soak": {
+  "minutes": 20,
+  "link": {
+   "rx": 431,
+   "lost": 4,
+   "lossPct": 0.9,
+   "dup": 0,
+   "reboots": 0,
+   "lastSeq": 435
+  },
+  "cmd": {
+   "sent": 12,
+   "ok": 12,
+   "rejected": 0,
+   "timeout": 0,
+   "blocked": 0,
+   "late": 0
+  },
+  "rtt": {
+   "n": 29,
+   "last": 288,
+   "avg": 248,
+   "p50": 248,
+   "p95": 307,
+   "max": 316,
+   "sent": 40,
+   "lost": 0
+  },
+  "tg_cmds": 12,
+  "tg_ok": 12,
+  "nodered_errors": 0,
+  "reboots": 0
+ }
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "time": "2026-11-21 21:53:51",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:53:51",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:54:07",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s)"
+ },
+ {
+  "time": "2026-11-21 21:54:09",
+  "type": "ALERT",
+  "code": "TANK_DRY",
+  "level": "critical",
+  "source": "device",
+  "msg": "Bồn cạn – khóa bơm"
+ },
+ {
+  "time": "2026-11-21 21:54:09",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[R3] Mực nước thấp -> mở van cấp"
+ },
+ {
+  "time": "2026-11-21 21:54:09",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "critical",
+  "source": "device",
+  "msg": "SPRAYING -> FAULT (bồn cạn)"
+ },
+ {
+  "time": "2026-11-21 21:54:19",
+  "type": "ALERT_CLEAR",
+  "code": "TANK_DRY",
+  "level": "info",
+  "source": "device",
+  "msg": "Bồn đã có nước trở lại"
+ },
+ {
+  "time": "2026-11-21 21:54:19",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "FAULT -> IDLE (hết lỗi)"
+ },
+ {
+  "time": "2026-11-21 21:54:21",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)"
+ }
+]

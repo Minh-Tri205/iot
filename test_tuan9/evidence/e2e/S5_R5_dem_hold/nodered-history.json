@@ -1,0 +1,93 @@
+[
+ {
+  "time": "2026-11-21 21:44:34",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:44:34",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:44:46",
+  "type": "RULE",
+  "code": "SCHEDULE_NIGHT",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Ngoài giờ hoạt động: tắt phun, thiết bị chuyển MANUAL"
+ },
+ {
+  "time": "2026-11-21 21:44:46",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "R5",
+  "msg": "Gửi lệnh spray=off (giữ MANUAL)"
+ },
+ {
+  "time": "2026-11-21 21:44:46",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "R5",
+  "msg": "OK: Dừng phun (bơm OFF) (giữ MANUAL) (độ trễ 6 ms)",
+  "latencyMs": 6
+ },
+ {
+  "time": "2026-11-21 21:44:46",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=on (giữ MANUAL) (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:44:46",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (giữ MANUAL) (độ trễ 4 ms)",
+  "latencyMs": 4
+ },
+ {
+  "time": "2026-11-21 21:45:48",
+  "type": "RULE",
+  "code": "MANUAL_SPRAY_TIMEOUT",
+  "level": "warning",
+  "source": "device",
+  "msg": "[R11] Bơm chạy ở chế độ tay quá 60s -> tự tắt"
+ },
+ {
+  "time": "2026-11-21 21:46:58",
+  "type": "RULE",
+  "code": "SCHEDULE_DAY",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Vào giờ hoạt động (0h): bật chế độ AUTO"
+ },
+ {
+  "time": "2026-11-21 21:46:58",
+  "type": "CMD",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "R5",
+  "msg": "Gửi lệnh mode=auto"
+ },
+ {
+  "time": "2026-11-21 21:46:58",
+  "type": "ACK",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "R5",
+  "msg": "OK: Chế độ AUTO (bắt đầu từ IDLE) (độ trễ 6 ms)",
+  "latencyMs": 6
+ }
+]

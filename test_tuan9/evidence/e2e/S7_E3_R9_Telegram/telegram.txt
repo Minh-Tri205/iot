@@ -1,0 +1,64 @@
+--- 21:47:14 → chat 111111111
+<b>🌿 Bot dàn phun sương – đề tài 26</b>
+/trangthai – xem nhiệt độ, độ ẩm, mức nước, bơm
+/phun_bat – bật phun (chuyển sang điều khiển tay)
+/phun_tat – tắt phun
+/tudong – chế độ tự động (AUTO)
+/dieukhientay – chế độ điều khiển tay (MANUAL)
+/capnuoc_mo – mở van cấp nước vào bồn
+/capnuoc_dong – đóng van cấp
+/canhbao – các cảnh báo đang có
+/xacnhan – đã biết các cảnh báo, dừng nhắc lại
+/mokhoacap – mở khóa châm bồn sau khi đã kiểm tra nguồn nước
+/baocao – báo cáo hôm nay (phun, nhiệt độ, cảnh báo)
+/ketnoi – sức khỏe kết nối ESP32 ↔ broker ↔ Node-RED
+/id – xem chat ID của bạn
+
+--- 21:47:15 → chat 999999999
+⛔ Chat này chưa được phép điều khiển dàn phun sương.
+Gửi /id để lấy chat ID rồi nhờ nhóm thêm vào danh sách.
+
+--- 21:47:18 → chat 111111111
+🌧 <b>CÓ MƯA – ĐÃ DỪNG PHUN</b>
+Có mưa – dừng phun
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 75 %
+👉 Hệ thống tự khóa phun đến khi tạnh và hết thời gian chờ.
+🕒 2026-11-21 21:47:18
+
+--- 21:47:46 → chat 111111111
+🛠 <b>CẢM BIẾN MƯA BÁO LỆCH</b>
+Cảm biến mưa DO và AO báo trái nhau – tạm coi là có mưa
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 75 %
+👉 Ngõ DO và AO báo trái nhau. Lau tấm cảm biến, chỉnh biến trở module. Tạm thời hệ thống coi như có mưa (không phun).
+🕒 2026-11-21 21:47:46
+
+--- 21:47:48 → chat 111111111
+✅ <b>Hết cảnh báo cảm biến mưa lệch</b>
+Cảm biến mưa DO và AO khớp trở lại
+🕒 2026-11-21 21:47:48
+
+--- 21:47:50 → chat 111111111
+✅ <b>Hết cảnh báo mưa</b>
+Tạnh mưa
+🕒 2026-11-21 21:47:50
+
+--- 21:48:25 → chat 111111111
+<b>📊 Trạng thái dàn phun sương</b>
+Thiết bị: 🟢 online · Chế độ: <b>AUTO</b>
+Trạng thái: Đang phun
+🌡 Nhiệt độ: <b>28,0 °C</b> · 💧 Độ ẩm: <b>45 %</b>
+🛢 Mức nước bồn: <b>75 %</b>
+🌧 Mưa: không
+⚙️ Bơm: <b>BẬT</b> · Van cấp: <b>MỞ</b>
+💦 Mức phun: <b>1</b> (phun 15 s / nghỉ 20 s) – R10 hạ mức do bồn thấp
+
+--- 21:49:12 → chat 111111111
+🚱 <b>MỞ VAN CẤP MÀ BỒN KHÔNG LÊN NƯỚC</b>
+Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại
+
+Số đo gần nhất: 🌡 39,0 °C · 💧 40 % · 🛢 bồn 75 %
+👉 Kiểm tra nước máy, khóa tổng và van cấp V2. ESP32 đã đóng van và sẽ tự thử lại.
+🕒 2026-11-21 21:49:12
+

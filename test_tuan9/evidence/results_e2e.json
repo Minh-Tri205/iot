@@ -1,0 +1,299 @@
+[
+ {
+  "id": "E2a",
+  "group": "E2 Van cấp kẹt mở",
+  "steps": "Bơm + van cấp tắt, kéo HC-SR04 40 → 36 cm (75 → 80 %)",
+  "expect": "Node-RED báo VALVE_STUCK (critical) trong ≤ 15 s; Telegram nhận tin 🚨 NGHI VAN CẤP KẸT MỞ",
+  "ok": true,
+  "actual": "21:41:43 Nghi van cấp kẹt mở: bồn tăng 5.0% trong 60s khi van cấp đã đóng và bơm tắt | Telegram: 🚨 NGHI VAN CẤP KẸT MỞ ⏎ Nghi van cấp kẹt mở: bồn tăng 5.0% trong 60s khi van cấp đã đóng và bơm tắt ⏎  ⏎ Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 80 % ⏎ 👉 Van…",
+  "scenario": "S1"
+ },
+ {
+  "id": "E2b",
+  "group": "E2 Van cấp kẹt mở",
+  "steps": "Giữ nguyên 36 cm khoảng 1 phút",
+  "expect": "ALERT_CLEAR VALVE_STUCK; Telegram ✅ Hết cảnh báo van cấp kẹt mở",
+  "ok": true,
+  "actual": "sau 55s: Mực nước không còn tăng khi van cấp đóng | ✅ Hết cảnh báo van cấp kẹt mở ⏎ Mực nước không còn tăng khi van cấp đóng ⏎ 🕒 2026-11-21 21:42:38",
+  "scenario": "S1"
+ },
+ {
+  "id": "E2c",
+  "group": "E2 Van cấp kẹt mở",
+  "steps": "HC-SR04 80 cm (25 %), nước vào đều khi van cấp MỞ cho đến khi đầy",
+  "expect": "Không báo nhầm VALVE_STUCK (van đang mở thì mực tăng là bình thường); R3 đóng van ở 90 %",
+  "ok": true,
+  "actual": "[R3] Bồn đầy -> đóng van cấp; không có VALVE_STUCK/LEAK",
+  "scenario": "S1"
+ },
+ {
+  "id": "R13a",
+  "group": "R13 Nhắc cảnh báo",
+  "steps": "Kéo HC-SR04 95 cm (bồn 6 %) → TANK_DRY từ ESP32",
+  "expect": "Telegram nhận tin BỒN CẠN, cuối tin có hướng dẫn “Gõ /xacnhan…”",
+  "ok": true,
+  "actual": "🪣 BỒN CẠN – BƠM ĐÃ BỊ KHÓA ⏎ Bồn cạn – khóa bơm ⏎  ⏎ Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 6 % ⏎ 👉 Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %. ⏎ Gõ /xacnhan khi đã biết để dừng nhắc …",
+  "scenario": "S2"
+ },
+ {
+  "id": "R13b",
+  "group": "R13 Nhắc cảnh báo",
+  "steps": "Không ai xác nhận, chờ ~2 phút",
+  "expect": "Sau 120 s bot gửi 🔁 NHẮC LẠI (1/3); nhật ký RULE ALERT_REMIND",
+  "ok": true,
+  "actual": "sau 121s: 🔁 NHẮC LẠI (1/3) – BỒN CẠN – BƠM ĐÃ BỊ KHÓA ⏎ Bồn cạn – khóa bơm ⏎ Cảnh báo đã kéo dài 2 phút 1 giây và chưa ai xác nhận. ⏎ 👉 Kiểm tra nguồn nước máy và van cấp… | log: Nhắc lại lần 1/3: TANK_DRY – chưa ai xác nhận sau 121s",
+  "scenario": "S2"
+ },
+ {
+  "id": "R13c",
+  "group": "R13 Nhắc cảnh báo",
+  "steps": "Sau lần nhắc 2, thành viên gõ /xacnhan",
+  "expect": "Bot trả 👍 Đã ghi nhận @thanh_vien_A xác nhận…; nhật ký ALERT_ACK",
+  "ok": true,
+  "actual": "👍 Đã ghi nhận @thanh_vien_A xác nhận: ⏎ • Bồn cạn ⏎ • Không lên nước khi cấp ⏎ Bot sẽ không nhắc lại các cảnh báo này. Khi lỗi hết, bot vẫn báo ✅. | log: @thanh_vien_A xác nhận 2 cảnh báo: TANK_DRY, FILL_NO_FLOW – dừng nhắc lại (R13)",
+  "scenario": "S2"
+ },
+ {
+  "id": "R13d",
+  "group": "R13 Nhắc cảnh báo",
+  "steps": "Chờ thêm 140 s sau khi xác nhận, gõ /canhbao",
+  "expect": "KHÔNG còn tin nhắc lại; /canhbao ghi “đã xác nhận: @thanh_vien_A”",
+  "ok": true,
+  "actual": "không có lần 3; ⚠️ Cảnh báo đang có ⏎ • Bồn cạn – khóa bơm (từ 21:41:42, đã xác nhận: @thanh_vien_A) ⏎ • Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại (từ 21:42:28…",
+  "scenario": "S2"
+ },
+ {
+  "id": "R13e",
+  "group": "R13 Nhắc cảnh báo",
+  "steps": "Kéo HC-SR04 về 40 cm (bồn có nước lại)",
+  "expect": "Đã xác nhận nhưng hết lỗi vẫn báo ✅ Hết cảnh báo bồn cạn",
+  "ok": true,
+  "actual": "✅ Hết cảnh báo bồn cạn ⏎ Bồn đã có nước trở lại ⏎ 🕒 2026-11-21 21:48:05",
+  "scenario": "S2"
+ },
+ {
+  "id": "R13f",
+  "group": "R13 Nhắc cảnh báo",
+  "steps": "TANK_DRY, không ai xác nhận trong 8 phút",
+  "expect": "Nhắc TANK_DRY đúng 3 lần (120/240/360 s), lần 3 ghi “Đây là lần nhắc cuối”, sau đó dừng (mỗi cảnh báo critical đếm riêng – FILL_LOCK xuất hiện sau cũng có lượt nhắc riêng)",
+  "ok": true,
+  "actual": "FILL_LOCK nhắc riêng 1 lần; 3 lần nhắc, lúc 123s, 243s, 363s; lần cuối: …mức nước ≥ 20 %. ⏎ Đây là lần nhắc cuối. ⏎ 🕒 2026-11-21 21:47:43",
+  "scenario": "S3"
+ },
+ {
+  "id": "R11-N1",
+  "group": "R11 qua Node-RED",
+  "steps": "36 °C / 40 % phun đến khi chạm hạn mức R6 (60 s)",
+  "expect": "R6 gửi spray=off kèm hold:true → ESP32 MANUAL + hold=true",
+  "ok": true,
+  "actual": "Đã phun 60s, vượt hạn mức 60s/ngày – khóa phun đến hết ngày | state.hold=True",
+  "scenario": "S4"
+ },
+ {
+  "id": "R11-N2",
+  "group": "R11 qua Node-RED",
+  "steps": "Chờ thêm > 120 s sau khi R6 khóa phun",
+  "expect": "ESP32 vẫn MANUAL (không tự về AUTO), không phun lại",
+  "ok": true,
+  "actual": "mode=MANUAL, hold=True, pump=False, MANUAL_TIMEOUT=0",
+  "scenario": "S4"
+ },
+ {
+  "id": "R12c",
+  "group": "R12 Báo cáo ngày",
+  "steps": "Đặt reportHour = giờ hiện tại (21h), chạy ~4 phút",
+  "expect": "Node “Mỗi phút” gửi báo cáo tự động đúng 1 lần/ngày (không gửi lặp mỗi phút)",
+  "ok": true,
+  "actual": "1 báo cáo tự động: Báo cáo ngày: phun 0 s (0% hạn mức), 0 đợt, 0 cảnh báo → 1 chat",
+  "scenario": "S4"
+ },
+ {
+  "id": "R12a",
+  "group": "R12 Báo cáo ngày",
+  "steps": "Sau khi phun + chạm hạn mức + 1 lần mưa, gõ /baocao",
+  "expect": "Bot trả báo cáo: thời gian phun / hạn mức, số đợt, nhiệt cao-thấp, bồn thấp nhất, cảnh báo trong ngày",
+  "ok": true,
+  "actual": "📋 BÁO CÁO NGÀY 21/11/2026 · 21:45 ⏎ 💦 Thời gian phun: 1 ph 0 s / hạn mức 1 ph 0 s (100 %) – đã chạm hạn mức ⏎ 🔁 Số đợt phun: 2 ⏎ 🌡 Nhiệt độ: cao nhất 36,0 °C · thấp nhất 28,0 °C ⏎ 💧 Độ ẩm thấp nhất: 40 % ⏎ 🛢 Bồn thấp nhất: 75 % · hiện tại 75 % ⏎ ⚠️ Cảnh báo trong ngày (2): Hết hạn mức phun ×1, Có mưa ×1 ⏎ 🔴 Đang hiệu lực: Hết hạn mức phun ⏎ 📡 Lệnh điều khiển: độ trễ TB 44 ms",
+  "scenario": "S4"
+ },
+ {
+  "id": "R12b",
+  "group": "R12 Báo cáo ngày",
+  "steps": "Bấm inject “Demo: gửi báo cáo ngay”",
+  "expect": "Gửi tới mọi chat ID được phép; nhật ký RULE DAILY_REPORT",
+  "ok": true,
+  "actual": "Báo cáo ngày: phun 1 ph 0 s (100% hạn mức), 2 đợt, 2 cảnh báo → 1 chat (nút demo)",
+  "scenario": "S4"
+ },
+ {
+  "id": "R11-N3",
+  "group": "R11 qua Node-RED",
+  "steps": "Bấm “Demo: ngoài giờ” (R5)",
+  "expect": "Lệnh spray=off kèm hold → ESP32 trả “(giữ MANUAL)”, state.hold = true",
+  "ok": true,
+  "actual": "OK: Dừng phun (bơm OFF) (giữ MANUAL) (độ trễ 6 ms) | mode=MANUAL hold=True",
+  "scenario": "S5"
+ },
+ {
+  "id": "R11-N4",
+  "group": "R11 qua Node-RED",
+  "steps": "Ngoài giờ, gõ /phun_bat trên Telegram",
+  "expect": "Node-RED tự thêm hold (log “(giữ MANUAL)”), ESP32 bật bơm, báo tự tắt sau 60 s",
+  "ok": true,
+  "actual": "log: Gửi lệnh spray=on (giữ MANUAL) (Telegram chat 111111111) | bot: ✅ ESP32 đã thực hiện: Bật phun (bơm ON, tự tắt sau 60s) (giữ MANUAL) (4 ms)",
+  "scenario": "S5"
+ },
+ {
+  "id": "R11-N5",
+  "group": "R11 qua Node-RED",
+  "steps": "Để bơm chạy, không gửi lệnh tắt",
+  "expect": "Sau 60 s ESP32 tự tắt bơm, nhật ký Node-RED có MANUAL_SPRAY_TIMEOUT (nguồn ESP32)",
+  "ok": true,
+  "actual": "21:45:48 [R11] Bơm chạy ở chế độ tay quá 60s -> tự tắt",
+  "scenario": "S5"
+ },
+ {
+  "id": "R11-N6",
+  "group": "R11 qua Node-RED",
+  "steps": "Chờ > 120 s sau lệnh /phun_bat (vẫn ngoài giờ)",
+  "expect": "Vẫn MANUAL (giữ), không tự về AUTO ban đêm",
+  "ok": true,
+  "actual": "mode=MANUAL, hold=True, MANUAL_TIMEOUT=0",
+  "scenario": "S5"
+ },
+ {
+  "id": "R11-N7",
+  "group": "R11 qua Node-RED",
+  "steps": "Bấm “Demo: vào giờ hoạt động”",
+  "expect": "mode=auto → ESP32 về AUTO, hold = false",
+  "ok": true,
+  "actual": "mode=AUTO, hold=False",
+  "scenario": "S5"
+ },
+ {
+  "id": "D-W7a",
+  "group": "Dashboard Tuần 7",
+  "steps": "39 °C / 40 % – mở /dashboard/phunsuong",
+  "expect": "Thẻ trạng thái hiện chip “Mức phun 3 · 40 s / nghỉ 10 s”, thẻ R9 tô sáng M3; không lỗi JavaScript",
+  "ok": true,
+  "actual": "chip: Mức phun 3 · 40 s / nghỉ 10 s | ô sáng: M3 · ≥38°C 40 s / 10 s | lỗi JS: 0",
+  "scenario": "S6"
+ },
+ {
+  "id": "D-W7b",
+  "group": "Dashboard Tuần 7",
+  "steps": "Bấm “Điều khiển tay”",
+  "expect": "Chip đếm lùi “Tự về AUTO sau …” (R11)",
+  "ok": true,
+  "actual": "Tự về AUTO sau 1 ph 57 s",
+  "scenario": "S6"
+ },
+ {
+  "id": "E1-N1",
+  "group": "E1 qua Node-RED",
+  "steps": "HC-SR04 80 cm (25 %), không kéo lại – chờ ~4,5 phút",
+  "expect": "Telegram: 🚱 tin FILL_NO_FLOW rồi ⛔ ĐÃ KHÓA CHÂM BỒN; Dashboard hiện “Đã khóa châm bồn” + nút “Mở khóa châm bồn”",
+  "ok": true,
+  "actual": "FILL_NO_FLOW sau 46s, FILL_LOCK sau 258s | ⛔ ĐÃ KHÓA CHÂM BỒN (HỎNG 3 LẦN LIỀN) ⏎ Cấp nước hỏng 3 lần liền – khóa van cấp, cần kiểm tra nguồn nước ⏎  ⏎ Số đo gần nhất: 🌡 39,0 °C · 💧 40 % · 🛢 bồn 25 % ⏎ 👉…",
+  "scenario": "S6"
+ },
+ {
+  "id": "D-W7c",
+  "group": "Dashboard Tuần 7",
+  "steps": "Bấm “Đã biết – dừng nhắc lại” trên dải cảnh báo",
+  "expect": "Nhật ký ALERT_ACK (nguồn dashboard); chip ghi “✓ Dashboard đã xác nhận”; R13 không nhắc nữa",
+  "ok": true,
+  "actual": "Dashboard xác nhận 2 cảnh báo: FILL_NO_FLOW, FILL_LOCK – dừng nhắc lại (R13)",
+  "scenario": "S6"
+ },
+ {
+  "id": "E1-N2",
+  "group": "E1 qua Node-RED",
+  "steps": "Bấm “Mở khóa châm bồn” trên Dashboard",
+  "expect": "ESP32 nhận fillreset → mở khóa; Telegram ✅ Hết cảnh báo khóa châm bồn; AUTO mở lại van cấp (R3)",
+  "ok": true,
+  "actual": "OK: [E1] Đã mở khóa châm bồn (độ trễ 3 ms) | [R3] Mực nước thấp -> mở van cấp | ✅ Hết cảnh báo khóa châm bồn ⏎ Đã mở khóa châm bồn ⏎ 🕒 2026-11-21 21:50:15",
+  "scenario": "S6"
+ },
+ {
+  "id": "D-W7d",
+  "group": "Dashboard Tuần 7",
+  "steps": "Thu cửa sổ còn 400 px (điện thoại)",
+  "expect": "Bố cục 1 cột, không lỗi JavaScript trong suốt phiên",
+  "ok": true,
+  "actual": "lỗi JS: 0",
+  "scenario": "S6"
+ },
+ {
+  "id": "T-W7a",
+  "group": "Telegram Tuần 7",
+  "steps": "Gõ /help",
+  "expect": "Danh sách có thêm /xacnhan, /mokhoacap, /baocao",
+  "ok": true,
+  "actual": "hâm bồn sau khi đã kiểm tra nguồn nước ⏎ /baocao – báo cáo hôm nay (phun, nhiệt độ, cảnh báo) ⏎ /ketnoi – sức khỏe kết nối ESP32 ↔ broker ↔ Node-RED ⏎ /id – xem…",
+  "scenario": "S7"
+ },
+ {
+  "id": "T-W7b",
+  "group": "Telegram Tuần 7",
+  "steps": "Tài khoản lạ gõ /baocao",
+  "expect": "Bị từ chối, ghi SECURITY TG_DENIED",
+  "ok": true,
+  "actual": "⛔ Chat này chưa được phép điều khiển dàn phun sương. ⏎ Gửi /id để lấy chat ID rồi nhờ nhóm thêm vào danh sách.",
+  "scenario": "S7"
+ },
+ {
+  "id": "E3-N1",
+  "group": "E3 qua Node-RED",
+  "steps": "Chỉ gạt công tắc mưa (DO ướt), biến trở để khô (AO 3500)",
+  "expect": "Telegram: 🌧 CÓ MƯA, ~30 s sau 🛠 CẢM BIẾN MƯA BÁO LỆCH",
+  "ok": true,
+  "actual": "sau 28s: 🛠 CẢM BIẾN MƯA BÁO LỆCH ⏎ Cảm biến mưa DO và AO báo trái nhau – tạm coi là có mưa ⏎  ⏎ Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 75 % ⏎ 👉 Ngõ DO và AO báo trái…",
+  "scenario": "S7"
+ },
+ {
+  "id": "E3-N2",
+  "group": "E3 qua Node-RED",
+  "steps": "Gạt công tắc về khô",
+  "expect": "✅ Hết cảnh báo cảm biến mưa lệch",
+  "ok": true,
+  "actual": "✅ Hết cảnh báo cảm biến mưa lệch ⏎ Cảm biến mưa DO và AO khớp trở lại ⏎ 🕒 2026-11-21 21:47:48",
+  "scenario": "S7"
+ },
+ {
+  "id": "R10-N",
+  "group": "R10 qua Node-RED",
+  "steps": "Bồn 27,5 %, 39 °C / 40 %, gõ /trangthai khi đang phun",
+  "expect": "Nhật ký: R9 mức 1 + “R10 bồn < 30%”; /trangthai ghi “Mức phun: 1 … R10 hạ mức do bồn thấp”",
+  "ok": true,
+  "actual": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s, R10 bồn < 30% nên hạ về mức 1) | Mưa: không ⏎ ⚙️ Bơm: BẬT · Van cấp: MỞ ⏎ 💦 Mức phun: 1 (phun 15 s / nghỉ 20 s) – R10 hạ mức do bồn thấp",
+  "scenario": "S7"
+ },
+ {
+  "id": "R9-N",
+  "group": "R9 qua Node-RED",
+  "steps": "Kéo bồn về 75 %, chờ đợt phun kế tiếp",
+  "expect": "Đợt mới phun mức 3 (40 s / 10 s), Node-RED nhận đúng mức qua state.sprayLv",
+  "ok": true,
+  "actual": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 3: phun 40s/nghỉ 10s) | sprayLv=3",
+  "scenario": "S7"
+ },
+ {
+  "id": "E1-N3",
+  "group": "E1 qua Node-RED",
+  "steps": "Sau khi FILL_LOCK, gõ /trangthai",
+  "expect": "Có dòng “⛔ Đã KHÓA châm bồn – kiểm tra nguồn nước rồi gõ /mokhoacap”",
+  "ok": true,
+  "actual": "ưa: không ⏎ ⚙️ Bơm: TẮT · Van cấp: ĐÓNG ⏎ ⛔ Đã KHÓA châm bồn – kiểm tra nguồn nước rồi gõ /mokhoacap",
+  "scenario": "S8"
+ },
+ {
+  "id": "E1-N4",
+  "group": "E1 qua Node-RED",
+  "steps": "Gõ /mokhoacap",
+  "expect": "✅ ESP32 đã thực hiện: [E1] Đã mở khóa châm bồn (kèm độ trễ); ✅ Hết cảnh báo khóa châm bồn",
+  "ok": true,
+  "actual": "✅ ESP32 đã thực hiện: [E1] Đã mở khóa châm bồn (6 ms) | ✅ Hết cảnh báo khóa châm bồn ⏎ Đã mở khóa châm bồn ⏎ 🕒 2026-11-21 21:52:45",
+  "scenario": "S8"
+ }
+]

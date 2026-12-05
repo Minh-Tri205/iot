@@ -1,0 +1,82 @@
+[
+ {
+  "time": "2026-11-21 21:52:50",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:52:51",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:53:04",
+  "type": "ALERT",
+  "code": "LEAK",
+  "level": "critical",
+  "source": "node-red",
+  "msg": "Nghi rò rỉ: bồn giảm 68.7% trong 60s khi bơm và van cấp đều tắt"
+ },
+ {
+  "time": "2026-11-21 21:53:04",
+  "type": "ALERT",
+  "code": "TANK_DRY",
+  "level": "critical",
+  "source": "device",
+  "msg": "Bồn cạn – khóa bơm"
+ },
+ {
+  "time": "2026-11-21 21:53:04",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[R3] Mực nước thấp -> mở van cấp"
+ },
+ {
+  "time": "2026-11-21 21:53:04",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "critical",
+  "source": "device",
+  "msg": "IDLE -> FAULT (bồn cạn)"
+ },
+ {
+  "time": "2026-11-21 21:53:05",
+  "type": "ALERT",
+  "code": "DEVICE_OFFLINE",
+  "level": "critical",
+  "source": "device",
+  "msg": "Thiết bị offline (Last Will từ broker)"
+ },
+ {
+  "time": "2026-11-21 21:53:12",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:53:12",
+  "type": "NET",
+  "code": "MQTT_RECONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 1"
+ },
+ {
+  "time": "2026-11-21 21:53:14",
+  "type": "ALERT_CLEAR",
+  "code": "TANK_DRY",
+  "level": "info",
+  "source": "device",
+  "msg": "Hết bồn cạn (đối chiếu trạng thái ESP32)"
+ }
+]

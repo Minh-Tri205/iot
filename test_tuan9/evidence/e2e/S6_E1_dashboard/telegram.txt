@@ -1,0 +1,32 @@
+--- 21:45:23 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 21:45:23
+
+--- 21:46:33 → chat 111111111
+🚱 <b>MỞ VAN CẤP MÀ BỒN KHÔNG LÊN NƯỚC</b>
+Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại
+
+Số đo gần nhất: 🌡 39,0 °C · 💧 40 % · 🛢 bồn 25 %
+👉 Kiểm tra nước máy, khóa tổng và van cấp V2. ESP32 đã đóng van và sẽ tự thử lại.
+🕒 2026-11-21 21:46:33
+
+--- 21:50:05 → chat 111111111
+⛔ <b>ĐÃ KHÓA CHÂM BỒN (HỎNG 3 LẦN LIỀN)</b>
+Cấp nước hỏng 3 lần liền – khóa van cấp, cần kiểm tra nguồn nước
+
+Số đo gần nhất: 🌡 39,0 °C · 💧 40 % · 🛢 bồn 25 %
+👉 Kiểm tra nguồn nước, sửa xong gõ /mokhoacap hoặc /capnuoc_mo để mở khóa.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 21:50:05
+
+--- 21:50:15 → chat 111111111
+✅ <b>Hết cảnh báo lỗi cấp nước</b>
+Hết lỗi cấp nước (nước đã vào bồn hoặc đã mở khóa)
+🕒 2026-11-21 21:50:15
+
+--- 21:50:15 → chat 111111111
+✅ <b>Hết cảnh báo khóa châm bồn</b>
+Đã mở khóa châm bồn
+🕒 2026-11-21 21:50:15
+

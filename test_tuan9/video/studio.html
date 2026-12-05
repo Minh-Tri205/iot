@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Studio demo nháp</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#0f172a;font-family:"Inter","Segoe UI",Arial,sans-serif;color:#0f172a}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:#e2e8f0}
+.top h1{font-size:21px;font-weight:650;letter-spacing:.2px}
+.top .draft{font-size:14px;font-weight:600;color:#fde68a;border:1px solid #f59e0b;border-radius:6px;padding:5px 12px}
+.row{display:flex;gap:12px;padding:0 16px;height:872px}
+.panel{background:#f8fafc;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.ph{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:14px;font-weight:650;color:#334155;background:#e2e8f0}
+.ph .tag{margin-left:auto;font-weight:500;color:#64748b;font-size:12.5px}
+#dev{width:452px}#dash{width:976px}#tg{width:452px}
+#dash .frame{position:relative;flex:1;overflow:hidden;background:#fff}
+#dash iframe{position:absolute;left:0;top:0;width:1440px;height:1230px;border:0;transform:scale(.6778);transform-origin:0 0}
+/* ESP32 */
+.board{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}
+.s .k{font-size:12px;color:#64748b}.s .v{font-size:22px;font-weight:650;margin-top:2px}
+.s .u{font-size:13px;color:#64748b;font-weight:500}
+.s.hot .v{color:#ea580c}.s.wet .v{color:#2563eb}
+.relays{display:flex;gap:8px}
+.relay{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px}
+.led{width:22px;height:22px;border-radius:50%;background:#cbd5e1;box-shadow:inset 0 0 0 2px #94a3b8}
+.led.on.blue{background:#3b82f6;box-shadow:0 0 14px #60a5fa}
+.led.on.yel{background:#facc15;box-shadow:0 0 14px #fde047}
+.relay b{font-size:14px}.relay span{display:block;font-size:12px;color:#64748b}
+.st{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12.5px;padding:4px 9px;border-radius:999px;background:#e2e8f0;color:#334155;font-weight:600}
+.chip.ok{background:#dcfce7;color:#166534}.chip.bad{background:#fee2e2;color:#991b1b}.chip.warn{background:#fef3c7;color:#92400e}
+.serial{flex:1;margin:0 14px 14px;background:#0b1220;border-radius:8px;padding:10px;font:12.5px/1.45 "JetBrains Mono",Consolas,monospace;color:#cbd5e1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.serial div{white-space:pre-wrap;word-break:break-word}
+.serial .in{color:#fde68a}.serial .warn{color:#fca5a5}
+/* Telegram */
+#chat{flex:1;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;background:#dbe7f2}
+.m{max-width:88%;padding:8px 11px;border-radius:12px;font-size:13.5px;line-height:1.4;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.m.bot{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.m.me{background:#d9fdd3;align-self:flex-end;border-top-right-radius:4px;font-weight:600}
+.m .t{display:block;text-align:right;font-size:11px;color:#94a3b8;margin-top:3px;font-weight:400}
+.m.new{animation:pop .4s ease}
+@keyframes pop{from{transform:translateY(8px);opacity:.3}to{transform:none;opacity:1}}
+/* caption */
+.cap{height:136px;margin:8px 16px 0;display:flex;align-items:center;gap:20px;color:#f1f5f9}
+.cap .n{font-size:15px;font-weight:700;color:#0f172a;background:#5eead4;border-radius:8px;padding:10px 14px;white-space:nowrap}
+.cap .tt{font-size:24px;font-weight:700}
+.cap .d{font-size:17px;color:#cbd5e1;margin-top:6px}
+.cap .ff{margin-left:auto;font-size:18px;font-weight:700;color:#fde68a;display:none}
+.click{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid #f97316;pointer-events:none;animation:ring .9s ease-out forwards}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+.end{position:fixed;inset:0;background:#0f172a;color:#e2e8f0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.end h2{font-size:44px}.end p{font-size:22px;color:#94a3b8}
+</style></head><body>
+<div class="top"><h1>Đề tài 26 – Dàn phun sương làm mát sân vườn · Demo hệ thống 4 tầng (nhóm 07)</h1>
+<div class="draft">BẢN NHÁP MÔ PHỎNG – sẽ quay lại trên Wokwi + broker.hivemq.com</div></div>
+<div class="row">
+ <div class="panel" id="dev"><div class="ph">Tầng 1 · ESP32 (firmware V5.2)<span class="tag" id="net">—</span></div>
+  <div class="board">
+   <div class="grid">
+    <div class="s" id="sT"><div class="k">DHT22 nhiệt độ</div><div class="v"><span id="vT">—</span> <span class="u">°C</span></div></div>
+    <div class="s" id="sH"><div class="k">DHT22 độ ẩm</div><div class="v"><span id="vH">—</span> <span class="u">%</span></div></div>
+    <div class="s" id="sR"><div class="k">Cảm biến mưa (AO / DO)</div><div class="v" style="font-size:18px" id="vR">—</div></div>
+    <div class="s"><div class="k">HC-SR04 → mực bồn</div><div class="v"><span id="vD">—</span> <span class="u" id="vL"></span></div></div>
+   </div>
+   <div class="relays">
+    <div class="relay"><div class="led blue" id="ledP"></div><div><b>Relay bơm</b><span>GPIO26</span></div></div>
+    <div class="relay"><div class="led yel" id="ledF"></div><div><b>Relay van cấp</b><span>GPIO13</span></div></div>
+   </div>
+   <div class="st" id="st"></div>
+  </div>
+  <div class="serial" id="ser"></div>
+ </div>
+ <div class="panel" id="dash"><div class="ph">Tầng 3–4 · Dashboard Node-RED<span class="tag">localhost:1880/dashboard/phunsuong</span></div>
+  <div class="frame" id="fr"><iframe id="ifr" src="about:blank"></iframe></div></div>
+ <div class="panel" id="tg"><div class="ph">Tầng 4 · Telegram Bot<span class="tag">chat đã cấp quyền</span></div>
+  <div id="chat"></div></div>
+</div>
+<div class="cap"><div class="n" id="cn">Cảnh 1/8</div><div><div class="tt" id="ct">—</div><div class="d" id="cd"></div></div><div class="ff" id="ff">⏩ tua nhanh ×3</div></div>
+<div class="end" id="end"><h2>Hết bản nháp</h2><p>Firmware V5.2 · flow tuần 9 · 8 cảnh theo kịch bản mục 12 của tài liệu</p><p>Quay lại trên Wokwi + broker.hivemq.com trước buổi demo tuần 10</p></div>
+<script>
+const $=id=>document.getElementById(id);
+let seen=0;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tgHtml(s){return esc(s).replace(/&lt;(\/?)(b|i|code)&gt;/g,'<$1$2>')}
+window.render=function(d){
+  $('vT').textContent=d.t.toFixed(1);$('vH').textContent=d.h.toFixed(0);
+  $('sT').className='s'+(d.t>=32?' hot':'');$('sH').className='s';
+  $('vR').textContent=d.ao+' / '+(d.do?'khô':'ƯỚT');$('sR').className='s'+(d.do?'':' wet');
+  $('vD').textContent=d.dist.toFixed(0)+' cm';$('vL').textContent=d.level==null?'':'→ '+d.level.toFixed(0)+' %';
+  $('ledP').classList.toggle('on',!!d.pump);$('ledF').classList.toggle('on',!!d.fill);
+  $('net').textContent=d.net?'Wi-Fi + MQTT: kết nối':'MẤT MẠNG (net0)';$('net').style.color=d.net?'#15803d':'#b91c1c';
+  const c=[];c.push(`<span class="chip ${d.mode==='AUTO'?'ok':'warn'}">${d.mode||'—'}</span>`);
+  c.push(`<span class="chip">${d.state||'—'}</span>`);
+  if(d.sprayLv)c.push(`<span class="chip">Mức phun ${d.sprayLv}</span>`);
+  (d.alerts||[]).forEach(a=>c.push(`<span class="chip bad">${a}</span>`));
+  $('st').innerHTML=c.join('');
+  $('ser').innerHTML=d.serial.map(l=>`<div class="${l.startsWith('>')?'in':(/CẢNH|ALERT|KHÓA|LỖI|mất/i.test(l)?'warn':'')}">${esc(l)}</div>`).join('');
+  const ch=$('chat');
+  if(d.chat.length!==seen){
+    ch.innerHTML=d.chat.slice(-9).map((m,i,a)=>`<div class="m ${m.me?'me':'bot'} ${(d.chat.length-a.length+i)>=seen?'new':''}">${m.me?esc(m.text):tgHtml(m.text)}<span class="t">${m.time}</span></div>`).join('');
+    seen=d.chat.length;
+  }
+  $('cn').textContent=d.cap.n;$('ct').textContent=d.cap.t;$('cd').textContent=d.cap.d;
+  $('ff').style.display=d.speed>1?'block':'none';$('ff').textContent='⏩ tua nhanh ×'+d.speed;
+  $('end').style.display=d.end?'flex':'none';
+};
+window.clickAt=function(x,y){const r=document.createElement('div');r.className='click';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),1000)};
+</script></body></html>

@@ -1,0 +1,734 @@
+[
+ {
+  "time": "2026-11-21 21:54:51",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:54:51",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:55:34",
+  "type": "CMD",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh mode=auto (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:34",
+  "type": "ACK",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Chế độ AUTO (bắt đầu từ IDLE) (độ trễ 341 ms)",
+  "latencyMs": 341
+ },
+ {
+  "time": "2026-11-21 21:55:45",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 21:55:45",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> RAIN_LOCK (có mưa / vừa tạnh)"
+ },
+ {
+  "time": "2026-11-21 21:56:01",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 21:56:29",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "RAIN_LOCK -> IDLE (hết thời gian khóa sau mưa)"
+ },
+ {
+  "time": "2026-11-21 21:57:36",
+  "type": "NET",
+  "code": "SEQ_GAP",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Mất 1 bản tin (seq 55 → 57); tổng mất 1/57"
+ },
+ {
+  "time": "2026-11-21 21:57:43",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 21:57:43",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> RAIN_LOCK (có mưa / vừa tạnh)"
+ },
+ {
+  "time": "2026-11-21 21:57:59",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 21:58:03",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:58:03",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 189 ms)",
+  "latencyMs": 189
+ },
+ {
+  "time": "2026-11-21 21:59:04",
+  "type": "ALERT",
+  "code": "LEAK",
+  "level": "critical",
+  "source": "node-red",
+  "msg": "Nghi rò rỉ: bồn giảm 47.5% trong 60s khi bơm và van cấp đều tắt"
+ },
+ {
+  "time": "2026-11-21 21:59:25",
+  "type": "CMD",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh mode=auto (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:59:26",
+  "type": "ACK",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Chế độ AUTO (bắt đầu từ IDLE) (độ trễ 290 ms)",
+  "latencyMs": 290
+ },
+ {
+  "time": "2026-11-21 21:59:27",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[R3] Mực nước thấp -> mở van cấp"
+ },
+ {
+  "time": "2026-11-21 21:59:34",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s)"
+ },
+ {
+  "time": "2026-11-21 21:59:49",
+  "type": "NET",
+  "code": "SEQ_GAP",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Mất 1 bản tin (seq 104 → 106); tổng mất 2/106"
+ },
+ {
+  "time": "2026-11-21 21:59:50",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "SPRAYING -> PAUSE (R9: hết thời gian phun của mức)"
+ },
+ {
+  "time": "2026-11-21 22:00:10",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "PAUSE -> IDLE (R9: hết thời gian nghỉ của mức)"
+ },
+ {
+  "time": "2026-11-21 22:00:12",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)"
+ },
+ {
+  "time": "2026-11-21 22:00:29",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 22:00:29",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 22:00:29",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 300 ms)",
+  "latencyMs": 300
+ },
+ {
+  "time": "2026-11-21 22:01:05",
+  "type": "ALERT",
+  "code": "DEVICE_OFFLINE",
+  "level": "critical",
+  "source": "device",
+  "msg": "Thiết bị offline (Last Will từ broker)"
+ },
+ {
+  "time": "2026-11-21 22:01:06",
+  "type": "RULE",
+  "code": "ALERT_REMIND",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Nhắc lại lần 1/3: LEAK – chưa ai xác nhận sau 122s"
+ },
+ {
+  "time": "2026-11-21 22:01:24",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 22:01:24",
+  "type": "NET",
+  "code": "MQTT_RECONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 1"
+ },
+ {
+  "time": "2026-11-21 22:01:24",
+  "type": "ALERT_CLEAR",
+  "code": "LEAK",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Mực nước ổn định trở lại"
+ },
+ {
+  "time": "2026-11-21 22:01:29",
+  "type": "ALERT",
+  "code": "VALVE_STUCK",
+  "level": "critical",
+  "source": "node-red",
+  "msg": "Nghi van cấp kẹt mở: bồn tăng 18.7% trong 60s khi van cấp đã đóng và bơm tắt"
+ },
+ {
+  "time": "2026-11-21 22:01:56",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 22:01:56",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 232 ms)",
+  "latencyMs": 232
+ },
+ {
+  "time": "2026-11-21 22:02:29",
+  "type": "ALERT_CLEAR",
+  "code": "VALVE_STUCK",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Mực nước không còn tăng khi van cấp đóng"
+ },
+ {
+  "time": "2026-11-21 22:03:50",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 22:03:58",
+  "type": "RULE",
+  "code": "MANUAL_TIMEOUT",
+  "level": "info",
+  "source": "device",
+  "msg": "[R11] 120s không có lệnh tay mới -> tự về AUTO"
+ },
+ {
+  "time": "2026-11-21 22:03:58",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> RAIN_LOCK (có mưa / vừa tạnh)"
+ },
+ {
+  "time": "2026-11-21 22:04:03",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 22:04:03",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 317 ms)",
+  "latencyMs": 317
+ },
+ {
+  "time": "2026-11-21 22:04:04",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 22:05:34",
+  "type": "ALERT",
+  "code": "LEAK",
+  "level": "critical",
+  "source": "node-red",
+  "msg": "Nghi rò rỉ: bồn giảm 18.7% trong 60s khi bơm và van cấp đều tắt"
+ },
+ {
+  "time": "2026-11-21 22:05:46",
+  "type": "CMD",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh mode=auto (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 22:05:46",
+  "type": "ACK",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Chế độ AUTO (bắt đầu từ IDLE) (độ trễ 270 ms)",
+  "latencyMs": 270
+ },
+ {
+  "time": "2026-11-21 22:06:12",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 22:06:12",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> RAIN_LOCK (có mưa / vừa tạnh)"
+ },
+ {
+  "time": "2026-11-21 22:06:26",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 22:06:31",
+  "type": "ALERT_CLEAR",
+  "code": "LEAK",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Mực nước ổn định trở lại"
+ },
+ {
+  "time": "2026-11-21 22:06:38",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 22:06:54",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 22:07:22",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "RAIN_LOCK -> IDLE (hết thời gian khóa sau mưa)"
+ },
+ {
+  "time": "2026-11-21 22:07:33",
+  "type": "CMD",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh mode=auto (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 22:07:34",
+  "type": "ACK",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Chế độ AUTO (bắt đầu từ IDLE) (độ trễ 309 ms)",
+  "latencyMs": 309
+ },
+ {
+  "time": "2026-11-21 22:07:36",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)"
+ },
+ {
+  "time": "2026-11-21 22:07:38",
+  "type": "RULE",
+  "code": "SPRAY_LEVEL_UP",
+  "level": "info",
+  "source": "device",
+  "msg": "Nhiệt tăng lên 39.0°C -> nâng R9 mức 3: phun 40s/nghỉ 10s"
+ },
+ {
+  "time": "2026-11-21 22:07:58",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 22:07:58",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "SPRAYING -> RAIN_LOCK (R2: có mưa)"
+ },
+ {
+  "time": "2026-11-21 22:08:11",
+  "type": "ALERT",
+  "code": "DEVICE_OFFLINE",
+  "level": "critical",
+  "source": "device",
+  "msg": "Thiết bị offline (Last Will từ broker)"
+ },
+ {
+  "time": "2026-11-21 22:08:31",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 22:08:31",
+  "type": "NET",
+  "code": "MQTT_RECONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 2"
+ },
+ {
+  "time": "2026-11-21 22:08:33",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Hết có mưa (đối chiếu trạng thái ESP32)"
+ },
+ {
+  "time": "2026-11-21 22:08:42",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "RAIN_LOCK -> IDLE (hết thời gian khóa sau mưa)"
+ },
+ {
+  "time": "2026-11-21 22:08:44",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 3: phun 40s/nghỉ 10s)"
+ },
+ {
+  "time": "2026-11-21 22:09:08",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 22:09:08",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "SPRAYING -> RAIN_LOCK (R2: có mưa)"
+ },
+ {
+  "time": "2026-11-21 22:09:24",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 22:09:30",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 22:09:42",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 22:09:43",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 22:09:43",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 294 ms)",
+  "latencyMs": 294
+ },
+ {
+  "time": "2026-11-21 22:09:44",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 22:10:28",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[E1] Mở van cấp 45s mà bồn tăng 0.0% <  2% (lần 1/3) -> đóng van, thử lại sau 60s"
+ },
+ {
+  "time": "2026-11-21 22:10:28",
+  "type": "ALERT",
+  "code": "FILL_NO_FLOW",
+  "level": "warning",
+  "source": "device",
+  "msg": "Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại"
+ },
+ {
+  "time": "2026-11-21 22:10:54",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 22:10:54",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 208 ms)",
+  "latencyMs": 208
+ },
+ {
+  "time": "2026-11-21 22:11:03",
+  "type": "ALERT",
+  "code": "LEAK",
+  "level": "critical",
+  "source": "node-red",
+  "msg": "Nghi rò rỉ: bồn giảm 18.8% trong 60s khi bơm và van cấp đều tắt"
+ },
+ {
+  "time": "2026-11-21 22:12:18",
+  "type": "NET",
+  "code": "SEQ_GAP",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Mất 1 bản tin (seq 368 → 370); tổng mất 3/370"
+ },
+ {
+  "time": "2026-11-21 22:12:27",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 22:12:27",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 298 ms)",
+  "latencyMs": 298
+ },
+ {
+  "time": "2026-11-21 22:12:38",
+  "type": "ALERT_CLEAR",
+  "code": "LEAK",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Mực nước ổn định trở lại"
+ },
+ {
+  "time": "2026-11-21 22:12:38",
+  "type": "ALERT",
+  "code": "VALVE_STUCK",
+  "level": "critical",
+  "source": "node-red",
+  "msg": "Nghi van cấp kẹt mở: bồn tăng 47.5% trong 60s khi van cấp đã đóng và bơm tắt"
+ },
+ {
+  "time": "2026-11-21 22:13:00",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 22:13:16",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 22:14:22",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 22:14:27",
+  "type": "ALERT_CLEAR",
+  "code": "VALVE_STUCK",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Mực nước không còn tăng khi van cấp đóng"
+ },
+ {
+  "time": "2026-11-21 22:14:28",
+  "type": "RULE",
+  "code": "MANUAL_TIMEOUT",
+  "level": "info",
+  "source": "device",
+  "msg": "[R11] 120s không có lệnh tay mới -> tự về AUTO"
+ },
+ {
+  "time": "2026-11-21 22:14:28",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> RAIN_LOCK (có mưa / vừa tạnh)"
+ },
+ {
+  "time": "2026-11-21 22:14:36",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 22:14:59",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 22:14:59",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 309 ms)",
+  "latencyMs": 309
+ }
+]

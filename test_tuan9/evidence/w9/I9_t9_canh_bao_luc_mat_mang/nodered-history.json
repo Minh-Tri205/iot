@@ -1,0 +1,50 @@
+[
+ {
+  "time": "2026-11-21 21:52:51",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:52:51",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:53:04",
+  "type": "ALERT",
+  "code": "DEVICE_OFFLINE",
+  "level": "critical",
+  "source": "device",
+  "msg": "Thiết bị offline (Last Will từ broker)"
+ },
+ {
+  "time": "2026-11-21 21:53:10",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:53:10",
+  "type": "NET",
+  "code": "MQTT_RECONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 1"
+ },
+ {
+  "time": "2026-11-21 21:53:12",
+  "type": "ALERT",
+  "code": "TANK_DRY",
+  "level": "critical",
+  "source": "device",
+  "msg": "Bồn cạn – đang hiệu lực trên ESP32 (đối chiếu trạng thái, có thể đã xảy ra lúc mất kết nối)"
+ }
+]

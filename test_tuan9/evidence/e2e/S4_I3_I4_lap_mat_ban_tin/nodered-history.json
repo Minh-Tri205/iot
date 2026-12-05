@@ -1,0 +1,101 @@
+[
+ {
+  "time": "2026-11-21 21:55:34",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:55:34",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:55:47",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:47",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 21:55:47",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 291 ms)",
+  "latencyMs": 291
+ },
+ {
+  "time": "2026-11-21 21:55:47",
+  "type": "ACK",
+  "code": "fill=",
+  "level": "info",
+  "source": "khác",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (lệnh lặp – không thực hiện lại)",
+  "latencyMs": null
+ },
+ {
+  "time": "2026-11-21 21:55:51",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:51",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 21:55:51",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 240 ms)",
+  "latencyMs": 240
+ },
+ {
+  "time": "2026-11-21 21:56:15",
+  "type": "NET",
+  "code": "SEQ_GAP",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Mất 1 bản tin (seq 18 → 20); tổng mất 1/20"
+ },
+ {
+  "time": "2026-11-21 21:57:53",
+  "type": "RULE",
+  "code": "MANUAL_TIMEOUT",
+  "level": "info",
+  "source": "device",
+  "msg": "[R11] 120s không có lệnh tay mới -> tự về AUTO"
+ },
+ {
+  "time": "2026-11-21 21:58:44",
+  "type": "NET",
+  "code": "SEQ_GAP",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Mất 1 bản tin (seq 59 → 61); tổng mất 2/61"
+ }
+]

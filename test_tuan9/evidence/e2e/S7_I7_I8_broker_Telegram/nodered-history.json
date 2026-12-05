@@ -1,0 +1,132 @@
+[
+ {
+  "time": "2026-11-21 21:57:19",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:57:19",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:57:59",
+  "type": "NET",
+  "code": "SEQ_GAP",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Mất 40 bản tin (seq 6 → 47); tổng mất 40/47"
+ },
+ {
+  "time": "2026-11-21 21:57:59",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:58:00",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) (độ trễ 310 ms)",
+  "latencyMs": 310
+ },
+ {
+  "time": "2026-11-21 21:58:00",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:58:00",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 202 ms)",
+  "latencyMs": 202
+ },
+ {
+  "time": "2026-11-21 21:58:03",
+  "type": "ALERT",
+  "code": "LEAK",
+  "level": "critical",
+  "source": "node-red",
+  "msg": "Nghi rò rỉ: bồn giảm 68.7% trong 60s khi bơm và van cấp đều tắt"
+ },
+ {
+  "time": "2026-11-21 21:58:03",
+  "type": "ALERT",
+  "code": "TANK_DRY",
+  "level": "critical",
+  "source": "device",
+  "msg": "Bồn cạn – khóa bơm"
+ },
+ {
+  "time": "2026-11-21 21:58:19",
+  "type": "ALERT_CLEAR",
+  "code": "LEAK",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Mực nước ổn định trở lại"
+ },
+ {
+  "time": "2026-11-21 21:58:19",
+  "type": "ALERT",
+  "code": "VALVE_STUCK",
+  "level": "critical",
+  "source": "node-red",
+  "msg": "Nghi van cấp kẹt mở: bồn tăng 68.7% trong 60s khi van cấp đã đóng và bơm tắt"
+ },
+ {
+  "time": "2026-11-21 21:58:19",
+  "type": "ALERT_CLEAR",
+  "code": "TANK_DRY",
+  "level": "info",
+  "source": "device",
+  "msg": "Bồn đã có nước trở lại"
+ },
+ {
+  "time": "2026-11-21 21:58:29",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 21:58:44",
+  "type": "NET",
+  "code": "TG_SEND_FAIL",
+  "level": "warning",
+  "source": "telegram",
+  "msg": "Gửi Telegram tới chat 111111111 thất bại sau 3 lần (mã 502)"
+ },
+ {
+  "time": "2026-11-21 21:58:47",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 21:59:02",
+  "type": "NET",
+  "code": "TG_SEND_FAIL",
+  "level": "warning",
+  "source": "telegram",
+  "msg": "Gửi Telegram tới chat 111111111 thất bại sau 3 lần (mã 502)"
+ }
+]

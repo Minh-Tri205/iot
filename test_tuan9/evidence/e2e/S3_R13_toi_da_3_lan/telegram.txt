@@ -1,0 +1,77 @@
+--- 21:41:29 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 21:41:29
+
+--- 21:41:42 → chat 111111111
+🚰 <b>NGHI RÒ RỈ NƯỚC</b>
+Nghi rò rỉ: bồn giảm 68.7% trong 60s khi bơm và van cấp đều tắt
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 6 %
+👉 Kiểm tra đường ống, bộ lọc và van cấp V2. Bơm và van cấp đang tắt mà mực nước vẫn giảm.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 21:41:42
+
+--- 21:41:42 → chat 111111111
+🪣 <b>BỒN CẠN – BƠM ĐÃ BỊ KHÓA</b>
+Bồn cạn – khóa bơm
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 6 %
+👉 Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 21:41:42
+
+--- 21:42:29 → chat 111111111
+🚱 <b>MỞ VAN CẤP MÀ BỒN KHÔNG LÊN NƯỚC</b>
+Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 6 %
+👉 Kiểm tra nước máy, khóa tổng và van cấp V2. ESP32 đã đóng van và sẽ tự thử lại.
+🕒 2026-11-21 21:42:29
+
+--- 21:42:33 → chat 111111111
+✅ <b>Hết cảnh báo rò rỉ</b>
+Mực nước ổn định trở lại
+🕒 2026-11-21 21:42:33
+
+--- 21:43:43 → chat 111111111
+🔁 <b>NHẮC LẠI (1/3) – BỒN CẠN – BƠM ĐÃ BỊ KHÓA</b>
+Bồn cạn – khóa bơm
+Cảnh báo đã kéo dài 2 phút 1 giây và chưa ai xác nhận.
+👉 Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %.
+Gõ /xacnhan để dừng nhắc lại.
+🕒 2026-11-21 21:43:43
+
+--- 21:45:43 → chat 111111111
+🔁 <b>NHẮC LẠI (2/3) – BỒN CẠN – BƠM ĐÃ BỊ KHÓA</b>
+Bồn cạn – khóa bơm
+Cảnh báo đã kéo dài 4 phút 1 giây và chưa ai xác nhận.
+👉 Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %.
+Gõ /xacnhan để dừng nhắc lại.
+🕒 2026-11-21 21:45:43
+
+--- 21:46:01 → chat 111111111
+⛔ <b>ĐÃ KHÓA CHÂM BỒN (HỎNG 3 LẦN LIỀN)</b>
+Cấp nước hỏng 3 lần liền – khóa van cấp, cần kiểm tra nguồn nước
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 6 %
+👉 Kiểm tra nguồn nước, sửa xong gõ /mokhoacap hoặc /capnuoc_mo để mở khóa.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 21:46:01
+
+--- 21:47:43 → chat 111111111
+🔁 <b>NHẮC LẠI (3/3) – BỒN CẠN – BƠM ĐÃ BỊ KHÓA</b>
+Bồn cạn – khóa bơm
+Cảnh báo đã kéo dài 6 phút 1 giây và chưa ai xác nhận.
+👉 Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %.
+Đây là lần nhắc cuối.
+🕒 2026-11-21 21:47:43
+
+--- 21:48:03 → chat 111111111
+🔁 <b>NHẮC LẠI (1/3) – ĐÃ KHÓA CHÂM BỒN (HỎNG 3 LẦN LIỀN)</b>
+Cấp nước hỏng 3 lần liền – khóa van cấp, cần kiểm tra nguồn nước
+Cảnh báo đã kéo dài 2 phút 3 giây và chưa ai xác nhận.
+👉 Kiểm tra nguồn nước, sửa xong gõ /mokhoacap hoặc /capnuoc_mo để mở khóa.
+Gõ /xacnhan để dừng nhắc lại.
+🕒 2026-11-21 21:48:03
+

@@ -1,0 +1,40 @@
+{
+ "at": 1795272988471,
+ "verdict": "ok",
+ "reasons": [],
+ "online": true,
+ "telAgeS": 1,
+ "link": {
+  "rx": 69,
+  "lost": 0,
+  "lossPct": 0,
+  "dup": 0,
+  "reboots": 0,
+  "lastSeq": 69
+ },
+ "rtt": {
+  "n": 3,
+  "last": 230,
+  "avg": 275,
+  "p50": 269,
+  "p95": 325,
+  "max": 325,
+  "sent": 3,
+  "lost": 0
+ },
+ "cmd": {
+  "sent": 13,
+  "ok": 13,
+  "rejected": 0,
+  "timeout": 0,
+  "blocked": 0,
+  "late": 0
+ },
+ "tg": {
+  "enabled": true,
+  "pollAgeS": 3,
+  "lastSendAgeS": 71,
+  "fails": 0,
+  "retries": 0
+ }
+}

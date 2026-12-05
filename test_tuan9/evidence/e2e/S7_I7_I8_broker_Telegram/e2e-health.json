@@ -1,0 +1,42 @@
+{
+ "at": 1795273154421,
+ "verdict": "warn",
+ "reasons": [
+  "Mất 48.2 % bản tin"
+ ],
+ "online": true,
+ "telAgeS": 2,
+ "link": {
+  "rx": 43,
+  "lost": 40,
+  "lossPct": 48.2,
+  "dup": 0,
+  "reboots": 0,
+  "lastSeq": 83
+ },
+ "rtt": {
+  "n": 4,
+  "last": 166,
+  "avg": 245,
+  "p50": 293,
+  "p95": 350,
+  "max": 350,
+  "sent": 4,
+  "lost": 0
+ },
+ "cmd": {
+  "sent": 2,
+  "ok": 2,
+  "rejected": 0,
+  "timeout": 0,
+  "blocked": 0,
+  "late": 0
+ },
+ "tg": {
+  "enabled": true,
+  "pollAgeS": 2,
+  "lastSendAgeS": 55,
+  "fails": 2,
+  "retries": 8
+ }
+}

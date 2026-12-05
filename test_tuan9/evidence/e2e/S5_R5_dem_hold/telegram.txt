@@ -1,0 +1,11 @@
+--- 21:44:34 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 21:44:34
+
+--- 21:44:46 → chat 111111111
+⏳ Đã gửi lệnh BẬT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 21:44:46 → chat 111111111
+✅ ESP32 đã thực hiện: Bật phun (bơm ON, tự tắt sau 60s) (giữ MANUAL) <i>(4 ms)</i>
+

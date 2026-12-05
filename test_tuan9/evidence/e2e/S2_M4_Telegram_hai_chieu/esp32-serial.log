@@ -1,0 +1,212 @@
+21:54:51 >>> log0
+21:54:51 [t=    0.0] === Dàn phun sương – Firmware V5.2 (Tuần 9: kiểm thử hệ thống) ===
+21:54:51 [t=    0.0] Topic gốc: phunsuong07/nhom07/garden01
+21:54:51 [t=    0.0] Lệnh: p1/p0 (bơm = phun), f1/f0 (van cấp), on/off (phun), a1/a0 (auto/manual), s (trạng thái), c (thông số), fr (mở khóa châm bồn), net0/net1 (giả lập mất/có mạng), log0/log1 (log PUB), h (trợ giúp)
+21:54:51 [t=    0.0] ===== THÔNG SỐ CALIBRATION =====
+21:54:51 [t=    0.0] R1 nhiệt bật/tắt: 32.0 / 30.0 °C
+21:54:51 [t=    0.0] R1 ẩm bật/tắt   : 60 / 70 %
+21:54:51 [t=    0.0] R9 mức 1: T >= 32°C -> phun 15s / nghỉ 20s
+21:54:51 [t=    0.0] R9 mức 2: T >= 35°C -> phun 30s / nghỉ 15s
+21:54:51 [t=    0.0] R9 mức 3: T >= 38°C -> phun 40s / nghỉ 10s
+21:54:51 [t=    0.0] R10 bồn < 30% -> chỉ phun mức 1
+21:54:51 [t=    0.0] R11 bơm tay tự tắt sau 60s, MANUAL về AUTO sau 120s
+21:54:51 [t=    0.0] E1 van cấp mở 45s phải tăng >= 2%, thử lại sau 60s, khóa sau 3 lần
+21:54:51 [t=    0.0] E3 DO ướt & AO > 2500 hoặc DO khô & AO < 1000 kéo dài 30s -> cảnh báo
+21:54:51 [t=    0.0] R2 AO ướt < 1500, xác nhận 2 lần, khóa sau mưa 30s
+21:54:51 [t=    0.0] Bồn: rỗng 100cm, đầy 20cm
+21:54:51 [t=    0.0] R3 châm bật/tắt : 30 / 90 %
+21:54:51 [t=    0.0] R4 khóa bơm < 10%, phun lại >= 20%, chống tràn >= 95%
+21:54:51 [t=    0.0] Lọc: DHT TB 3 lần, mưa TB 10 mẫu, siêu âm trung vị 5 lần, lỗi sau 3 lần hỏng
+21:54:51 [t=    0.0] Chế độ thời gian: DEMO
+21:54:51 [t=    0.0] MQTT: broker.hivemq.com:1883, topic gốc phunsuong07/nhom07/garden01
+21:54:51 [t=    0.0] [CMD][SERIAL] Tắt log PUB
+21:54:51 [t=    0.0] [NET] Wi-Fi OK, IP=10.13.37.2, RSSI=-52 dBm
+21:54:51 [t=    0.0] [MQTT] Đang kết nối broker.hivemq.com:1883 (client ps26-nhom07-7dd81d)...
+21:54:51 @@CONNECT ps26-nhom07-7dd81d	phunsuong07/nhom07/garden01/status	1	offline
+21:54:51 [t=    0.0] [MQTT] Đã kết nối (lần kết nối lại: 0)
+21:54:51 @@PUB 0.0	1	phunsuong07/nhom07/garden01/status	online
+21:54:51 @@SUB phunsuong07/nhom07/garden01/cmd
+21:54:51 [t=    0.0] [SUB] Đăng ký phunsuong07/nhom07/garden01/cmd (QoS 1)
+21:54:51 @@PUB 0.0	1	phunsuong07/nhom07/garden01/config	{"tempOn":32,"tempOff":30,"humOn":60,"humOff":70,"rainAoWet":1500,"rainLockS":30,"levels":[[32,15,20],[35,30,15],[38,40,10]],"levelSave":30,"manSprayMaxS":60,"manTimeoutS":120,"fillCheckS":45,"fillMinRise":2,"fillRetryS":60,"fillMaxTries":3,"rainMismatchS":30,"fillOn":30,"fillOff":90,"levelDry":10,"levelSprayMin":20,"levelOverflow":95,"demoTiming":true,"seq":1}
+21:54:51 @@PUB 0.0	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":0,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":0,"seq":2}
+21:54:51 @@PUB 0.0	0	phunsuong07/nhom07/garden01/event	{"type":"NET","code":"MQTT_CONNECTED","level":"info","msg":"Kết nối MQTT, số lần kết nối lại: 0","mode":"AUTO","state":"IDLE","up":0,"seq":3}
+21:54:53 [t=    2.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:54:55 [t=    4.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:54:56 @@PUB 5.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":5,"seq":4}
+21:54:57 [t=    6.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:54:59 [t=    8.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:55:01 >>> @mqtt {"cmd":"ping","id":"nr-ping-1795272901564-743"}
+21:55:01 [t=    9.9] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"ping","id":"nr-ping-1795272901564-743"}
+21:55:01 @@PUB 9.9	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-ping-1795272901564-743","cmd":"ping","value":"","ok":true,"msg":"pong","mode":"AUTO","state":"IDLE","seq":5}
+21:55:01 @@PUB 10.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":10,"seq":6}
+21:55:01 [t=   10.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:55:03 [t=   12.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:55:04 >>> @mqtt {"cmd":"spray","value":"on","id":"nr-telegram-1795272904253-110"}
+21:55:04 [t=   12.7] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"on","id":"nr-telegram-1795272904253-110"}
+21:55:04 @@PIN 26 1 12.720
+21:55:04 [t=   12.7] [ACT] Bật bơm -> đang phun sương
+21:55:04 [t=   12.7] [CMD][MQTT] Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)
+21:55:04 @@PUB 12.7	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272904253-110","cmd":"spray","value":"on","ok":true,"msg":"Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":7}
+21:55:04 @@PUB 12.7	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":true,"fill":false,"stateSec":12,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":12,"seq":8}
+21:55:05 >>> @mqtt {"cmd":"spray","value":"off","id":"nr-telegram-1795272905548-252"}
+21:55:05 [t=   13.9] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"off","id":"nr-telegram-1795272905548-252"}
+21:55:05 @@PIN 26 0 13.941
+21:55:05 [t=   13.9] [ACT] Tắt bơm -> đã dừng phun
+21:55:05 [t=   13.9] [CMD][MQTT] Dừng phun (bơm OFF) (tự về AUTO sau 120s)
+21:55:05 @@PUB 13.9	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272905548-252","cmd":"spray","value":"off","ok":true,"msg":"Dừng phun (bơm OFF) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":9}
+21:55:05 @@PUB 13.9	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":13,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":13,"seq":10}
+21:55:05 [t=   14.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:55:06 @@PUB 15.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":15,"seq":11}
+21:55:06 >>> @mqtt {"cmd":"fill","value":"on","id":"nr-telegram-1795272906752-223"}
+21:55:06 [t=   15.1] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"on","id":"nr-telegram-1795272906752-223"}
+21:55:06 @@PIN 13 1 15.133
+21:55:06 [t=   15.1] [CMD] Van cấp ON
+21:55:06 @@PUB 15.1	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_ON","level":"info","msg":"[CMD] Van cấp ON","mode":"MANUAL","state":"IDLE","up":15,"seq":12}
+21:55:06 [t=   15.1] [CMD][MQTT] Van cấp ON (tự về AUTO sau 120s)
+21:55:06 @@PUB 15.1	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272906752-223","cmd":"fill","value":"on","ok":true,"msg":"Van cấp ON (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":13}
+21:55:06 @@PUB 15.1	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":true,"stateSec":15,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":15,"seq":14}
+21:55:07 [t=   16.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+21:55:08 >>> @mqtt {"cmd":"fill","value":"off","id":"nr-telegram-1795272908033-351"}
+21:55:08 [t=   16.5] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"off","id":"nr-telegram-1795272908033-351"}
+21:55:08 @@PIN 13 0 16.506
+21:55:08 [t=   16.5] [CMD] Van cấp OFF
+21:55:08 @@PUB 16.5	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_OFF","level":"info","msg":"[CMD] Van cấp OFF","mode":"MANUAL","state":"IDLE","up":16,"seq":15}
+21:55:08 [t=   16.5] [CMD][MQTT] Van cấp OFF (tự về AUTO sau 120s)
+21:55:08 @@PUB 16.5	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272908033-351","cmd":"fill","value":"off","ok":true,"msg":"Van cấp OFF (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":16}
+21:55:08 @@PUB 16.5	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":16,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":16,"seq":17}
+21:55:09 >>> @mqtt {"cmd":"spray","value":"on","id":"nr-telegram-1795272909415-793"}
+21:55:09 [t=   17.8] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"on","id":"nr-telegram-1795272909415-793"}
+21:55:09 @@PIN 26 1 17.825
+21:55:09 [t=   17.8] [ACT] Bật bơm -> đang phun sương
+21:55:09 [t=   17.8] [CMD][MQTT] Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)
+21:55:09 @@PUB 17.8	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272909415-793","cmd":"spray","value":"on","ok":true,"msg":"Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":18}
+21:55:09 @@PUB 17.8	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":true,"fill":false,"stateSec":17,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":17,"seq":19}
+21:55:09 [t=   18.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=ON VanCấp=OFF | NET=MQTT OK
+21:55:10 >>> @mqtt {"cmd":"spray","value":"off","id":"nr-telegram-1795272910636-728"}
+21:55:10 [t=   19.1] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"off","id":"nr-telegram-1795272910636-728"}
+21:55:10 @@PIN 26 0 19.118
+21:55:10 [t=   19.1] [ACT] Tắt bơm -> đã dừng phun
+21:55:10 [t=   19.1] [CMD][MQTT] Dừng phun (bơm OFF) (tự về AUTO sau 120s)
+21:55:10 @@PUB 19.1	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272910636-728","cmd":"spray","value":"off","ok":true,"msg":"Dừng phun (bơm OFF) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":20}
+21:55:10 @@PUB 19.1	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":19,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":19,"seq":21}
+21:55:11 @@PUB 20.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":20,"seq":22}
+21:55:11 [t=   20.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:55:12 >>> @mqtt {"cmd":"fill","value":"on","id":"nr-telegram-1795272911918-501"}
+21:55:12 [t=   20.3] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"on","id":"nr-telegram-1795272911918-501"}
+21:55:12 @@PIN 13 1 20.318
+21:55:12 [t=   20.3] [CMD] Van cấp ON
+21:55:12 @@PUB 20.3	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_ON","level":"info","msg":"[CMD] Van cấp ON","mode":"MANUAL","state":"IDLE","up":20,"seq":23}
+21:55:12 [t=   20.3] [CMD][MQTT] Van cấp ON (tự về AUTO sau 120s)
+21:55:12 @@PUB 20.3	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272911918-501","cmd":"fill","value":"on","ok":true,"msg":"Van cấp ON (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":24}
+21:55:12 @@PUB 20.3	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":true,"stateSec":20,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":20,"seq":25}
+21:55:13 >>> @mqtt {"cmd":"fill","value":"off","id":"nr-telegram-1795272913222-892"}
+21:55:13 [t=   21.7] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"off","id":"nr-telegram-1795272913222-892"}
+21:55:13 @@PIN 13 0 21.658
+21:55:13 [t=   21.7] [CMD] Van cấp OFF
+21:55:13 @@PUB 21.7	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_OFF","level":"info","msg":"[CMD] Van cấp OFF","mode":"MANUAL","state":"IDLE","up":21,"seq":26}
+21:55:13 [t=   21.7] [CMD][MQTT] Van cấp OFF (tự về AUTO sau 120s)
+21:55:13 @@PUB 21.7	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272913222-892","cmd":"fill","value":"off","ok":true,"msg":"Van cấp OFF (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":27}
+21:55:13 @@PUB 21.7	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":21,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":21,"seq":28}
+21:55:13 [t=   22.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:55:14 >>> @mqtt {"cmd":"spray","value":"on","id":"nr-telegram-1795272914620-246"}
+21:55:14 [t=   23.1] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"on","id":"nr-telegram-1795272914620-246"}
+21:55:14 @@PIN 26 1 23.073
+21:55:14 [t=   23.1] [ACT] Bật bơm -> đang phun sương
+21:55:14 [t=   23.1] [CMD][MQTT] Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)
+21:55:14 @@PUB 23.1	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272914620-246","cmd":"spray","value":"on","ok":true,"msg":"Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":29}
+21:55:14 @@PUB 23.1	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":true,"fill":false,"stateSec":23,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":23,"seq":30}
+21:55:15 [t=   24.1] [MANUAL|IDLE về AUTO sau 118s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=ON VanCấp=OFF | NET=MQTT OK
+21:55:16 >>> @mqtt {"cmd":"spray","value":"off","id":"nr-telegram-1795272915877-95"}
+21:55:16 [t=   24.3] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"off","id":"nr-telegram-1795272915877-95"}
+21:55:16 @@PIN 26 0 24.340
+21:55:16 [t=   24.3] [ACT] Tắt bơm -> đã dừng phun
+21:55:16 [t=   24.3] [CMD][MQTT] Dừng phun (bơm OFF) (tự về AUTO sau 120s)
+21:55:16 @@PUB 24.3	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272915877-95","cmd":"spray","value":"off","ok":true,"msg":"Dừng phun (bơm OFF) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":31}
+21:55:16 @@PUB 24.3	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":24,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":24,"seq":32}
+21:55:16 @@PUB 25.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":25,"seq":33}
+21:55:17 >>> @mqtt {"cmd":"fill","value":"on","id":"nr-telegram-1795272917187-979"}
+21:55:17 [t=   25.6] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"on","id":"nr-telegram-1795272917187-979"}
+21:55:17 @@PIN 13 1 25.577
+21:55:17 [t=   25.6] [CMD] Van cấp ON
+21:55:17 @@PUB 25.6	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_ON","level":"info","msg":"[CMD] Van cấp ON","mode":"MANUAL","state":"IDLE","up":25,"seq":34}
+21:55:17 [t=   25.6] [CMD][MQTT] Van cấp ON (tự về AUTO sau 120s)
+21:55:17 @@PUB 25.6	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272917187-979","cmd":"fill","value":"on","ok":true,"msg":"Van cấp ON (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":35}
+21:55:17 @@PUB 25.6	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":true,"stateSec":25,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":25,"seq":36}
+21:55:17 [t=   26.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+21:55:18 >>> @mqtt {"cmd":"fill","value":"off","id":"nr-telegram-1795272918488-377"}
+21:55:18 [t=   26.9] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"off","id":"nr-telegram-1795272918488-377"}
+21:55:18 @@PIN 13 0 26.920
+21:55:18 [t=   26.9] [CMD] Van cấp OFF
+21:55:18 @@PUB 26.9	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_OFF","level":"info","msg":"[CMD] Van cấp OFF","mode":"MANUAL","state":"IDLE","up":26,"seq":37}
+21:55:18 [t=   26.9] [CMD][MQTT] Van cấp OFF (tự về AUTO sau 120s)
+21:55:18 @@PUB 26.9	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272918488-377","cmd":"fill","value":"off","ok":true,"msg":"Van cấp OFF (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":38}
+21:55:18 @@PUB 26.9	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":26,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":26,"seq":39}
+21:55:19 [t=   28.1] [MANUAL|IDLE về AUTO sau 118s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:55:19 >>> @mqtt {"cmd":"spray","value":"on","id":"nr-telegram-1795272919780-977"}
+21:55:19 [t=   28.2] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"on","id":"nr-telegram-1795272919780-977"}
+21:55:19 @@PIN 26 1 28.232
+21:55:19 [t=   28.2] [ACT] Bật bơm -> đang phun sương
+21:55:19 [t=   28.2] [CMD][MQTT] Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)
+21:55:19 @@PUB 28.2	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272919780-977","cmd":"spray","value":"on","ok":true,"msg":"Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":40}
+21:55:19 @@PUB 28.2	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":true,"fill":false,"stateSec":28,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":28,"seq":41}
+21:55:21 >>> @mqtt {"cmd":"spray","value":"off","id":"nr-telegram-1795272921144-624"}
+21:55:21 [t=   29.5] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"off","id":"nr-telegram-1795272921144-624"}
+21:55:21 @@PIN 26 0 29.543
+21:55:21 [t=   29.5] [ACT] Tắt bơm -> đã dừng phun
+21:55:21 [t=   29.5] [CMD][MQTT] Dừng phun (bơm OFF) (tự về AUTO sau 120s)
+21:55:21 @@PUB 29.5	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272921144-624","cmd":"spray","value":"off","ok":true,"msg":"Dừng phun (bơm OFF) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":42}
+21:55:21 @@PUB 29.5	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":29,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":29,"seq":43}
+21:55:21 @@PUB 30.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":30,"seq":44}
+21:55:21 [t=   30.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:55:22 >>> @mqtt {"cmd":"fill","value":"on","id":"nr-telegram-1795272922392-427"}
+21:55:22 [t=   30.9] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"on","id":"nr-telegram-1795272922392-427"}
+21:55:22 @@PIN 13 1 30.885
+21:55:22 [t=   30.9] [CMD] Van cấp ON
+21:55:22 @@PUB 30.9	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_ON","level":"info","msg":"[CMD] Van cấp ON","mode":"MANUAL","state":"IDLE","up":30,"seq":45}
+21:55:22 [t=   30.9] [CMD][MQTT] Van cấp ON (tự về AUTO sau 120s)
+21:55:22 @@PUB 30.9	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272922392-427","cmd":"fill","value":"on","ok":true,"msg":"Van cấp ON (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":46}
+21:55:22 @@PUB 30.9	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":true,"stateSec":30,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":30,"seq":47}
+21:55:23 [t=   32.1] [MANUAL|IDLE về AUTO sau 118s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+21:55:23 >>> @mqtt {"cmd":"fill","value":"off","id":"nr-telegram-1795272923794-384"}
+21:55:23 [t=   32.2] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"off","id":"nr-telegram-1795272923794-384"}
+21:55:23 @@PIN 13 0 32.186
+21:55:23 [t=   32.2] [CMD] Van cấp OFF
+21:55:23 @@PUB 32.2	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_OFF","level":"info","msg":"[CMD] Van cấp OFF","mode":"MANUAL","state":"IDLE","up":32,"seq":48}
+21:55:23 [t=   32.2] [CMD][MQTT] Van cấp OFF (tự về AUTO sau 120s)
+21:55:23 @@PUB 32.2	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272923794-384","cmd":"fill","value":"off","ok":true,"msg":"Van cấp OFF (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":49}
+21:55:23 @@PUB 32.2	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":32,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":32,"seq":50}
+21:55:25 >>> @mqtt {"cmd":"spray","value":"on","id":"nr-telegram-1795272925095-12"}
+21:55:25 [t=   33.5] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"on","id":"nr-telegram-1795272925095-12"}
+21:55:25 @@PIN 26 1 33.480
+21:55:25 [t=   33.5] [ACT] Bật bơm -> đang phun sương
+21:55:25 [t=   33.5] [CMD][MQTT] Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)
+21:55:25 @@PUB 33.5	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272925095-12","cmd":"spray","value":"on","ok":true,"msg":"Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":51}
+21:55:25 @@PUB 33.5	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":true,"fill":false,"stateSec":33,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":33,"seq":52}
+21:55:25 [t=   34.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=ON VanCấp=OFF | NET=MQTT OK
+21:55:26 >>> @mqtt {"cmd":"spray","value":"off","id":"nr-telegram-1795272926326-566"}
+21:55:26 [t=   34.7] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"spray","value":"off","id":"nr-telegram-1795272926326-566"}
+21:55:26 @@PIN 26 0 34.746
+21:55:26 [t=   34.7] [ACT] Tắt bơm -> đã dừng phun
+21:55:26 [t=   34.7] [CMD][MQTT] Dừng phun (bơm OFF) (tự về AUTO sau 120s)
+21:55:26 @@PUB 34.7	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272926326-566","cmd":"spray","value":"off","ok":true,"msg":"Dừng phun (bơm OFF) (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":53}
+21:55:26 @@PUB 34.7	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":34,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":34,"seq":54}
+21:55:26 @@PUB 35.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":35,"seq":55}
+21:55:27 >>> @mqtt {"cmd":"fill","value":"on","id":"nr-telegram-1795272927548-557"}
+21:55:27 [t=   36.0] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"on","id":"nr-telegram-1795272927548-557"}
+21:55:27 @@PIN 13 1 36.043
+21:55:27 [t=   36.0] [CMD] Van cấp ON
+21:55:27 @@PUB 36.0	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_ON","level":"info","msg":"[CMD] Van cấp ON","mode":"MANUAL","state":"IDLE","up":36,"seq":56}
+21:55:27 [t=   36.0] [CMD][MQTT] Van cấp ON (tự về AUTO sau 120s)
+21:55:27 @@PUB 36.0	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272927548-557","cmd":"fill","value":"on","ok":true,"msg":"Van cấp ON (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":57}
+21:55:27 @@PUB 36.0	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":true,"stateSec":36,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":36,"seq":58}
+21:55:27 [t=   36.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+21:55:29 >>> @mqtt {"cmd":"fill","value":"off","id":"nr-telegram-1795272928949-70"}
+21:55:29 [t=   37.4] [SUB] phunsuong07/nhom07/garden01/cmd {"cmd":"fill","value":"off","id":"nr-telegram-1795272928949-70"}
+21:55:29 @@PIN 13 0 37.368
+21:55:29 [t=   37.4] [CMD] Van cấp OFF
+21:55:29 @@PUB 37.4	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_OFF","level":"info","msg":"[CMD] Van cấp OFF","mode":"MANUAL","state":"IDLE","up":37,"seq":59}
+21:55:29 [t=   37.4] [CMD][MQTT] Van cấp OFF (tự về AUTO sau 120s)
+21:55:29 @@PUB 37.4	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"nr-telegram-1795272928949-70","cmd":"fill","value":"off","ok":true,"msg":"Van cấp OFF (tự về AUTO sau 120s)","mode":"MANUAL","state":"IDLE","seq":60}
+21:55:29 @@PUB 37.4	1	phunsuong07/nhom07/garden01/state	{"mode":"MANUAL","state":"IDLE","pump":false,"fill":false,"stateSec":37,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":120,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"alerts":[],"rssi":-52,"reconnects":0,"up":37,"seq":61}
+21:55:29 [t=   38.1] [MANUAL|IDLE về AUTO sau 119s] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+21:55:31 >>> @quit

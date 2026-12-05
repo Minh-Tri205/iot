@@ -1,0 +1,327 @@
+[
+ {
+  "time": "2026-11-21 21:54:51",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:54:51",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:55:09",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s)"
+ },
+ {
+  "time": "2026-11-21 21:55:11",
+  "type": "RULE",
+  "code": "SPRAY_LEVEL_UP",
+  "level": "info",
+  "source": "device",
+  "msg": "Nhiệt tăng lên 36.0°C -> nâng R9 mức 2: phun 30s/nghỉ 15s"
+ },
+ {
+  "time": "2026-11-21 21:55:13",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 21:55:13",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "SPRAYING -> RAIN_LOCK (R2: có mưa)"
+ },
+ {
+  "time": "2026-11-21 21:55:17",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 21:55:20",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh spray=on"
+ },
+ {
+  "time": "2026-11-21 21:55:20",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) (độ trễ 246 ms)",
+  "latencyMs": 246
+ },
+ {
+  "time": "2026-11-21 21:55:25",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh spray=off"
+ },
+ {
+  "time": "2026-11-21 21:55:26",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 328 ms)",
+  "latencyMs": 328
+ },
+ {
+  "time": "2026-11-21 21:55:31",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh fill=on"
+ },
+ {
+  "time": "2026-11-21 21:55:32",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 21:55:32",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 304 ms)",
+  "latencyMs": 304
+ },
+ {
+  "time": "2026-11-21 21:55:37",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh fill=off"
+ },
+ {
+  "time": "2026-11-21 21:55:37",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 21:55:37",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 331 ms)",
+  "latencyMs": 331
+ },
+ {
+  "time": "2026-11-21 21:55:43",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh spray=on"
+ },
+ {
+  "time": "2026-11-21 21:55:43",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) (độ trễ 259 ms)",
+  "latencyMs": 259
+ },
+ {
+  "time": "2026-11-21 21:55:48",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh spray=off"
+ },
+ {
+  "time": "2026-11-21 21:55:48",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 280 ms)",
+  "latencyMs": 280
+ },
+ {
+  "time": "2026-11-21 21:55:53",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh fill=on"
+ },
+ {
+  "time": "2026-11-21 21:55:54",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 21:55:54",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 249 ms)",
+  "latencyMs": 249
+ },
+ {
+  "time": "2026-11-21 21:55:59",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh fill=off"
+ },
+ {
+  "time": "2026-11-21 21:55:59",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 21:55:59",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 341 ms)",
+  "latencyMs": 341
+ },
+ {
+  "time": "2026-11-21 21:56:04",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh spray=on"
+ },
+ {
+  "time": "2026-11-21 21:56:05",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) (độ trễ 248 ms)",
+  "latencyMs": 248
+ },
+ {
+  "time": "2026-11-21 21:56:10",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh spray=off"
+ },
+ {
+  "time": "2026-11-21 21:56:10",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 218 ms)",
+  "latencyMs": 218
+ },
+ {
+  "time": "2026-11-21 21:56:15",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh fill=on"
+ },
+ {
+  "time": "2026-11-21 21:56:15",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 21:56:15",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 357 ms)",
+  "latencyMs": 357
+ },
+ {
+  "time": "2026-11-21 21:56:21",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh fill=off"
+ },
+ {
+  "time": "2026-11-21 21:56:21",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 21:56:21",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 372 ms)",
+  "latencyMs": 372
+ },
+ {
+  "time": "2026-11-21 21:56:26",
+  "type": "CMD",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "Gửi lệnh mode=auto"
+ },
+ {
+  "time": "2026-11-21 21:56:27",
+  "type": "ACK",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "dashboard",
+  "msg": "OK: Chế độ AUTO (bắt đầu từ IDLE) (độ trễ 218 ms)",
+  "latencyMs": 218
+ }
+]

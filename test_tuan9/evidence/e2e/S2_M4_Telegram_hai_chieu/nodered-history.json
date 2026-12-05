@@ -1,0 +1,446 @@
+[
+ {
+  "time": "2026-11-21 21:54:51",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:54:51",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:55:04",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:04",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) (độ trễ 266 ms)",
+  "latencyMs": 266
+ },
+ {
+  "time": "2026-11-21 21:55:05",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:05",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 187 ms)",
+  "latencyMs": 187
+ },
+ {
+  "time": "2026-11-21 21:55:06",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:06",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 21:55:06",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 239 ms)",
+  "latencyMs": 239
+ },
+ {
+  "time": "2026-11-21 21:55:08",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:08",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 21:55:08",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 364 ms)",
+  "latencyMs": 364
+ },
+ {
+  "time": "2026-11-21 21:55:09",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:09",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) (độ trễ 177 ms)",
+  "latencyMs": 177
+ },
+ {
+  "time": "2026-11-21 21:55:10",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:10",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 258 ms)",
+  "latencyMs": 258
+ },
+ {
+  "time": "2026-11-21 21:55:11",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:12",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 21:55:12",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 295 ms)",
+  "latencyMs": 295
+ },
+ {
+  "time": "2026-11-21 21:55:13",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:13",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 21:55:13",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 347 ms)",
+  "latencyMs": 347
+ },
+ {
+  "time": "2026-11-21 21:55:14",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:14",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) (độ trễ 220 ms)",
+  "latencyMs": 220
+ },
+ {
+  "time": "2026-11-21 21:55:15",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:16",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 270 ms)",
+  "latencyMs": 270
+ },
+ {
+  "time": "2026-11-21 21:55:17",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:17",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 21:55:17",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 259 ms)",
+  "latencyMs": 259
+ },
+ {
+  "time": "2026-11-21 21:55:18",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:18",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 21:55:18",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 274 ms)",
+  "latencyMs": 274
+ },
+ {
+  "time": "2026-11-21 21:55:19",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:20",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) (độ trễ 319 ms)",
+  "latencyMs": 319
+ },
+ {
+  "time": "2026-11-21 21:55:21",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:21",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 237 ms)",
+  "latencyMs": 237
+ },
+ {
+  "time": "2026-11-21 21:55:22",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:22",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 21:55:22",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 373 ms)",
+  "latencyMs": 373
+ },
+ {
+  "time": "2026-11-21 21:55:23",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:24",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 21:55:24",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 283 ms)",
+  "latencyMs": 283
+ },
+ {
+  "time": "2026-11-21 21:55:25",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:25",
+  "type": "ACK",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) (độ trễ 203 ms)",
+  "latencyMs": 203
+ },
+ {
+  "time": "2026-11-21 21:55:26",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:26",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 197 ms)",
+  "latencyMs": 197
+ },
+ {
+  "time": "2026-11-21 21:55:27",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:27",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 21:55:27",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 353 ms)",
+  "latencyMs": 353
+ },
+ {
+  "time": "2026-11-21 21:55:28",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 21:55:29",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 21:55:29",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 320 ms)",
+  "latencyMs": 320
+ },
+ {
+  "time": "2026-11-21 21:55:30",
+  "type": "SECURITY",
+  "code": "TG_DENIED",
+  "level": "warning",
+  "source": "telegram",
+  "msg": "Từ chối lệnh \"/ketnoi\" từ chat 999999999 (@nguoi_la) – không có trong danh sách"
+ }
+]

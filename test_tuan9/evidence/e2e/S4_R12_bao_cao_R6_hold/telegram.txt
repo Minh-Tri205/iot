@@ -1,0 +1,58 @@
+--- 21:41:29 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 21:41:28
+
+--- 21:41:31 → chat 111111111
+📋 <b>BÁO CÁO NGÀY 21/11/2026</b> · 21:41
+💦 Thời gian phun: <b>0 s</b> / hạn mức 1 ph 0 s (0 %)
+🔁 Số đợt phun: <b>0</b>
+🌡 Nhiệt độ: cao nhất <b>— °C</b> · thấp nhất — °C
+💧 Độ ẩm thấp nhất: — %
+🛢 Bồn thấp nhất: — % · hiện tại <b>— %</b>
+✅ Không có cảnh báo nào trong ngày
+📡 Lệnh điều khiển: độ trễ TB —
+
+--- 21:43:03 → chat 111111111
+⏱ <b>ĐÃ HẾT HẠN MỨC PHUN HÔM NAY</b>
+Đã phun 60s, vượt hạn mức 60s/ngày – khóa phun đến hết ngày
+
+Số đo gần nhất: 🌡 36,0 °C · 💧 40 % · 🛢 bồn 75 %
+👉 Node-RED khóa phun đến hết ngày để tiết kiệm nước.
+🕒 2026-11-21 21:43:03
+
+--- 21:43:07 → chat 111111111
+🌧 <b>CÓ MƯA – ĐÃ DỪNG PHUN</b>
+Có mưa – dừng phun
+
+Số đo gần nhất: 🌡 36,0 °C · 💧 40 % · 🛢 bồn 75 %
+👉 Hệ thống tự khóa phun đến khi tạnh và hết thời gian chờ.
+🕒 2026-11-21 21:43:07
+
+--- 21:43:17 → chat 111111111
+✅ <b>Hết cảnh báo mưa</b>
+Tạnh mưa
+🕒 2026-11-21 21:43:17
+
+--- 21:45:18 → chat 111111111
+📋 <b>BÁO CÁO NGÀY 21/11/2026</b> · 21:45
+💦 Thời gian phun: <b>1 ph 0 s</b> / hạn mức 1 ph 0 s (100 %) – đã chạm hạn mức
+🔁 Số đợt phun: <b>2</b>
+🌡 Nhiệt độ: cao nhất <b>36,0 °C</b> · thấp nhất 28,0 °C
+💧 Độ ẩm thấp nhất: 40 %
+🛢 Bồn thấp nhất: 75 % · hiện tại <b>75 %</b>
+⚠️ Cảnh báo trong ngày (2): Hết hạn mức phun ×1, Có mưa ×1
+🔴 Đang hiệu lực: Hết hạn mức phun
+📡 Lệnh điều khiển: độ trễ TB 44 ms
+
+--- 21:45:18 → chat 111111111
+📋 <b>BÁO CÁO NGÀY 21/11/2026</b> · 21:45
+💦 Thời gian phun: <b>1 ph 0 s</b> / hạn mức 1 ph 0 s (100 %) – đã chạm hạn mức
+🔁 Số đợt phun: <b>2</b>
+🌡 Nhiệt độ: cao nhất <b>36,0 °C</b> · thấp nhất 28,0 °C
+💧 Độ ẩm thấp nhất: 40 %
+🛢 Bồn thấp nhất: 75 % · hiện tại <b>75 %</b>
+⚠️ Cảnh báo trong ngày (2): Hết hạn mức phun ×1, Có mưa ×1
+🔴 Đang hiệu lực: Hết hạn mức phun
+📡 Lệnh điều khiển: độ trễ TB 44 ms
+

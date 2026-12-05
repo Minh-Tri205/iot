@@ -1,0 +1,157 @@
+[
+ {
+  "time": "2026-11-21 21:56:34",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:56:34",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:56:49",
+  "type": "RULE",
+  "code": "SCHEDULE_NIGHT",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Ngoài giờ hoạt động: tắt phun, thiết bị chuyển MANUAL"
+ },
+ {
+  "time": "2026-11-21 21:56:49",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "R5",
+  "msg": "Gửi lệnh spray=off (giữ MANUAL)"
+ },
+ {
+  "time": "2026-11-21 21:56:49",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "R5",
+  "msg": "OK: Dừng phun (bơm OFF) (giữ MANUAL) (độ trễ 257 ms)",
+  "latencyMs": 257
+ },
+ {
+  "time": "2026-11-21 21:56:53",
+  "type": "ALERT",
+  "code": "DEVICE_OFFLINE",
+  "level": "critical",
+  "source": "device",
+  "msg": "Thiết bị offline (Last Will từ broker)"
+ },
+ {
+  "time": "2026-11-21 21:56:54",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 21:56:54",
+  "type": "EVENT",
+  "code": "DEVICE_REBOOT",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "ESP32 khởi động lại (seq 9 → 1) – đồng bộ lại luật"
+ },
+ {
+  "time": "2026-11-21 21:56:54",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:56:56",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)"
+ },
+ {
+  "time": "2026-11-21 21:56:57",
+  "type": "RULE",
+  "code": "RESYNC",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Ngoài giờ mà ESP32 đang AUTO (thiết bị vừa online lại) → gửi lại lệnh tắt phun + giữ MANUAL (R5)"
+ },
+ {
+  "time": "2026-11-21 21:56:57",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "SYNC",
+  "msg": "Gửi lệnh spray=off (giữ MANUAL)"
+ },
+ {
+  "time": "2026-11-21 21:56:58",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "SYNC",
+  "msg": "OK: Dừng phun (bơm OFF) (giữ MANUAL) (độ trễ 282 ms)",
+  "latencyMs": 282
+ },
+ {
+  "time": "2026-11-21 21:56:58",
+  "type": "RULE",
+  "code": "SCHEDULE_DAY",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Vào giờ hoạt động (0h): bật chế độ AUTO"
+ },
+ {
+  "time": "2026-11-21 21:56:58",
+  "type": "CMD",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "R5",
+  "msg": "Gửi lệnh mode=auto"
+ },
+ {
+  "time": "2026-11-21 21:57:08",
+  "type": "CMD_TIMEOUT",
+  "code": "mode=auto",
+  "level": "warning",
+  "source": "R5",
+  "msg": "ESP32 không phản hồi lệnh mode=auto sau 10 s – lệnh có thể chưa được thực hiện"
+ },
+ {
+  "time": "2026-11-21 21:57:36",
+  "type": "RULE",
+  "code": "RESYNC",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Trong giờ mà ESP32 còn giữ MANUAL từ lịch đêm (kiểm tra định kỳ) → gửi lại AUTO (bù lệnh vào giờ bị lỡ)"
+ },
+ {
+  "time": "2026-11-21 21:57:36",
+  "type": "CMD",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "SYNC",
+  "msg": "Gửi lệnh mode=auto"
+ },
+ {
+  "time": "2026-11-21 21:57:37",
+  "type": "ACK",
+  "code": "mode=auto",
+  "level": "info",
+  "source": "SYNC",
+  "msg": "OK: Chế độ AUTO (bắt đầu từ IDLE) (độ trễ 279 ms)",
+  "latencyMs": 279
+ }
+]

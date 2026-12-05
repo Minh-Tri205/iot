@@ -1,0 +1,200 @@
+[
+ {
+  "id": "U1",
+  "group": "Uplink",
+  "steps": "Kéo DHT22 36 °C / 40 % (AUTO), Dashboard đang mở",
+  "expect": "ESP32 tự bật bơm (R1); Dashboard chuyển “Đang phun” + chip mức phun; đo thời gian ESP32 phát → Dashboard hiện",
+  "ok": true,
+  "actual": "Kéo cảm biến → ESP32 quyết định phun: 3979 ms (gồm chu kỳ đọc + lọc DHT); ESP32 phát → Dashboard hiện: 863 ms",
+  "scenario": "S1"
+ },
+ {
+  "id": "U2",
+  "group": "Uplink",
+  "steps": "Vặn biến trở mưa xuống thấp + gạt công tắc mưa (đang phun)",
+  "expect": "ESP32 dừng phun (R2), cảnh báo RAIN đi lên tới Telegram và Dashboard; đo thời gian ESP32 phát → nơi nhận",
+  "ok": true,
+  "actual": "ESP32 phát → Telegram: 117 ms; → Dashboard: 929 ms | 🌧 CÓ MƯA – ĐÃ DỪNG PHUN ⏎ Có mưa – dừng phun ⏎  ⏎ Số đo gần nhất: 🌡 36,0 °C · 💧 40 % · 🛢 b…",
+  "scenario": "S1"
+ },
+ {
+  "id": "D1",
+  "group": "Downlink",
+  "steps": "Bấm lần lượt Bật phun / Tắt phun / Mở van cấp / Đóng van cấp, lặp 3 vòng (12 lệnh)",
+  "expect": "12/12 lệnh làm relay đổi đúng trạng thái và Dashboard hiện “ESP32 đã thực hiện”",
+  "ok": true,
+  "actual": "12/12 đạt. Bấm → relay: n=12, trung vị 201 ms, p95 220 ms, max 220 ms. Bấm → toast: n=12, trung vị 975 ms, p95 1017 ms, max 1017 ms",
+  "scenario": "S1"
+ },
+ {
+  "id": "D2",
+  "group": "Dashboard",
+  "steps": "Xem thẻ “Kết nối đầu-cuối” sau các bước trên",
+  "expect": "Thẻ báo Ổn định, khứ hồi ping có số liệu, lệnh gửi = thực hiện, 0 quá hạn, không lỗi JavaScript",
+  "ok": true,
+  "actual": "verdict=ok, lệnh {'sent': 13, 'ok': 13, 'rejected': 0, 'timeout': 0, 'blocked': 0, 'late': 0}, khứ hồi 269/325 ms (p50/p95), lỗi JS 0",
+  "scenario": "S1"
+ },
+ {
+  "id": "T1",
+  "group": "Downlink",
+  "steps": "Gửi 20 lệnh Telegram xen kẽ /phun_bat /phun_tat /capnuoc_mo /capnuoc_dong",
+  "expect": "20/20 lệnh tới relay đúng trạng thái, bot trả “✅ ESP32 đã thực hiện”",
+  "ok": true,
+  "actual": "20/20 đạt. Bot nhận → relay: n=20, trung vị 128 ms, p95 191 ms, max 191 ms. Bot nhận → trả lời ✅: n=20, trung vị 275 ms, p95 376 ms, max 376 ms (chưa tính thời gian Telegram thật)",
+  "scenario": "S2"
+ },
+ {
+  "id": "T2",
+  "group": "Telegram",
+  "steps": "Gõ /ketnoi",
+  "expect": "Bot trả tình trạng ESP32, bản tin mất, khứ hồi ping, thống kê lệnh",
+  "ok": true,
+  "actual": "🟢 Kết nối đầu-cuối ⏎ ESP32: online · dữ liệu cách đây 2 s · khởi động lại 0 lần ⏎ Bản tin nhận 58, mất 0 (0 %) ⏎ Khứ hồi (ping): TB 214 ms · p95 214 ms · mất 0/1 ⏎ Lệnh: gửi 20 · thực hiện 20 · từ chối 0 · quá hạn 0 · chặn (offline) 0",
+  "scenario": "S2"
+ },
+ {
+  "id": "T3",
+  "group": "Telegram",
+  "steps": "Tài khoản lạ gõ /ketnoi",
+  "expect": "Bị từ chối như mọi lệnh khác",
+  "ok": true,
+  "actual": "⛔ Chat này chưa được phép điều khiển dàn phun sương. ⏎ Gửi /id để lấy chat ID rồi nhờ nhóm thêm vào danh sách.",
+  "scenario": "S2"
+ },
+ {
+  "id": "I1",
+  "group": "Lệnh khi offline",
+  "steps": "Gõ net0 trên Serial (ESP32 mất mạng, broker gửi Last Will), rồi bấm “Bật phun” và gõ /phun_bat",
+  "expect": "Dashboard báo ngay “Không gửi được lệnh – ESP32 đang offline”; bot trả 🔌; nhật ký CMD_BLOCKED; không lệnh nào đi xuống broker",
+  "ok": true,
+  "actual": "Toast sau 856 ms; bot: 🔌 ESP32 đang offline – lệnh spray=on KHÔNG được gửi. Kiểm tra Wokwi / Wi-Fi rồi thử lại.; CMD_BLOCKED ×2; lệnh tới broker: 0",
+  "scenario": "S3"
+ },
+ {
+  "id": "I2a",
+  "group": "Lệnh không phản hồi",
+  "steps": "Mạng giả lập chặn chiều xuống (lệnh mất giữa broker và ESP32), gõ /phun_bat",
+  "expect": "Sau 10 s bot báo “⚠️ ESP32 không phản hồi lệnh spray=on sau 10 s”; nhật ký CMD_TIMEOUT",
+  "ok": true,
+  "actual": "sau 10.3 s: ⚠️ ESP32 không phản hồi lệnh spray=on sau 10 s – lệnh có thể chưa được thực hiện. Gõ /trangthai hoặc /ketnoi để kiểm tra…",
+  "scenario": "S3"
+ },
+ {
+  "id": "I2b",
+  "group": "Lệnh không phản hồi",
+  "steps": "Mạng giả lập làm lệnh tới ESP32 chậm 13 s, gõ /phun_tat",
+  "expect": "10 s: báo không phản hồi; ~13 s: “ℹ️ Phản hồi trễ – ✅ ESP32 đã thực hiện …”; thống kê late = 1",
+  "ok": true,
+  "actual": "quá hạn sau 11.8 s, phản hồi trễ sau 13.2 s: ℹ️ Phản hồi trễ – ✅ ESP32 đã thực hiện: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (13214 ms)",
+  "scenario": "S3"
+ },
+ {
+  "id": "I3",
+  "group": "Lệnh lặp (QoS 1)",
+  "steps": "Mạng giả lập giao mỗi lệnh 2 lần (như broker gửi lại QoS 1), gõ /capnuoc_mo",
+  "expect": "ESP32 mở van đúng 1 lần (1 event FILL_ON), lần 2 trả “(lệnh lặp – không thực hiện lại)”; Node-RED không lỗi, thống kê thực hiện tăng 1",
+  "ok": true,
+  "actual": "FILL_ON ×1, ack ×2; ack 2: Van cấp ON (tự về AUTO sau 120s) (lệnh lặp – không thực hiện lại); nhật ký: ['OK: Van cấp ON (tự về AUTO sau 120s) (độ', 'OK: Van cấp ON (tự về AUTO sau 120s) (lệ']",
+  "scenario": "S4"
+ },
+ {
+  "id": "I4",
+  "group": "Mất bản tin / trễ cao",
+  "steps": "Mạng giả lập 3 phút: mất 10 % telemetry, trễ 300 ± 200 ms mỗi chiều",
+  "expect": "Node-RED đếm đúng số bản tin mất theo seq (= số bản tin mạng giả lập đã bỏ); không báo nhầm mất tín hiệu (R7)",
+  "ok": true,
+  "actual": "Mạng bỏ 2 telemetry; Node-RED đếm mất 2/59 (3.4 %); DEVICE_SILENT ×0; khứ hồi p95 898 ms",
+  "scenario": "S4"
+ },
+ {
+  "id": "I4b",
+  "group": "Mất bản tin / trễ cao",
+  "steps": "Xem nhật ký Node-RED trong lúc mất bản tin",
+  "expect": "Có dòng NET SEQ_GAP (tối đa 1 dòng/phút, không ngập nhật ký)",
+  "ok": true,
+  "actual": "2 dòng SEQ_GAP: Mất 1 bản tin (seq 18 → 20); tổng mất 1/20",
+  "scenario": "S4"
+ },
+ {
+  "id": "I5a",
+  "group": "Node-RED khởi động lại",
+  "steps": "36 °C / 40 %: phun 1 đợt 30 s, rồi tắt và chạy lại Node-RED",
+  "expect": "Nhật ký STATE_RESTORE; bộ đếm hôm nay đọc lại từ phunsuong-state.json (không về 0)",
+  "ok": true,
+  "actual": "Node-RED khởi động lại: khôi phục bộ đếm hôm nay (đã phun 41 s, 2 đợt, lưu lúc 2026-11-21 21:56:54) | sau khởi động lại: daily.spraySec = 41 s",
+  "scenario": "S5"
+ },
+ {
+  "id": "I5c",
+  "group": "Node-RED khởi động lại",
+  "steps": "Ngay sau khi Node-RED chạy lại (ESP32 không khởi động lại), gõ /capnuoc_mo",
+  "expect": "Node-RED nhận đúng ESP32 đang online (bản tin status retained không bị bỏ), lệnh đi xuống và có ✅",
+  "ok": true,
+  "actual": "online=True sau 2 s; ✅ ESP32 đã thực hiện: Van cấp ON (tự về AUTO sau 120s) (223 ms)",
+  "scenario": "S5"
+ },
+ {
+  "id": "I5b",
+  "group": "Node-RED khởi động lại",
+  "steps": "Để hệ thống tiếp tục phun",
+  "expect": "R6 chạm hạn mức khi TỔNG cả ngày (trước + sau khởi động lại) đạt 60 s, không phải 60 s tính lại từ đầu",
+  "ok": true,
+  "actual": "Đã phun 61s, vượt hạn mức 60s/ngày – khóa phun đến hết ngày | bơm thực chạy tổng 61 s (relay); Node-RED khởi động lại sau 66 s",
+  "scenario": "S5"
+ },
+ {
+  "id": "I6a",
+  "group": "ESP32 khởi động lại",
+  "steps": "Ban đêm (nút “Demo: ngoài giờ”), 36 °C; ESP32 mất điện rồi chạy lại (về AUTO)",
+  "expect": "Node-RED phát hiện DEVICE_REBOOT (seq về 1), SYNC gửi lại spray=off + hold trong vài giây; bơm không chạy hoặc chạy rất ngắn",
+  "ok": true,
+  "actual": "ESP32 khởi động lại (seq 9 → 1) – đồng bộ lại luật… | SYNC sau 4 s: Ngoài giờ mà ESP32 đang AUTO (thiết bị vừa online lại) → gửi… | bơm chạy 1.2 s trước khi bị giữ lại",
+  "scenario": "S6"
+ },
+ {
+  "id": "I6b",
+  "group": "Lệnh vào giờ bị lỡ",
+  "steps": "Mạng chặn lệnh mode=auto lúc bấm “Demo: vào giờ hoạt động” (ESP32 vẫn giữ MANUAL ban ngày)",
+  "expect": "Trong ≤ 60 s SYNC phát hiện “trong giờ mà còn giữ MANUAL” và gửi lại AUTO; ESP32 về AUTO",
+  "ok": true,
+  "actual": "sau 39 s: Trong giờ mà ESP32 còn giữ MANUAL từ lịch đêm (kiểm tra định kỳ) → gửi lại AUTO (bù lệnh vào giờ bị lỡ)",
+  "scenario": "S6"
+ },
+ {
+  "id": "I7",
+  "group": "Broker khởi động lại",
+  "steps": "Tắt broker MQTT 20 s rồi bật lại",
+  "expect": "ESP32 và Node-RED tự kết nối lại, telemetry chạy tiếp, lệnh Telegram thực hiện được",
+  "ok": true,
+  "actual": "Có dữ liệu lại sau 8 s kể từ lúc broker chạy lại; /phun_bat: ✅ ESP32 đã thực hiện: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sa…",
+  "scenario": "S7"
+ },
+ {
+  "id": "I8a",
+  "group": "Telegram API lỗi",
+  "steps": "Telegram API trả 502 trong 12 s, đúng lúc kéo HC-SR04 95 cm",
+  "expect": "Tin “BỒN CẠN” không mất: gửi lại (5 s, 10 s) và tới nơi khi API hồi phục",
+  "ok": true,
+  "actual": "Lần gửi lỗi: 2; tới nơi sau 15 s",
+  "scenario": "S7"
+ },
+ {
+  "id": "I8b",
+  "group": "Telegram API lỗi",
+  "steps": "Telegram API sập 40 s (lâu hơn 3 lần gửi lại), có cảnh báo mưa",
+  "expect": "Sau 3 lần thất bại ghi NET TG_SEND_FAIL; khi API hồi phục bot nhận lệnh lại bình thường (/trangthai)",
+  "ok": true,
+  "actual": "Gửi Telegram tới chat 111111111 thất bại sau 3 lần (mã 502) | /trangthai sau hồi phục: OK",
+  "scenario": "S7"
+ },
+ {
+  "id": "SOAK",
+  "group": "Chạy dài",
+  "steps": "20 phút: cảm biến đổi ngẫu nhiên 20–40 s/lần (có mưa), lệnh Telegram 1–2 phút/lần, mạng 120 ± 60 ms mất 1 % telemetry, 2 lần mất Wi-Fi 20 s",
+  "expect": "Mọi lệnh gửi khi online đều có kết quả; 0 lệnh quá hạn; bản tin mất ≈ 1 %; 0 lần khởi động lại; 0 lỗi trong log Node-RED",
+  "ok": true,
+  "actual": "Telegram 12/12 lệnh có kết quả; Node-RED: lệnh {'sent': 12, 'ok': 12, 'rejected': 0, 'timeout': 0, 'blocked': 0, 'late': 0}; bản tin nhận 431, mất 4 (0.9 %); khứ hồi ping p50/p95 248/307 ms (n=29); lỗi Node-RED 0",
+  "scenario": "S8"
+ }
+]

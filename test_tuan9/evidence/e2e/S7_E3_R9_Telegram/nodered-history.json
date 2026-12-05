@@ -1,0 +1,130 @@
+[
+ {
+  "time": "2026-11-21 21:47:02",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 21:47:15",
+  "type": "SECURITY",
+  "code": "TG_DENIED",
+  "level": "warning",
+  "source": "telegram",
+  "msg": "Từ chối lệnh \"/baocao\" từ chat 999999999 (@nguoi_la) – không có trong danh sách"
+ },
+ {
+  "time": "2026-11-21 21:47:18",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 21:47:18",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> RAIN_LOCK (có mưa / vừa tạnh)"
+ },
+ {
+  "time": "2026-11-21 21:47:46",
+  "type": "ALERT",
+  "code": "RAIN_SENSOR",
+  "level": "warning",
+  "source": "device",
+  "msg": "Cảm biến mưa DO và AO báo trái nhau – tạm coi là có mưa"
+ },
+ {
+  "time": "2026-11-21 21:47:48",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN_SENSOR",
+  "level": "info",
+  "source": "device",
+  "msg": "Cảm biến mưa DO và AO khớp trở lại"
+ },
+ {
+  "time": "2026-11-21 21:47:50",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 21:48:18",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "RAIN_LOCK -> IDLE (hết thời gian khóa sau mưa)"
+ },
+ {
+  "time": "2026-11-21 21:48:22",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[R3] Mực nước thấp -> mở van cấp"
+ },
+ {
+  "time": "2026-11-21 21:48:24",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s, R10 bồn < 30% nên hạ về mức 1)"
+ },
+ {
+  "time": "2026-11-21 21:48:26",
+  "type": "RULE",
+  "code": "SPRAY_LEVEL_UP",
+  "level": "info",
+  "source": "device",
+  "msg": "Nhiệt tăng lên 39.0°C -> nâng R9 mức 3: phun 40s/nghỉ 10s"
+ },
+ {
+  "time": "2026-11-21 21:49:04",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "SPRAYING -> PAUSE (R9: hết thời gian phun của mức)"
+ },
+ {
+  "time": "2026-11-21 21:49:12",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[E1] Mở van cấp 45s mà bồn tăng 0.0% <  2% (lần 1/3) -> đóng van, thử lại sau 60s"
+ },
+ {
+  "time": "2026-11-21 21:49:12",
+  "type": "ALERT",
+  "code": "FILL_NO_FLOW",
+  "level": "warning",
+  "source": "device",
+  "msg": "Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại"
+ },
+ {
+  "time": "2026-11-21 21:49:14",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "PAUSE -> IDLE (R9: hết thời gian nghỉ của mức)"
+ },
+ {
+  "time": "2026-11-21 21:49:16",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 3: phun 40s/nghỉ 10s)"
+ }
+]
