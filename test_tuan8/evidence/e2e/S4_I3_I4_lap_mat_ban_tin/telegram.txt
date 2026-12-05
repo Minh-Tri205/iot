@@ -1,0 +1,17 @@
+--- 19:49:12 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 19:49:12
+
+--- 19:49:24 → chat 111111111
+⏳ Đã gửi lệnh MỞ VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:49:24 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp ON (tự về AUTO sau 120s) <i>(280 ms)</i>
+
+--- 19:49:28 → chat 111111111
+⏳ Đã gửi lệnh ĐÓNG VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:49:28 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp OFF (tự về AUTO sau 120s) <i>(346 ms)</i>
+

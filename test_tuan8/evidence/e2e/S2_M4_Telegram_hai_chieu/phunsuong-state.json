@@ -1,0 +1,21 @@
+{
+ "day": "2026-11-21",
+ "daily": {
+  "day": "2026-11-21",
+  "spraySec": 6.39,
+  "sprayStart": null,
+  "limitHit": false,
+  "lastEnforce": 0,
+  "cycles": 5
+ },
+ "sprayingAt": null,
+ "dayStats": {
+  "day": "2026-11-21",
+  "tMax": 28,
+  "tMin": 28,
+  "hMin": 45,
+  "lvMin": 75
+ },
+ "dayAlerts": null,
+ "savedAt": "2026-11-21 19:49:03"
+}

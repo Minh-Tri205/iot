@@ -1,0 +1,14 @@
+--- 19:28:41 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 19:28:41
+
+--- 19:28:58 → chat 111111111
+🔌 <b>THIẾT BỊ OFFLINE</b>
+Thiết bị offline (Last Will từ broker)
+
+Số đo gần nhất: 🌡 33,3 °C · 💧 42 % · 🛢 bồn 75 %
+👉 Broker báo ESP32 mất kết nối (Last Will).
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 19:28:58
+

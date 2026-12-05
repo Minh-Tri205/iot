@@ -1,0 +1,18 @@
+--- 20:10:36 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 20:10:36
+
+--- 20:10:58 → chat 111111111
+🌧 <b>CÓ MƯA – ĐÃ DỪNG PHUN</b>
+Có mưa – dừng phun
+
+Số đo gần nhất: 🌡 36,0 °C · 💧 40 % · 🛢 bồn 75 %
+👉 Hệ thống tự khóa phun đến khi tạnh và hết thời gian chờ.
+🕒 2026-11-21 20:10:58
+
+--- 20:11:02 → chat 111111111
+✅ <b>Hết cảnh báo mưa</b>
+Tạnh mưa
+🕒 2026-11-21 20:11:02
+

@@ -1,0 +1,25 @@
+21 Nov 19:50:55 - [warn] Projects disabled : set editorTheme.projects.enabled=true to enable
+21 Nov 19:50:55 - [warn] Using unencrypted credentials
+21 Nov 19:51:40 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:51:40 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:51:40 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:51:45 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:51:45 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:51:45 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:51:50 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:52:06 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:52:06 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:52:11 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:52:11 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:52:16 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:52:21 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:52:21 - [warn] [function:Telegram: kết quả gửi] Telegram sendMessage lỗi: ""
+21 Nov 19:52:21 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:52:24 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:52:26 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:52:29 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:52:31 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:52:36 - [warn] [http request:getUpdates] JSON parse error
+21 Nov 19:52:39 - [warn] [http request:sendMessage] JSON parse error
+21 Nov 19:52:39 - [warn] [function:Telegram: kết quả gửi] Telegram sendMessage lỗi: ""
+21 Nov 19:52:41 - [warn] [http request:getUpdates] JSON parse error

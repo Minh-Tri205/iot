@@ -1,0 +1,93 @@
+[
+ {
+  "time": "2026-11-21 19:49:12",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 19:49:12",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 19:49:24",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 19:49:24",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 19:49:24",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 280 ms)",
+  "latencyMs": 280
+ },
+ {
+  "time": "2026-11-21 19:49:24",
+  "type": "ACK",
+  "code": "fill=",
+  "level": "info",
+  "source": "khác",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (lệnh lặp – không thực hiện lại)",
+  "latencyMs": null
+ },
+ {
+  "time": "2026-11-21 19:49:28",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 19:49:28",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 19:49:28",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 346 ms)",
+  "latencyMs": 346
+ },
+ {
+  "time": "2026-11-21 19:51:12",
+  "type": "NET",
+  "code": "SEQ_GAP",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Mất 1 bản tin (seq 39 → 41); tổng mất 1/41"
+ },
+ {
+  "time": "2026-11-21 19:51:30",
+  "type": "RULE",
+  "code": "MANUAL_TIMEOUT",
+  "level": "info",
+  "source": "device",
+  "msg": "[R11] 120s không có lệnh tay mới -> tự về AUTO"
+ }
+]

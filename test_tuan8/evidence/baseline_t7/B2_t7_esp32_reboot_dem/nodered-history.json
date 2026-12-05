@@ -1,0 +1,99 @@
+[
+ {
+  "time": "2026-11-21 19:28:41",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 19:28:41",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 19:28:55",
+  "type": "RULE",
+  "code": "SCHEDULE_NIGHT",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Ngoài giờ hoạt động: tắt phun, thiết bị chuyển MANUAL"
+ },
+ {
+  "time": "2026-11-21 19:28:55",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "R5",
+  "msg": "Gửi lệnh spray=off (giữ MANUAL)"
+ },
+ {
+  "time": "2026-11-21 19:28:55",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "R5",
+  "msg": "OK: Dừng phun (bơm OFF) (giữ MANUAL) (độ trễ 311 ms)",
+  "latencyMs": 311
+ },
+ {
+  "time": "2026-11-21 19:28:58",
+  "type": "ALERT",
+  "code": "DEVICE_OFFLINE",
+  "level": "critical",
+  "source": "device",
+  "msg": "Thiết bị offline (Last Will từ broker)"
+ },
+ {
+  "time": "2026-11-21 19:28:59",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 19:28:59",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 19:29:01",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)"
+ },
+ {
+  "time": "2026-11-21 19:29:31",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "SPRAYING -> PAUSE (R9: hết thời gian phun của mức)"
+ },
+ {
+  "time": "2026-11-21 19:29:47",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "PAUSE -> IDLE (R9: hết thời gian nghỉ của mức)"
+ },
+ {
+  "time": "2026-11-21 19:29:49",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)"
+ }
+]

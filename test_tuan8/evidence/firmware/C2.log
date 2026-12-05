@@ -1,0 +1,84 @@
+# C2 – Tuần 8 – seq
+# Bước: Gõ net0 20 s rồi net1
+# Mong đợi: seq không nhảy cóc (bản tin không gửi được lúc offline không tính là mất)
+
+log0
+@t 28
+@h 45
+@ao 3500
+@do 1
+@d 40
+@run 6
+@run 4
+net0
+@run 20
+net1
+@run 10
+
+----- Kết quả chạy -----
+[t=    0.0] === Dàn phun sương – Firmware V5.1 (Tuần 8: tích hợp đầu-cuối) ===
+[t=    0.0] Topic gốc: phunsuong07/nhom07/garden01
+[t=    0.0] Lệnh: p1/p0 (bơm = phun), f1/f0 (van cấp), on/off (phun), a1/a0 (auto/manual), s (trạng thái), c (thông số), fr (mở khóa châm bồn), net0/net1 (giả lập mất/có mạng), log0/log1 (log PUB), h (trợ giúp)
+[t=    0.0] ===== THÔNG SỐ CALIBRATION =====
+[t=    0.0] R1 nhiệt bật/tắt: 32.0 / 30.0 °C
+[t=    0.0] R1 ẩm bật/tắt   : 60 / 70 %
+[t=    0.0] R9 mức 1: T >= 32°C -> phun 15s / nghỉ 20s
+[t=    0.0] R9 mức 2: T >= 35°C -> phun 30s / nghỉ 15s
+[t=    0.0] R9 mức 3: T >= 38°C -> phun 40s / nghỉ 10s
+[t=    0.0] R10 bồn < 30% -> chỉ phun mức 1
+[t=    0.0] R11 bơm tay tự tắt sau 60s, MANUAL về AUTO sau 120s
+[t=    0.0] E1 van cấp mở 45s phải tăng >= 2%, thử lại sau 60s, khóa sau 3 lần
+[t=    0.0] E3 DO ướt & AO > 2500 hoặc DO khô & AO < 1000 kéo dài 30s -> cảnh báo
+[t=    0.0] R2 AO ướt < 1500, xác nhận 2 lần, khóa sau mưa 30s
+[t=    0.0] Bồn: rỗng 100cm, đầy 20cm
+[t=    0.0] R3 châm bật/tắt : 30 / 90 %
+[t=    0.0] R4 khóa bơm < 10%, phun lại >= 20%, chống tràn >= 95%
+[t=    0.0] Lọc: DHT TB 3 lần, mưa TB 10 mẫu, siêu âm trung vị 5 lần, lỗi sau 3 lần hỏng
+[t=    0.0] Chế độ thời gian: DEMO
+[t=    0.0] MQTT: broker.hivemq.com:1883, topic gốc phunsuong07/nhom07/garden01
+[t=    0.0] [CMD][SERIAL] Tắt log PUB
+[t=    0.0] [NET] Wi-Fi OK, IP=10.13.37.2, RSSI=-52 dBm
+[t=    0.0] [MQTT] Đang kết nối broker.hivemq.com:1883 (client ps26-nhom07-8b45d2)...
+@@CONNECT ps26-nhom07-8b45d2	phunsuong07/nhom07/garden01/status	1	offline
+[t=    0.0] [MQTT] Đã kết nối (lần kết nối lại: 0)
+@@PUB 0.0	1	phunsuong07/nhom07/garden01/status	online
+@@SUB phunsuong07/nhom07/garden01/cmd
+[t=    0.0] [SUB] Đăng ký phunsuong07/nhom07/garden01/cmd (QoS 1)
+@@PUB 0.0	1	phunsuong07/nhom07/garden01/config	{"tempOn":32,"tempOff":30,"humOn":60,"humOff":70,"rainAoWet":1500,"rainLockS":30,"levels":[[32,15,20],[35,30,15],[38,40,10]],"levelSave":30,"manSprayMaxS":60,"manTimeoutS":120,"fillCheckS":45,"fillMinRise":2,"fillRetryS":60,"fillMaxTries":3,"rainMismatchS":30,"fillOn":30,"fillOff":90,"levelDry":10,"levelSprayMin":20,"levelOverflow":95,"demoTiming":true,"seq":1}
+@@PUB 0.0	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":0,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":0,"seq":2}
+@@PUB 0.0	0	phunsuong07/nhom07/garden01/event	{"type":"NET","code":"MQTT_CONNECTED","level":"info","msg":"Kết nối MQTT, số lần kết nối lại: 0","mode":"AUTO","state":"IDLE","up":0,"seq":3}
+[t=    2.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+[t=    4.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+@@PUB 5.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":5,"seq":4}
+[t=    6.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+[t=    8.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+@@DROP
+[t=   10.0] [CMD][SERIAL] Giả lập mất mạng: ngắt MQTT, luật tự động vẫn chạy
+[t=   10.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   12.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   14.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   16.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   18.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   20.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   22.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   24.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   26.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   28.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=GIẢ LẬP MẤT MẠNG
+[t=   30.0] [CMD][SERIAL] Hết giả lập mất mạng, đang kết nối lại
+[t=   30.0] [NET] Mất kết nối MQTT – luật tự động vẫn chạy tại thiết bị
+[t=   30.0] [MQTT] Đang kết nối broker.hivemq.com:1883 (client ps26-nhom07-8b45d2)...
+@@CONNECT ps26-nhom07-8b45d2	phunsuong07/nhom07/garden01/status	1	offline
+[t=   30.0] [MQTT] Đã kết nối (lần kết nối lại: 1)
+@@PUB 30.0	1	phunsuong07/nhom07/garden01/status	online
+@@SUB phunsuong07/nhom07/garden01/cmd
+[t=   30.0] [SUB] Đăng ký phunsuong07/nhom07/garden01/cmd (QoS 1)
+@@PUB 30.0	1	phunsuong07/nhom07/garden01/config	{"tempOn":32,"tempOff":30,"humOn":60,"humOff":70,"rainAoWet":1500,"rainLockS":30,"levels":[[32,15,20],[35,30,15],[38,40,10]],"levelSave":30,"manSprayMaxS":60,"manTimeoutS":120,"fillCheckS":45,"fillMinRise":2,"fillRetryS":60,"fillMaxTries":3,"rainMismatchS":30,"fillOn":30,"fillOff":90,"levelDry":10,"levelSprayMin":20,"levelOverflow":95,"demoTiming":true,"seq":5}
+@@PUB 30.0	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":30,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":1,"up":30,"seq":6}
+@@PUB 30.0	0	phunsuong07/nhom07/garden01/event	{"type":"NET","code":"MQTT_RECONNECTED","level":"info","msg":"Kết nối MQTT, số lần kết nối lại: 1","mode":"AUTO","state":"IDLE","up":30,"seq":7}
+@@PUB 30.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":30,"seq":8}
+[t=   30.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+[t=   32.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+[t=   34.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+@@PUB 35.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":35,"seq":9}
+[t=   36.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+[t=   38.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK

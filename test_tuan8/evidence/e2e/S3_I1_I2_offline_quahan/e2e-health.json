@@ -1,0 +1,42 @@
+{
+ "at": 1795265351797,
+ "verdict": "warn",
+ "reasons": [
+  "Có lệnh không phản hồi trong 2 phút qua"
+ ],
+ "online": true,
+ "telAgeS": 2,
+ "link": {
+  "rx": 15,
+  "lost": 0,
+  "lossPct": 0,
+  "dup": 0,
+  "reboots": 0,
+  "lastSeq": 15
+ },
+ "rtt": {
+  "n": 1,
+  "last": 198,
+  "avg": 198,
+  "p50": 198,
+  "p95": 198,
+  "max": 198,
+  "sent": 2,
+  "lost": 0
+ },
+ "cmd": {
+  "sent": 2,
+  "ok": 0,
+  "rejected": 0,
+  "timeout": 2,
+  "blocked": 2,
+  "late": 1
+ },
+ "tg": {
+  "enabled": true,
+  "pollAgeS": 1,
+  "lastSendAgeS": 12,
+  "fails": 0,
+  "retries": 0
+ }
+}

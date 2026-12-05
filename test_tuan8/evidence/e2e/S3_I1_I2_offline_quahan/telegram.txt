@@ -1,0 +1,35 @@
+--- 19:48:29 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 19:48:29
+
+--- 19:48:44 → chat 111111111
+🔌 <b>THIẾT BỊ OFFLINE</b>
+Thiết bị offline (Last Will từ broker)
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 75 %
+👉 Broker báo ESP32 mất kết nối (Last Will).
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 19:48:44
+
+--- 19:48:44 → chat 111111111
+⏳ Đã gửi lệnh BẬT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:44 → chat 111111111
+🔌 ESP32 đang offline – lệnh spray=on KHÔNG được gửi. Kiểm tra Wokwi / Wi-Fi rồi thử lại.
+
+--- 19:48:49 → chat 111111111
+⏳ Đã gửi lệnh BẬT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:59 → chat 111111111
+⚠️ ESP32 không phản hồi lệnh spray=on sau 10 s – lệnh có thể chưa được thực hiện. Gõ /trangthai hoặc /ketnoi để kiểm tra.
+
+--- 19:49:00 → chat 111111111
+⏳ Đã gửi lệnh TẮT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:49:11 → chat 111111111
+⚠️ ESP32 không phản hồi lệnh spray=off sau 10 s – lệnh có thể chưa được thực hiện. Gõ /trangthai hoặc /ketnoi để kiểm tra.
+
+--- 19:49:13 → chat 111111111
+ℹ️ Phản hồi trễ – ✅ ESP32 đã thực hiện: Dừng phun (bơm OFF) (tự về AUTO sau 120s) <i>(13334 ms)</i>
+

@@ -1,0 +1,64 @@
+--- 19:50:56 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 19:50:56
+
+--- 19:51:36 → chat 111111111
+⏳ Đã gửi lệnh BẬT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:51:36 → chat 111111111
+✅ ESP32 đã thực hiện: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) <i>(177 ms)</i>
+
+--- 19:51:36 → chat 111111111
+⏳ Đã gửi lệnh TẮT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:51:37 → chat 111111111
+✅ ESP32 đã thực hiện: Dừng phun (bơm OFF) (tự về AUTO sau 120s) <i>(226 ms)</i>
+
+--- 19:51:55 → chat 111111111
+🚰 <b>NGHI RÒ RỈ NƯỚC</b>
+Nghi rò rỉ: bồn giảm 68.7% trong 60s khi bơm và van cấp đều tắt
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 6 %
+👉 Kiểm tra đường ống, bộ lọc và van cấp V2. Bơm và van cấp đang tắt mà mực nước vẫn giảm.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 19:51:40
+
+--- 19:51:55 → chat 111111111
+🪣 <b>BỒN CẠN – BƠM ĐÃ BỊ KHÓA</b>
+Bồn cạn – khóa bơm
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 6 %
+👉 Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 19:51:40
+
+--- 19:51:56 → chat 111111111
+✅ <b>Hết cảnh báo rò rỉ</b>
+Mực nước ổn định trở lại
+🕒 2026-11-21 19:51:56
+
+--- 19:51:56 → chat 111111111
+🚨 <b>NGHI VAN CẤP KẸT MỞ</b>
+Nghi van cấp kẹt mở: bồn tăng 68.7% trong 60s khi van cấp đã đóng và bơm tắt
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 75 %
+👉 Van cấp đã được lệnh đóng mà nước vẫn vào bồn – khóa van tay ngay để tránh tràn.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 19:51:56
+
+--- 19:51:56 → chat 111111111
+✅ <b>Hết cảnh báo bồn cạn</b>
+Bồn đã có nước trở lại
+🕒 2026-11-21 19:51:56
+
+--- 19:52:51 → chat 111111111
+<b>📊 Trạng thái dàn phun sương</b>
+Thiết bị: 🟢 online · Chế độ: <b>MANUAL</b>
+Trạng thái: Đang chờ
+🌡 Nhiệt độ: <b>28,0 °C</b> · 💧 Độ ẩm: <b>45 %</b>
+🛢 Mức nước bồn: <b>75 %</b>
+🌧 Mưa: không
+⚙️ Bơm: <b>TẮT</b> · Van cấp: <b>ĐÓNG</b>
+✋ Tự về AUTO sau 59 s
+

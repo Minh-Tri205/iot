@@ -1,0 +1,99 @@
+[
+ {
+  "time": "2026-11-21 19:48:29",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 19:48:29",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 19:48:44",
+  "type": "ALERT",
+  "code": "DEVICE_OFFLINE",
+  "level": "critical",
+  "source": "device",
+  "msg": "Thiết bị offline (Last Will từ broker)"
+ },
+ {
+  "time": "2026-11-21 19:48:44",
+  "type": "CMD_BLOCKED",
+  "code": "spray=on",
+  "level": "warning",
+  "source": "dashboard",
+  "msg": "ESP32 đang offline – lệnh spray=on KHÔNG được gửi. Kiểm tra Wokwi / Wi-Fi rồi thử lại."
+ },
+ {
+  "time": "2026-11-21 19:48:44",
+  "type": "CMD_BLOCKED",
+  "code": "spray=on",
+  "level": "warning",
+  "source": "telegram",
+  "msg": "ESP32 đang offline – lệnh spray=on KHÔNG được gửi. Kiểm tra Wokwi / Wi-Fi rồi thử lại."
+ },
+ {
+  "time": "2026-11-21 19:48:45",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 19:48:45",
+  "type": "NET",
+  "code": "MQTT_RECONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 1"
+ },
+ {
+  "time": "2026-11-21 19:48:49",
+  "type": "CMD",
+  "code": "spray=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 19:48:59",
+  "type": "CMD_TIMEOUT",
+  "code": "spray=on",
+  "level": "warning",
+  "source": "telegram",
+  "msg": "ESP32 không phản hồi lệnh spray=on sau 10 s – lệnh có thể chưa được thực hiện"
+ },
+ {
+  "time": "2026-11-21 19:49:00",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh spray=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 19:49:11",
+  "type": "CMD_TIMEOUT",
+  "code": "spray=off",
+  "level": "warning",
+  "source": "telegram",
+  "msg": "ESP32 không phản hồi lệnh spray=off sau 10 s – lệnh có thể chưa được thực hiện"
+ },
+ {
+  "time": "2026-11-21 19:49:13",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "PHẢN HỒI TRỄ – OK: Dừng phun (bơm OFF) (tự về AUTO sau 120s) (độ trễ 13334 ms)",
+  "latencyMs": 13334
+ }
+]

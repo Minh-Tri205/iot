@@ -1,0 +1,140 @@
+[
+ {
+  "time": "2026-11-21 19:49:17",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 19:49:17",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 19:49:33",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s)"
+ },
+ {
+  "time": "2026-11-21 19:49:35",
+  "type": "RULE",
+  "code": "SPRAY_LEVEL_UP",
+  "level": "info",
+  "source": "device",
+  "msg": "Nhiệt tăng lên 36.0°C -> nâng R9 mức 2: phun 30s/nghỉ 15s"
+ },
+ {
+  "time": "2026-11-21 19:50:03",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "SPRAYING -> PAUSE (R9: hết thời gian phun của mức)"
+ },
+ {
+  "time": "2026-11-21 19:50:19",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "PAUSE -> IDLE (R9: hết thời gian nghỉ của mức)"
+ },
+ {
+  "time": "2026-11-21 19:50:21",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)"
+ },
+ {
+  "time": "2026-11-21 19:50:37",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 19:50:38",
+  "type": "RULE",
+  "code": "STATE_RESTORE",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Node-RED khởi động lại: khôi phục bộ đếm hôm nay (đã phun 41 s, 2 đợt, lưu lúc 2026-11-21 19:50:32)"
+ },
+ {
+  "time": "2026-11-21 19:50:40",
+  "type": "CMD",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=on (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 19:50:40",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp ON"
+ },
+ {
+  "time": "2026-11-21 19:50:40",
+  "type": "ACK",
+  "code": "fill=on",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp ON (tự về AUTO sau 120s) (độ trễ 288 ms)",
+  "latencyMs": 288
+ },
+ {
+  "time": "2026-11-21 19:50:41",
+  "type": "CMD",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "Gửi lệnh fill=off (Telegram chat 111111111)"
+ },
+ {
+  "time": "2026-11-21 19:50:41",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[CMD] Van cấp OFF"
+ },
+ {
+  "time": "2026-11-21 19:50:41",
+  "type": "ACK",
+  "code": "fill=off",
+  "level": "info",
+  "source": "telegram",
+  "msg": "OK: Van cấp OFF (tự về AUTO sau 120s) (độ trễ 332 ms)",
+  "latencyMs": 332
+ },
+ {
+  "time": "2026-11-21 19:50:52",
+  "type": "ALERT",
+  "code": "DAILY_LIMIT",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Đã phun 61s, vượt hạn mức 60s/ngày – khóa phun đến hết ngày"
+ },
+ {
+  "time": "2026-11-21 19:50:52",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "R6",
+  "msg": "Gửi lệnh spray=off (giữ MANUAL)"
+ }
+]

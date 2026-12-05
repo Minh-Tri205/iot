@@ -1,0 +1,5 @@
+{
+ "B1": "Trước khi tắt Node-RED: đã phun 30 s; sau khi chạy lại: daily.spraySec = 0 (bộ đếm R6 về 0)",
+ "B2": "Ban đêm, ESP32 khởi động lại: 75 s sau vẫn mode=AUTO, bơm đã chạy 54.9 s",
+ "B3": "Ngoài giờ (phase=night), Node-RED vừa chạy: 75 s sau ESP32 mode=AUTO, bơm đã chạy 54.5 s, lệnh R5 gửi: 0"
+}

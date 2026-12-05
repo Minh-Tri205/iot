@@ -1,0 +1,136 @@
+--- 19:48:29 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 19:48:29
+
+--- 19:48:41 → chat 111111111
+⏳ Đã gửi lệnh BẬT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:41 → chat 111111111
+✅ ESP32 đã thực hiện: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) <i>(222 ms)</i>
+
+--- 19:48:42 → chat 111111111
+⏳ Đã gửi lệnh TẮT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:42 → chat 111111111
+✅ ESP32 đã thực hiện: Dừng phun (bơm OFF) (tự về AUTO sau 120s) <i>(196 ms)</i>
+
+--- 19:48:43 → chat 111111111
+⏳ Đã gửi lệnh MỞ VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:44 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp ON (tự về AUTO sau 120s) <i>(302 ms)</i>
+
+--- 19:48:45 → chat 111111111
+⏳ Đã gửi lệnh ĐÓNG VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:45 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp OFF (tự về AUTO sau 120s) <i>(288 ms)</i>
+
+--- 19:48:46 → chat 111111111
+⏳ Đã gửi lệnh BẬT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:46 → chat 111111111
+✅ ESP32 đã thực hiện: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) <i>(187 ms)</i>
+
+--- 19:48:47 → chat 111111111
+⏳ Đã gửi lệnh TẮT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:48 → chat 111111111
+✅ ESP32 đã thực hiện: Dừng phun (bơm OFF) (tự về AUTO sau 120s) <i>(298 ms)</i>
+
+--- 19:48:49 → chat 111111111
+⏳ Đã gửi lệnh MỞ VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:49 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp ON (tự về AUTO sau 120s) <i>(315 ms)</i>
+
+--- 19:48:50 → chat 111111111
+⏳ Đã gửi lệnh ĐÓNG VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:50 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp OFF (tự về AUTO sau 120s) <i>(368 ms)</i>
+
+--- 19:48:51 → chat 111111111
+⏳ Đã gửi lệnh BẬT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:52 → chat 111111111
+✅ ESP32 đã thực hiện: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) <i>(169 ms)</i>
+
+--- 19:48:53 → chat 111111111
+⏳ Đã gửi lệnh TẮT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:53 → chat 111111111
+✅ ESP32 đã thực hiện: Dừng phun (bơm OFF) (tự về AUTO sau 120s) <i>(198 ms)</i>
+
+--- 19:48:54 → chat 111111111
+⏳ Đã gửi lệnh MỞ VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:54 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp ON (tự về AUTO sau 120s) <i>(217 ms)</i>
+
+--- 19:48:55 → chat 111111111
+⏳ Đã gửi lệnh ĐÓNG VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:55 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp OFF (tự về AUTO sau 120s) <i>(290 ms)</i>
+
+--- 19:48:56 → chat 111111111
+⏳ Đã gửi lệnh BẬT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:57 → chat 111111111
+✅ ESP32 đã thực hiện: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) <i>(209 ms)</i>
+
+--- 19:48:58 → chat 111111111
+⏳ Đã gửi lệnh TẮT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:58 → chat 111111111
+✅ ESP32 đã thực hiện: Dừng phun (bơm OFF) (tự về AUTO sau 120s) <i>(248 ms)</i>
+
+--- 19:48:59 → chat 111111111
+⏳ Đã gửi lệnh MỞ VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:48:59 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp ON (tự về AUTO sau 120s) <i>(299 ms)</i>
+
+--- 19:49:00 → chat 111111111
+⏳ Đã gửi lệnh ĐÓNG VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:49:01 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp OFF (tự về AUTO sau 120s) <i>(312 ms)</i>
+
+--- 19:49:02 → chat 111111111
+⏳ Đã gửi lệnh BẬT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:49:02 → chat 111111111
+✅ ESP32 đã thực hiện: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) <i>(218 ms)</i>
+
+--- 19:49:03 → chat 111111111
+⏳ Đã gửi lệnh TẮT PHUN (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:49:03 → chat 111111111
+✅ ESP32 đã thực hiện: Dừng phun (bơm OFF) (tự về AUTO sau 120s) <i>(301 ms)</i>
+
+--- 19:49:04 → chat 111111111
+⏳ Đã gửi lệnh MỞ VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:49:04 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp ON (tự về AUTO sau 120s) <i>(184 ms)</i>
+
+--- 19:49:05 → chat 111111111
+⏳ Đã gửi lệnh ĐÓNG VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:49:06 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp OFF (tự về AUTO sau 120s) <i>(339 ms)</i>
+
+--- 19:49:07 → chat 111111111
+<b>🟢 Kết nối đầu-cuối</b>
+ESP32: online · dữ liệu cách đây 2 s · khởi động lại 0 lần
+Bản tin nhận 58, mất 0 (0 %)
+Khứ hồi (ping): TB 310 ms · p95 310 ms · mất 0/1
+Lệnh: gửi 20 · thực hiện 20 · từ chối 0 · quá hạn 0 · chặn (offline) 0
+
+--- 19:49:07 → chat 999999999
+⛔ Chat này chưa được phép điều khiển dàn phun sương.
+Gửi /id để lấy chat ID rồi nhờ nhóm thêm vào danh sách.
+

@@ -1,0 +1,8 @@
+﻿"Thời gian","Loại","Mã","Mức","Nguồn","Nội dung"
+"2026-11-21 19:30:18","ALERT_CLEAR","DEVICE_OFFLINE","info","device","Thiết bị online"
+"2026-11-21 19:30:18","NET","MQTT_CONNECTED","info","device","Kết nối MQTT, số lần kết nối lại: 0"
+"2026-11-21 19:30:26","STATE","STATE_CHANGE","info","device","IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s)"
+"2026-11-21 19:30:28","RULE","SPRAY_LEVEL_UP","info","device","Nhiệt tăng lên 36.0°C -> nâng R9 mức 2: phun 30s/nghỉ 15s"
+"2026-11-21 19:30:56","STATE","STATE_CHANGE","info","device","SPRAYING -> PAUSE (R9: hết thời gian phun của mức)"
+"2026-11-21 19:31:12","STATE","STATE_CHANGE","info","device","PAUSE -> IDLE (R9: hết thời gian nghỉ của mức)"
+"2026-11-21 19:31:14","STATE","STATE_CHANGE","info","device","IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)"

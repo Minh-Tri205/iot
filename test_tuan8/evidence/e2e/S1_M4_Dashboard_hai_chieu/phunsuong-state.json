@@ -1,0 +1,26 @@
+{
+ "day": "2026-11-21",
+ "daily": {
+  "day": "2026-11-21",
+  "spraySec": 20.747,
+  "sprayStart": null,
+  "limitHit": false,
+  "lastEnforce": 0,
+  "cycles": 4
+ },
+ "sprayingAt": null,
+ "dayStats": {
+  "day": "2026-11-21",
+  "tMax": 36,
+  "tMin": 28,
+  "hMin": 40,
+  "lvMin": 75
+ },
+ "dayAlerts": {
+  "day": "2026-11-21",
+  "counts": {
+   "RAIN": 1
+  }
+ },
+ "savedAt": "2026-11-21 20:11:55"
+}

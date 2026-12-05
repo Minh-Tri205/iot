@@ -1,0 +1,30 @@
+--- 19:49:17 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 19:49:17
+
+--- 19:50:37 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 19:50:37
+
+--- 19:50:40 → chat 111111111
+⏳ Đã gửi lệnh MỞ VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:50:40 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp ON (tự về AUTO sau 120s) <i>(288 ms)</i>
+
+--- 19:50:41 → chat 111111111
+⏳ Đã gửi lệnh ĐÓNG VAN CẤP (từ @ban_test), chờ ESP32 xác nhận…
+
+--- 19:50:41 → chat 111111111
+✅ ESP32 đã thực hiện: Van cấp OFF (tự về AUTO sau 120s) <i>(332 ms)</i>
+
+--- 19:50:52 → chat 111111111
+⏱ <b>ĐÃ HẾT HẠN MỨC PHUN HÔM NAY</b>
+Đã phun 61s, vượt hạn mức 60s/ngày – khóa phun đến hết ngày
+
+Số đo gần nhất: 🌡 36,0 °C · 💧 40 % · 🛢 bồn 75 %
+👉 Node-RED khóa phun đến hết ngày để tiết kiệm nước.
+🕒 2026-11-21 19:50:52
+
