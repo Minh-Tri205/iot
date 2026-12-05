@@ -1,0 +1,1750 @@
+[
+    {
+        "id": "ps26000000000001",
+        "type": "tab",
+        "label": "Phun sương – Tuần 9 (bản kiểm thử hệ thống)",
+        "disabled": false,
+        "info": "Đề tài 26 – Dàn phun sương (firmware V5.2). Tuần 9: đối chiếu cảnh báo với state.alerts. Tuần 8: chặn lệnh khi thiết bị offline, báo lệnh quá hạn, đếm bản tin mất theo seq, phát hiện ESP32 khởi động lại và đồng bộ lại luật, ping đo khứ hồi, gửi lại tin Telegram khi lỗi mạng, lưu bộ đếm trong ngày qua lần khởi động lại Node-RED. Sức khỏe đầu-cuối: Dashboard (thẻ Kết nối đầu-cuối), /phunsuong/e2e, Telegram /ketnoi."
+    },
+    {
+        "id": "ps26000000000002",
+        "type": "mqtt-broker",
+        "name": "broker.hivemq.com",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ps26000000000003",
+        "type": "comment",
+        "name": "① SỬA: topic node 'Nhận từ ESP32', base + chat ID trong 'Cấu hình'",
+        "info": "Cả hai phải trùng topic gốc của ESP32, ví dụ phunsuong07/nhom07/garden01\n(node MQTT in thêm /# ở cuối). Sau đó bấm Deploy.",
+        "x": 330,
+        "y": 40,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000007",
+        "type": "inject",
+        "name": "Khởi động",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.5,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "ps26000000000008"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000008",
+        "type": "function",
+        "name": "Cấu hình",
+        "func": "// Cấu hình nằm ở tab \"On Start\" (mở node → tab On Start). Tab này chạy khi Deploy, trước mọi bản tin MQTT.\n// Ở đây chỉ ghi nhật ký nếu vừa khôi phục bộ đếm trong ngày (inject \"Khởi động\" kích hoạt 0,5 s sau Deploy).\nconst text = flow.get(\"restoreLog\");\nif (!text) return null;\nflow.set(\"restoreLog\", null);\nreturn { payload: { type: \"RULE\", code: \"STATE_RESTORE\", level: \"info\", source: \"node-red\", msg: text } };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// ====== CẤU HÌNH – SỬA Ở ĐÂY (tab On Start: chạy ngay khi Deploy, trước mọi bản tin MQTT) ======\n// Sửa xong bấm Done → Deploy. Tab On Message chỉ ghi nhật ký khôi phục bộ đếm.\n// Thư mục ghi log: đặt biến môi trường PHUNSUONG_LOG_DIR nếu để project ở chỗ khác\nconst logDir = env.get(\"PHUNSUONG_LOG_DIR\") || \"D:/Code/IoT/phun-suong-vscode/log\";\nconst cfg = {\n    base: \"phunsuong07/nhom07/garden01\",  // PHẢI trùng topic gốc của ESP32 (xem dòng [SUB] trên Serial, bỏ đuôi /cmd)\n    scheduleStartHour: 8,     // R5: từ giờ này cho phép chạy AUTO\n    scheduleEndHour: 18,      // R5: từ giờ này tắt phun (ban đêm)\n    dailySprayLimitS: 60,     // R6: tổng thời gian phun tối đa mỗi ngày (giây). Demo 60 s, thực tế ~1800 s\n    leakDropPct: 5,           // R8: mực nước giảm từ 5% trở lên...\n    leakWindowS: 60,          // ...trong 60 giây khi bơm và van cấp đều tắt => nghi rò rỉ\n    // ---- TUẦN 7 ----\n    stuckRisePct: 3,          // E2: bơm và van cấp đều tắt mà bồn TĂNG >= 3% trong leakWindowS => nghi van cấp kẹt mở\n    reportHour: 18,           // R12: giờ gửi báo cáo ngày qua Telegram (mặc định = giờ tắt lịch R5)\n    remindS: 120,             // R13: cảnh báo nghiêm trọng chưa ai xác nhận -> nhắc lại sau mỗi 120 s (thực tế ~900 s)\n    remindMax: 3,             // R13: nhắc tối đa 3 lần\n    // ---- TUẦN 8: tích hợp đầu-cuối ----\n    cmdTimeoutS: 10,          // lệnh gửi xuống quá 10 s chưa có cmd/ack -> báo \"không phản hồi\"\n    pingS: 30,                // mỗi 30 s gửi {\"cmd\":\"ping\"} đo độ trễ khứ hồi Node-RED -> ESP32 -> Node-RED\n    stateFile: logDir + \"/phunsuong-state.json\",       // lưu bộ đếm trong ngày (R6, R12) mỗi 5 s, đọc lại khi khởi động\n    logFile: logDir + \"/phunsuong-log.csv\",             // nhật ký sự kiện\n    telemetryFile: logDir + \"/phunsuong-telemetry.csv\", // lịch sử số đo\n    // ---- TUẦN 6: Telegram Bot ----\n    telegram: {\n        // Danh sách chat ID ĐƯỢC PHÉP điều khiển và nhận cảnh báo.\n        // Lấy chat ID: nhắn /id cho bot, bot trả lời số ID -> dán vào đây, cách nhau dấu phẩy.\n        // Chat ID của nhóm Telegram là số âm, ví dụ -1001234567890.\n        allowedChatIds: [],\n        alertRepeatS: 60          // cùng một cảnh báo không gửi lại trong 60 giây\n    }\n};\n// Tên ngắn của các mã cảnh báo (dùng chung cho báo cáo R12, nhắc lại R13, Telegram)\nconst alertNames = {\n    RAIN: \"Có mưa\", TANK_DRY: \"Bồn cạn\", OVERFLOW: \"Bồn sắp tràn\", DHT_FAULT: \"Lỗi DHT22\",\n    LEVEL_FAULT: \"Lỗi cảm biến mức nước\", LEAK: \"Nghi rò rỉ\", DEVICE_SILENT: \"Mất tín hiệu\",\n    DEVICE_OFFLINE: \"Thiết bị offline\", DAILY_LIMIT: \"Hết hạn mức phun\",\n    FILL_NO_FLOW: \"Không lên nước khi cấp\", FILL_LOCK: \"Khóa châm bồn\", RAIN_SENSOR: \"Cảm biến mưa lệch\",\n    VALVE_STUCK: \"Nghi van cấp kẹt mở\"\n};\n// Tuần 8: Node-RED khởi động lại giữa ngày thì đọc lại bộ đếm đã lưu (nếu cùng ngày),\n// tránh hạn mức phun R6 bị đếm lại từ 0 và báo cáo R12 thiếu số liệu\nlet restored = null;\ntry {\n    const today = new Date().toLocaleDateString(\"sv-SE\");\n    if (fs.existsSync(cfg.stateFile)) {\n        const s = JSON.parse(fs.readFileSync(cfg.stateFile, \"utf8\"));\n        if (s.day === today) {\n            if (s.daily) flow.set(\"daily\", Object.assign({}, s.daily, { sprayStart: null }));\n            // lúc lưu bơm đang chạy: nếu ESP32 vẫn còn phun thì đếm tiếp từ mốc đã lưu (không mất thời gian Node-RED tắt)\n            flow.set(\"restoreSprayingAt\", s.sprayingAt || null);\n            if (s.dayStats) flow.set(\"dayStats\", s.dayStats);\n            if (s.dayAlerts) flow.set(\"dayAlerts\", s.dayAlerts);\n            restored = s;\n        }\n    }\n} catch (e) { node.warn(\"Không đọc được \" + cfg.stateFile + \": \" + e.message); }\n// Token bot KHÔNG để trong flow: đặt biến môi trường TELEGRAM_BOT_TOKEN (xem hướng dẫn)\n// R7 (mất tín hiệu 30 s) chỉnh ở node \"R7 Watchdog 30s\"\nflow.set(\"cfg\", cfg);\nflow.set(\"alertNames\", alertNames);\nif (!flow.get(\"history\")) flow.set(\"history\", []);\nif (!flow.get(\"pending\")) flow.set(\"pending\", {});\nif (!flow.get(\"activeAlerts\")) flow.set(\"activeAlerts\", {});\nconst hasToken = !!env.get(\"TELEGRAM_BOT_TOKEN\");\nnode.status({ fill: hasToken ? \"green\" : \"yellow\", shape: \"dot\",\n    text: cfg.base + (hasToken ? \" · Telegram OK\" : \" · chưa có token Telegram\") + (restored ? \" · đã khôi phục bộ đếm\" : \"\") });\nconst d = (restored && restored.daily) || {};\nflow.set(\"restoreLog\", restored ? `Node-RED khởi động lại: khôi phục bộ đếm hôm nay (đã phun ${Math.round(d.spraySec || 0)} s, ${d.cycles || 0} đợt` +\n    (d.limitHit ? \", đã chạm hạn mức\" : \"\") + `, lưu lúc ${restored.savedAt})` : null);",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "fs",
+                "module": "fs"
+            }
+        ],
+        "x": 300,
+        "y": 100,
+        "wires": [
+            [
+                "ps2600000000001e"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000004",
+        "type": "comment",
+        "name": "② Nhận dữ liệu từ thiết bị và áp luật",
+        "info": "",
+        "x": 220,
+        "y": 160,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000009",
+        "type": "mqtt in",
+        "name": "Nhận từ ESP32",
+        "topic": "phunsuong07/nhom07/garden01/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "ps26000000000002",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 300,
+        "wires": [
+            [
+                "ps2600000000000a",
+                "ps26000000000022",
+                "ps26000000000085"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000022",
+        "type": "debug",
+        "name": "Bản tin thô",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 140,
+        "y": 360,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000000a",
+        "type": "function",
+        "name": "Phân loại bản tin",
+        "func": "// Tách bản tin theo topic con: telemetry / state / event / cmd/ack / status\nconst cfg = flow.get(\"cfg\");\nif (!cfg) return null;\nlet p = msg.payload;\nif (Buffer.isBuffer(p)) p = p.toString();\nif (typeof p === \"string\") {\n    try { p = JSON.parse(p); } catch (e) { /* giữ nguyên chuỗi, vd \"online\" / \"offline\" */ }\n}\nmsg.payload = p;\nconst prefix = cfg.base + \"/\";\nif (!msg.topic.startsWith(prefix)) return null;\nmsg.kind = msg.topic.substring(prefix.length);\nswitch (msg.kind) {\n    case \"telemetry\": return [msg, null, null, null, null];\n    case \"state\":     return [null, msg, null, null, null];\n    case \"event\":     return [null, null, msg, null, null];\n    case \"cmd/ack\":   return [null, null, null, msg, null];\n    case \"status\":    return [null, null, null, null, msg];\n    case \"config\":    flow.set(\"devcfg\", p); return null;   // ngưỡng thật của ESP32 -> hiển thị trên Dashboard\n    default:          return null;   // cmd: không cần xử lý\n}",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 300,
+        "wires": [
+            [
+                "ps2600000000000b",
+                "ps2600000000000c"
+            ],
+            [
+                "ps2600000000000e",
+                "ps26000000000090"
+            ],
+            [
+                "ps2600000000000f"
+            ],
+            [
+                "ps26000000000010"
+            ],
+            [
+                "ps26000000000011"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000000b",
+        "type": "function",
+        "name": "Telemetry + R8 rò rỉ + E2 kẹt van",
+        "func": "// Xử lý telemetry: lưu số đo, R8 rò rỉ + E2 van cấp kẹt mở, báo hết mất tín hiệu (R7), thống kê ngày (R12), ghi lịch sử\nconst cfg = flow.get(\"cfg\");\nconst t = msg.payload || {};\nconst now = Date.now();\nflow.set(\"telemetry\", Object.assign({ ts: now }, t));\nconst alerts = [];\n\n// R7: thiết bị gửi dữ liệu trở lại sau khi mất tín hiệu\nif (flow.get(\"silentAlert\")) {\n    flow.set(\"silentAlert\", false);\n    alerts.push({ payload: { type: \"ALERT_CLEAR\", code: \"DEVICE_SILENT\", level: \"info\", source: \"node-red\",\n        msg: \"Thiết bị gửi dữ liệu trở lại\" } });\n}\n\n// R8 + E2: bơm và van cấp đều tắt thì mực nước phải đứng yên.\n//   giảm >= leakDropPct  => R8 nghi rò rỉ\n//   tăng >= stuckRisePct => E2 nghi van cấp kẹt mở (ESP32 đã lệnh đóng nhưng nước vẫn vào)\nconst st = flow.get(\"state\") || {};\nlet win = flow.get(\"levelWindow\") || [];\nif (typeof t.level === \"number\" && !st.pump && !st.fill) {\n    win.push({ ts: now, level: t.level });\n    win = win.filter(s => now - s.ts <= cfg.leakWindowS * 1000);\n    const maxLevel = Math.max(...win.map(s => s.level));\n    const drop = maxLevel - t.level;\n    if (drop >= cfg.leakDropPct && !flow.get(\"leakAlert\")) {\n        flow.set(\"leakAlert\", true);\n        alerts.push({ payload: { type: \"ALERT\", code: \"LEAK\", level: \"critical\", source: \"node-red\",\n            msg: `Nghi rò rỉ: bồn giảm ${drop.toFixed(1)}% trong ${cfg.leakWindowS}s khi bơm và van cấp đều tắt` } });\n    } else if (drop < 1 && flow.get(\"leakAlert\")) {\n        flow.set(\"leakAlert\", false);\n        alerts.push({ payload: { type: \"ALERT_CLEAR\", code: \"LEAK\", level: \"info\", source: \"node-red\",\n            msg: \"Mực nước ổn định trở lại\" } });\n    }\n    const minLevel = Math.min(...win.map(s => s.level));\n    const rise = t.level - minLevel;\n    if (rise >= cfg.stuckRisePct && !flow.get(\"stuckAlert\")) {\n        flow.set(\"stuckAlert\", true);\n        alerts.push({ payload: { type: \"ALERT\", code: \"VALVE_STUCK\", level: \"critical\", source: \"node-red\",\n            msg: `Nghi van cấp kẹt mở: bồn tăng ${rise.toFixed(1)}% trong ${cfg.leakWindowS}s khi van cấp đã đóng và bơm tắt` } });\n    } else if (rise < 1 && flow.get(\"stuckAlert\")) {\n        flow.set(\"stuckAlert\", false);\n        alerts.push({ payload: { type: \"ALERT_CLEAR\", code: \"VALVE_STUCK\", level: \"info\", source: \"node-red\",\n            msg: \"Mực nước không còn tăng khi van cấp đóng\" } });\n    }\n} else {\n    win = [];   // bơm hoặc van cấp đang chạy: mực nước thay đổi là bình thường\n}\nflow.set(\"levelWindow\", win);\n\n// R12: thống kê trong ngày (cao/thấp nhất) cho báo cáo cuối ngày\nconst today = new Date().toLocaleDateString(\"sv-SE\");\nlet ds = flow.get(\"dayStats\");\nif (!ds || ds.day !== today) ds = { day: today, tMax: null, tMin: null, hMin: null, lvMin: null };\nconst upd = (k, v, fn) => { if (typeof v === \"number\") ds[k] = ds[k] === null ? v : fn(ds[k], v); };\nupd(\"tMax\", t.temp, Math.max); upd(\"tMin\", t.temp, Math.min); upd(\"hMin\", t.hum, Math.min); upd(\"lvMin\", t.level, Math.min);\nflow.set(\"dayStats\", ds);\n\n// Lịch sử số đo (CSV) + giữ 120 mẫu gần nhất cho biểu đồ trên Dashboard\nconst time = new Date().toLocaleString(\"sv-SE\");\nconst v = x => (x === null || x === undefined) ? \"\" : x;\nlet line = [time, v(t.temp), v(t.hum), v(t.level), t.raining ? 1 : 0, st.pump ? 1 : 0, st.fill ? 1 : 0].join(\",\");\n// File mới: thêm BOM (để Excel đọc đúng tiếng Việt) + dòng tiêu đề\nif (!fs.existsSync(cfg.telemetryFile) && !flow.get(\"telHeaderDone\")) {\n    flow.set(\"telHeaderDone\", true);\n    line = \"\\uFEFF\" + \"Thời gian,Nhiệt độ (°C),Độ ẩm (%),Mực nước (%),Mưa,Bơm,Van cấp\" + \"\\n\" + line;\n}\nconst series = flow.get(\"series\") || [];\nseries.push({ time, ts: now, temp: t.temp, hum: t.hum, level: t.level, raining: t.raining });\nwhile (series.length > 120) series.shift();\nflow.set(\"series\", series);\n\nnode.status({ fill: (flow.get(\"leakAlert\") || flow.get(\"stuckAlert\")) ? \"red\" : \"green\", shape: \"dot\",\n    text: `T=${v(t.temp)}°C H=${v(t.hum)}% Bồn=${v(t.level)}%` });\nreturn [alerts.length ? alerts : null, { kind: \"tick\" }, { payload: line, filename: cfg.telemetryFile }];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "fs",
+                "module": "fs"
+            }
+        ],
+        "x": 580,
+        "y": 200,
+        "wires": [
+            [
+                "ps2600000000001e"
+            ],
+            [
+                "ps2600000000000e"
+            ],
+            [
+                "ps26000000000020"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000000c",
+        "type": "trigger",
+        "name": "R7 Watchdog 30s",
+        "op1": "",
+        "op2": "silent",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "30",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 580,
+        "y": 250,
+        "wires": [
+            [
+                "ps2600000000000d"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000000d",
+        "type": "function",
+        "name": "R7 Mất tín hiệu",
+        "func": "// R7: quá 30 giây không có telemetry\nflow.set(\"silentAlert\", true);\nreturn { payload: { type: \"ALERT\", code: \"DEVICE_SILENT\", level: \"critical\", source: \"node-red\",\n    msg: \"Không nhận được telemetry trong 30 giây\" } };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 250,
+        "wires": [
+            [
+                "ps2600000000001e"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000000e",
+        "type": "function",
+        "name": "State + R6 hạn mức phun",
+        "func": "// Theo dõi trạng thái thiết bị + R6 hạn mức phun mỗi ngày\n// Vào: state (từ thiết bị) hoặc tick (mỗi bản tin telemetry ~5 s)\nconst cfg = flow.get(\"cfg\");\nconst now = Date.now();\nconst today = new Date().toLocaleDateString(\"sv-SE\");   // YYYY-MM-DD theo múi giờ của Node-RED\nlet d = flow.get(\"daily\") || {};\nif (d.day !== today) d = { day: today, spraySec: 0, sprayStart: null, limitHit: false, lastEnforce: 0, cycles: 0 };\n\nif (msg.kind === \"state\") {\n    const s = msg.payload || {};\n    flow.set(\"state\", Object.assign({ ts: now }, s));\n    const resumeAt = flow.get(\"restoreSprayingAt\");   // Tuần 8: Node-RED vừa khôi phục bộ đếm giữa lúc bơm đang chạy\n    if (resumeAt !== undefined && resumeAt !== null) flow.set(\"restoreSprayingAt\", null);\n    if (s.pump && d.sprayStart === null) {\n        if (resumeAt) d.sprayStart = resumeAt;                               // đợt cũ đang chạy tiếp: không đếm thêm đợt\n        else { d.sprayStart = now; d.cycles = (d.cycles || 0) + 1; }        // R12 đếm số đợt\n    }\n    if (!s.pump && d.sprayStart !== null) {\n        d.spraySec += (now - d.sprayStart) / 1000;\n        d.sprayStart = null;\n    }\n}\n\nconst running = d.spraySec + (d.sprayStart !== null ? (now - d.sprayStart) / 1000 : 0);\nconst st = flow.get(\"state\") || {};\nlet cmd = null, alert = null;\n\nif (running >= cfg.dailySprayLimitS && !d.limitHit) {\n    d.limitHit = true;\n    alert = { payload: { type: \"ALERT\", code: \"DAILY_LIMIT\", level: \"warning\", source: \"node-red\",\n        msg: `Đã phun ${Math.round(running)}s, vượt hạn mức ${cfg.dailySprayLimitS}s/ngày – khóa phun đến hết ngày` } };\n}\n// Đã vượt hạn mức mà bơm vẫn chạy HOẶC thiết bị còn AUTO (sẽ tự phun đợt sau) => gửi lệnh tắt + giữ MANUAL\n// (tối đa 1 lần/10 s). Tuần 7: thêm điều kiện AUTO vì nếu chạm hạn mức đúng lúc bơm vừa tắt cuối đợt,\n// bản Tuần 6 không gửi lệnh nào và ESP32 vẫn phun thêm một đợt.\nif (d.limitHit && (st.pump || st.mode === \"AUTO\") && now - d.lastEnforce > 10000) {\n    d.lastEnforce = now;\n    cmd = { payload: { cmd: \"spray\", value: \"off\", hold: true }, source: \"R6\" };   // hold: ESP32 giữ MANUAL (R11)\n}\nflow.set(\"daily\", d);\nnode.status({ fill: d.limitHit ? \"red\" : \"green\", shape: \"dot\",\n    text: `Hôm nay đã phun ${Math.round(running)}/${cfg.dailySprayLimitS}s` });\nreturn [cmd, alert, { kind: \"changed\" }];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 320,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ],
+            [
+                "ps2600000000001e"
+            ],
+            [
+                "ps2600000000002a"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000000f",
+        "type": "function",
+        "name": "Sự kiện thiết bị",
+        "func": "// Sự kiện từ thiết bị -> định dạng chung để ghi log\nconst e = msg.payload || {};\nreturn { payload: { type: e.type || \"EVENT\", code: e.code || \"\", level: e.level || \"info\",\n    source: \"device\", msg: e.msg || \"\" } };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 380,
+        "wires": [
+            [
+                "ps2600000000001e"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000010",
+        "type": "function",
+        "name": "Ack + đo độ trễ",
+        "func": "// Kết quả lệnh: ghép với lệnh đã gửi (theo id) để đo độ trễ\n// Tuần 8: ack của ping -> thống kê khứ hồi (không ghi nhật ký); ack đến sau khi đã báo quá hạn -> \"phản hồi trễ\"\nconst a = msg.payload || {};\nconst pending = flow.get(\"pending\") || {};\nconst timedOut = flow.get(\"timedOut\") || {};\nconst stats = flow.get(\"cmdStats\") || { sent: 0, ok: 0, rejected: 0, timeout: 0, blocked: 0, late: 0 };\nconst now = Date.now();\nif (a.cmd === \"ping\") {\n    const ps = flow.get(\"pingStats\") || { sent: 0, ok: 0, lost: 0, late: 0 };\n    if (a.id && pending[a.id]) {\n        const ms = now - pending[a.id].ts;\n        delete pending[a.id]; flow.set(\"pending\", pending);\n        const rtt = flow.get(\"rtt\") || [];\n        rtt.push({ t: now, ms }); while (rtt.length > 120) rtt.shift();\n        flow.set(\"rtt\", rtt);\n        ps.ok++;\n    } else if (a.id && timedOut[a.id]) { ps.late++; delete timedOut[a.id]; flow.set(\"timedOut\", timedOut); }\n    flow.set(\"pingStats\", ps);\n    return [null, null];\n}\nlet latency = null, source = \"khác\", chatId = null, late = false;\nif (a.id && pending[a.id]) {\n    latency = now - pending[a.id].ts;\n    source = pending[a.id].source;\n    chatId = pending[a.id].chatId;\n    delete pending[a.id];\n    flow.set(\"pending\", pending);\n    const lat = flow.get(\"latency\") || [];\n    lat.push(latency);\n    while (lat.length > 50) lat.shift();\n    flow.set(\"latency\", lat);\n    if (a.ok) stats.ok++; else stats.rejected++;\n} else if (a.id && timedOut[a.id]) {\n    // đã báo \"không phản hồi\" rồi mà ack mới tới (mạng chậm / thiết bị vừa kết nối lại)\n    late = true;\n    latency = now - timedOut[a.id].ts;\n    source = timedOut[a.id].source;\n    chatId = timedOut[a.id].chatId;\n    delete timedOut[a.id];\n    flow.set(\"timedOut\", timedOut);\n    stats.late++;\n}\nflow.set(\"cmdStats\", stats);\nconst val = (a.value === undefined || a.value === null) ? \"\" : a.value;\n// Kết quả cho Dashboard (hiện thông báo) – chỉ lệnh do người dùng gửi\nif (source === \"dashboard\" || source === \"telegram\") {\n    flow.set(\"lastAck\", { at: now, ok: !!a.ok, cmd: a.cmd, value: val, msg: a.msg, source, latencyMs: latency,\n        title: late ? (a.ok ? \"ESP32 đã thực hiện (phản hồi trễ)\" : \"ESP32 từ chối (phản hồi trễ)\") : undefined });\n}\nconst log = { payload: { type: \"ACK\", code: `${a.cmd}=${val}`, level: a.ok ? \"info\" : \"warning\", source,\n    msg: (late ? \"PHẢN HỒI TRỄ – \" : \"\") + `${a.ok ? \"OK\" : \"TỪ CHỐI\"}: ${a.msg}` + (latency !== null ? ` (độ trễ ${latency} ms)` : \"\"),\n    latencyMs: latency } };\n// Lệnh đến từ Telegram -> trả lời đúng chat đã gửi\nconst reply = chatId ? { chatId, text: (late ? \"ℹ️ Phản hồi trễ – \" : \"\") + (a.ok ? \"✅ ESP32 đã thực hiện: \" : \"⛔ ESP32 từ chối: \") + a.msg +\n    (latency !== null ? ` <i>(${latency} ms)</i>` : \"\") } : null;\nreturn [log, reply];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 430,
+        "wires": [
+            [
+                "ps2600000000001e"
+            ],
+            [
+                "ps26000000000034"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000011",
+        "type": "function",
+        "name": "Online / offline",
+        "func": "// online / offline (offline do broker gửi Last Will khi thiết bị mất kết nối)\nconst s = String(msg.payload).trim();\nconst off = (s === \"offline\");\nif (flow.get(\"online\") === !off) return null;   // không đổi trạng thái: bỏ qua bản tin lặp\nflow.set(\"online\", !off);\nreturn [{ payload: { type: off ? \"ALERT\" : \"ALERT_CLEAR\", code: \"DEVICE_OFFLINE\",\n    level: off ? \"critical\" : \"info\", source: \"device\",\n    msg: off ? \"Thiết bị offline (Last Will từ broker)\" : \"Thiết bị online\" } },\n    off ? null : { why: \"thiết bị vừa online lại\" }];   // Tuần 8: online lại -> đồng bộ luật (SYNC)",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 480,
+        "wires": [
+            [
+                "ps2600000000001e"
+            ],
+            [
+                "ps26000000000086"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000020",
+        "type": "file",
+        "name": "Lịch sử số đo (CSV)",
+        "filename": "filename",
+        "filenameType": "msg",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 830,
+        "y": 200,
+        "wires": [
+            []
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000005",
+        "type": "comment",
+        "name": "③ R5 Lịch hoạt động + lệnh điều khiển gửi xuống thiết bị",
+        "info": "",
+        "x": 270,
+        "y": 560,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000012",
+        "type": "inject",
+        "name": "Mỗi phút",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 3,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 620,
+        "wires": [
+            [
+                "ps26000000000015",
+                "ps26000000000072",
+                "ps26000000000087"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000013",
+        "type": "inject",
+        "name": "Demo: vào giờ hoạt động",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "day",
+        "payloadType": "str",
+        "x": 160,
+        "y": 660,
+        "wires": [
+            [
+                "ps26000000000015"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000014",
+        "type": "inject",
+        "name": "Demo: ngoài giờ",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "night",
+        "payloadType": "str",
+        "x": 140,
+        "y": 700,
+        "wires": [
+            [
+                "ps26000000000015"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000015",
+        "type": "function",
+        "name": "R5 Lịch hoạt động",
+        "func": "// R5: Lịch hoạt động. Mỗi phút kiểm tra giờ; khi chuyển ngày <-> đêm thì gửi lệnh\n// Nút demo gửi payload \"day\" / \"night\" để thử ngay không cần chờ đúng giờ\nconst cfg = flow.get(\"cfg\");\nif (!cfg) return null;\nconst demo = (msg.payload === \"day\" || msg.payload === \"night\");\nlet phase;\nif (demo) {\n    phase = msg.payload;\n} else {\n    const h = new Date().getHours();\n    phase = (h >= cfg.scheduleStartHour && h < cfg.scheduleEndHour) ? \"day\" : \"night\";\n    const prevReal = flow.get(\"realPhase\");   // so với giờ thật lần trước (nút demo không làm thay đổi giá trị này)\n    flow.set(\"realPhase\", phase);\n    if (prevReal === undefined || prevReal === phase) {   // vừa khởi động hoặc chưa chuyển giờ: không gửi lệnh\n        if (prevReal === undefined) flow.set(\"phase\", phase);\n        return null;\n    }\n}\nflow.set(\"phase\", phase);\nnode.status({ fill: phase === \"day\" ? \"yellow\" : \"blue\", shape: \"dot\",\n    text: (phase === \"day\" ? `Trong giờ (${cfg.scheduleStartHour}h–${cfg.scheduleEndHour}h)` : \"Ngoài giờ\") + (demo ? \" – demo\" : \"\") });\n\nif (phase === \"night\") {\n    // hold:true -> ESP32 giữ MANUAL qua đêm, không tự về AUTO theo R11\n    return [{ payload: { cmd: \"spray\", value: \"off\", hold: true }, source: \"R5\" },\n            { payload: { type: \"RULE\", code: \"SCHEDULE_NIGHT\", level: \"info\", source: \"node-red\",\n              msg: `Ngoài giờ hoạt động: tắt phun, thiết bị chuyển MANUAL` } }];\n}\nreturn [{ payload: { cmd: \"mode\", value: \"auto\" }, source: \"R5\" },\n        { payload: { type: \"RULE\", code: \"SCHEDULE_DAY\", level: \"info\", source: \"node-red\",\n          msg: `Vào giờ hoạt động (${cfg.scheduleStartHour}h): bật chế độ AUTO` } }];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 660,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ],
+            [
+                "ps2600000000001e"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000016",
+        "type": "inject",
+        "name": "Lệnh: bật phun",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "source",
+                "v": "manual",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"cmd\":\"spray\",\"value\":\"on\"}",
+        "payloadType": "json",
+        "x": 140,
+        "y": 760,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000017",
+        "type": "inject",
+        "name": "Lệnh: tắt phun",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "source",
+                "v": "manual",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"cmd\":\"spray\",\"value\":\"off\"}",
+        "payloadType": "json",
+        "x": 140,
+        "y": 800,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000018",
+        "type": "inject",
+        "name": "Lệnh: AUTO",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "source",
+                "v": "manual",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"cmd\":\"mode\",\"value\":\"auto\"}",
+        "payloadType": "json",
+        "x": 130,
+        "y": 840,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000019",
+        "type": "inject",
+        "name": "Lệnh: MANUAL",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "source",
+                "v": "manual",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"cmd\":\"mode\",\"value\":\"manual\"}",
+        "payloadType": "json",
+        "x": 140,
+        "y": 880,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000001a",
+        "type": "inject",
+        "name": "Lệnh: hỏi trạng thái",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "source",
+                "v": "manual",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"cmd\":\"status\"}",
+        "payloadType": "json",
+        "x": 160,
+        "y": 920,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000001b",
+        "type": "function",
+        "name": "Gửi lệnh xuống thiết bị",
+        "func": "// Gửi lệnh xuống thiết bị: gắn id để ghép với ack, ghi log\n// Tuần 8: chặn lệnh khi ESP32 offline (báo ngay cho người bấm), lệnh ping đo khứ hồi, thống kê lệnh\nconst cfg = flow.get(\"cfg\");\nif (!cfg) return null;\nconst now = Date.now();\nconst source = msg.source || \"manual\";\nconst id = `nr-${source}-${now}-${Math.floor(Math.random() * 1000)}`;\nconst payload = Object.assign({}, msg.payload, { id });\nconst isPing = payload.cmd === \"ping\";\nconst val = payload.value === undefined ? \"\" : payload.value;\nconst stats = flow.get(\"cmdStats\") || { sent: 0, ok: 0, rejected: 0, timeout: 0, blocked: 0, late: 0 };\n\n// ESP32 offline (Last Will) -> không gửi: broker không giữ lệnh cho thiết bị dùng clean session,\n// gửi đi sẽ mất mà người bấm chỉ thấy \"đang chờ\" mãi\nif (flow.get(\"online\") !== true) {\n    if (isPing) return null;\n    stats.blocked++; flow.set(\"cmdStats\", stats);\n    const text = `ESP32 đang offline – lệnh ${payload.cmd}${val === \"\" ? \"\" : \"=\" + val} KHÔNG được gửi. Kiểm tra Wokwi / Wi-Fi rồi thử lại.`;\n    if (source === \"dashboard\") flow.set(\"lastAck\", { at: now, ok: false, title: \"Không gửi được lệnh\", cmd: payload.cmd, value: val, msg: text, source });\n    return [null,\n        { payload: { type: \"CMD_BLOCKED\", code: `${payload.cmd}=${val}`, level: \"warning\", source, msg: text } },\n        msg.chatId ? { chatId: msg.chatId, text: \"🔌 \" + text } : null];\n}\n\n// Tuần 7 – R11: ngoài giờ (R5) hoặc đã hết hạn mức (R6) thì lệnh tay kèm hold:true\n// để ESP32 giữ MANUAL, không tự về AUTO rồi phun lại ngoài ý muốn\nconst dly = flow.get(\"daily\") || {};\nconst holdNeeded = flow.get(\"phase\") === \"night\" || (dly.day === new Date().toLocaleDateString(\"sv-SE\") && !!dly.limitHit);\nconst manualCmd = [\"spray\", \"fill\", \"pump\"].includes(payload.cmd) || (payload.cmd === \"mode\" && payload.value === \"manual\");\nif (holdNeeded && manualCmd && payload.hold === undefined) payload.hold = true;\n// người dùng chủ động bật AUTO -> SYNC tôn trọng trong 30 phút (không ép lại MANUAL ban đêm)\nif ((source === \"dashboard\" || source === \"telegram\") && payload.cmd === \"mode\") flow.set(\"userModeAt\", { at: now, value: payload.value });\n\nconst pending = flow.get(\"pending\") || {};\npending[id] = { ts: now, source, chatId: msg.chatId, cmd: payload.cmd, value: val };\nfor (const k of Object.keys(pending)) if (now - pending[k].ts > 300000) delete pending[k];   // dọn rác (bình thường node \"Lệnh quá hạn\" đã xử lý)\nflow.set(\"pending\", pending);\nconst out = { topic: `${cfg.base}/cmd`, payload: JSON.stringify(payload), qos: 1, retain: false };\nif (isPing) return [out, null, null];   // ping không ghi nhật ký\nstats.sent++; flow.set(\"cmdStats\", stats);\nreturn [\n    out,\n    { payload: { type: \"CMD\", code: `${payload.cmd}=${val}`,\n      level: \"info\", source, msg: `Gửi lệnh ${payload.cmd}${val === \"\" ? \"\" : \"=\" + val}` +\n        (payload.hold ? \" (giữ MANUAL)\" : \"\") + (msg.chatId ? ` (Telegram chat ${msg.chatId})` : \"\") } },\n    null\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1080,
+        "y": 660,
+        "wires": [
+            [
+                "ps2600000000001c",
+                "ps2600000000001d"
+            ],
+            [
+                "ps2600000000001e"
+            ],
+            [
+                "ps26000000000034"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000001c",
+        "type": "mqtt out",
+        "name": "Gửi tới ESP32",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ps26000000000002",
+        "x": 1310,
+        "y": 640,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000001d",
+        "type": "debug",
+        "name": "Lệnh đã gửi",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1310,
+        "y": 690,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000001e",
+        "type": "function",
+        "name": "Ghi nhật ký",
+        "func": "// Nhật ký chung: lưu 200 dòng gần nhất (xem tại /phunsuong/log) + ghi file CSV\nconst cfg = flow.get(\"cfg\");\nconst e = msg.payload || {};\nconst time = new Date().toLocaleString(\"sv-SE\");   // YYYY-MM-DD HH:mm:ss\nconst entry = Object.assign({ time }, e);\nconst hist = flow.get(\"history\") || [];\nhist.push(entry);\nwhile (hist.length > 200) hist.shift();\nflow.set(\"history\", hist);\n\nconst esc = x => `\"${String(x === undefined || x === null ? \"\" : x).replace(/\"/g, '\"\"')}\"`;\nlet line = [time, e.type, e.code, e.level, e.source, e.msg].map(esc).join(\",\");\n// File mới: thêm BOM (để Excel đọc đúng tiếng Việt) + dòng tiêu đề\nif (!fs.existsSync(cfg.logFile) && !flow.get(\"logHeaderDone\")) {\n    flow.set(\"logHeaderDone\", true);\n    line = \"\\uFEFF\" + [\"Thời gian\", \"Loại\", \"Mã\", \"Mức\", \"Nguồn\", \"Nội dung\"].map(esc).join(\",\") + \"\\n\" + line;\n}\nnode.status({ fill: e.level === \"critical\" ? \"red\" : (e.level === \"warning\" ? \"yellow\" : \"green\"),\n    shape: \"dot\", text: `${e.type} ${e.code}` });\n// Cảnh báo đang hiệu lực (hiện trên Dashboard), ALERT bật / ALERT_CLEAR tắt theo mã\n// Tuần 7: lưu thêm thời điểm + trạng thái xác nhận để R13 nhắc lại; đếm số cảnh báo trong ngày cho R12\nconst act = flow.get(\"activeAlerts\") || {};\nif (e.type === \"ALERT\") {\n    const isNew = !act[e.code];\n    act[e.code] = { code: e.code, level: e.level, msg: e.msg, since: time, ts: Date.now(),\n        lastNotify: Date.now(), reminders: 0, acked: false, ackBy: null };\n    if (isNew) {\n        const today = time.slice(0, 10);\n        let da = flow.get(\"dayAlerts\");\n        if (!da || da.day !== today) da = { day: today, counts: {} };\n        da.counts[e.code] = (da.counts[e.code] || 0) + 1;\n        flow.set(\"dayAlerts\", da);\n    }\n}\nif (e.type === \"ALERT_CLEAR\") delete act[e.code];\nflow.set(\"activeAlerts\", act);\nconst alertMsg = (e.type === \"ALERT\" || e.type === \"ALERT_CLEAR\") ? { topic: e.code, payload: entry } : null;\nreturn [{ payload: line, filename: cfg.logFile }, alertMsg, { kind: \"changed\" }];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "fs",
+                "module": "fs"
+            }
+        ],
+        "x": 1120,
+        "y": 420,
+        "wires": [
+            [
+                "ps2600000000001f"
+            ],
+            [
+                "ps26000000000021",
+                "ps26000000000037"
+            ],
+            [
+                "ps2600000000002a"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000001f",
+        "type": "file",
+        "name": "Nhật ký sự kiện (CSV)",
+        "filename": "filename",
+        "filenameType": "msg",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 1350,
+        "y": 400,
+        "wires": [
+            []
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000021",
+        "type": "debug",
+        "name": "CẢNH BÁO",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1320,
+        "y": 450,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000006",
+        "type": "comment",
+        "name": "④ Trang xem nhật ký và thống kê (mở bằng trình duyệt)",
+        "info": "",
+        "x": 280,
+        "y": 990,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000023",
+        "type": "http in",
+        "name": "",
+        "url": "/phunsuong/log",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 150,
+        "y": 1040,
+        "wires": [
+            [
+                "ps26000000000024"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000024",
+        "type": "function",
+        "name": "Trang nhật ký",
+        "func": "// Trang xem nhật ký: http://localhost:1880/phunsuong/log\nconst hist = (flow.get(\"history\") || []).slice(-100).reverse();\nconst color = { critical: \"#fde2e1\", warning: \"#fff4cc\", info: \"#ffffff\" };\nconst h = s => String(s === undefined || s === null ? \"\" : s)\n    .replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\nconst rows = hist.map(e => `<tr style=\"background:${color[e.level] || \"#fff\"}\"><td>${h(e.time)}</td><td>${h(e.type)}</td>` +\n    `<td>${h(e.code)}</td><td>${h(e.level)}</td><td>${h(e.source)}</td><td>${h(e.msg)}</td></tr>`).join(\"\");\nmsg.payload = `<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"5\">\n<title>Nhật ký – Dàn phun sương</title>\n<style>body{font-family:Arial;margin:24px}table{border-collapse:collapse;width:100%}\ntd,th{border:1px solid #ccc;padding:6px 8px;font-size:14px;text-align:left}th{background:#173a2e;color:#fff}</style>\n<h2>Nhật ký sự kiện – Dàn phun sương (100 dòng mới nhất, tự làm mới 5 s)</h2>\n<table><tr><th>Thời gian</th><th>Loại</th><th>Mã</th><th>Mức</th><th>Nguồn</th><th>Nội dung</th></tr>${rows}</table>`;\nmsg.headers = { \"Content-Type\": \"text/html; charset=utf-8\" };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1040,
+        "wires": [
+            [
+                "ps26000000000025"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000025",
+        "type": "http response",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 570,
+        "y": 1040,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000026",
+        "type": "http in",
+        "name": "",
+        "url": "/phunsuong/stats",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 150,
+        "y": 1090,
+        "wires": [
+            [
+                "ps26000000000027"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000027",
+        "type": "function",
+        "name": "Thống kê",
+        "func": "// Tổng hợp nhanh: http://localhost:1880/phunsuong/stats\nconst lat = flow.get(\"latency\") || [];\nconst d = flow.get(\"daily\") || {};\nconst now = Date.now();\nconst spray = (d.spraySec || 0) + (d.sprayStart ? (now - d.sprayStart) / 1000 : 0);\nmsg.payload = {\n    online: flow.get(\"online\"),\n    phase: flow.get(\"phase\"),\n    state: flow.get(\"state\"),\n    telemetry: flow.get(\"telemetry\"),\n    today: { day: d.day, spraySec: Math.round(spray), limitHit: !!d.limitHit },\n    leakAlert: !!flow.get(\"leakAlert\"),\n    stuckAlert: !!flow.get(\"stuckAlert\"),\n    dayStats: flow.get(\"dayStats\") || null,\n    dayAlerts: flow.get(\"dayAlerts\") || null,\n    cycles: d.cycles || 0,\n    activeAlerts: flow.get(\"activeAlerts\") || {},\n    silentAlert: !!flow.get(\"silentAlert\"),\n    ackLatencyMs: lat.length ? { count: lat.length, avg: Math.round(lat.reduce((a, b) => a + b, 0) / lat.length),\n                                 max: Math.max(...lat) } : null,\n    e2e: flow.get(\"e2e\") || null,\n    config: flow.get(\"cfg\")\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 1090,
+        "wires": [
+            [
+                "ps26000000000028"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000028",
+        "type": "http response",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 570,
+        "y": 1090,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000029",
+        "type": "comment",
+        "name": "⑤ TẦNG 4 – DASHBOARD: http://localhost:1880/dashboard/phunsuong",
+        "info": "Cần cài thêm palette @flowfuse/node-red-dashboard (Dashboard 2.0).\nGiao diện là một ui-template (Vue) nền sáng. Bấm nút trên giao diện -> node 'Lệnh từ Dashboard' -> 'Gửi lệnh xuống thiết bị'.\nKết quả (cmd/ack) hiện thành thông báo ở góc phải dưới.",
+        "x": 330,
+        "y": 1160,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000002a",
+        "type": "function",
+        "name": "Dashboard: tổng hợp trạng thái",
+        "func": "// Gom toàn bộ trạng thái thành 1 bản tin cho Dashboard (chờ 300 ms để gộp nhiều thay đổi liền nhau)\nif (context.get(\"timer\")) return null;\ncontext.set(\"timer\", setTimeout(() => {\n    context.set(\"timer\", null);\n    const cfg = flow.get(\"cfg\") || {};\n    const dev = flow.get(\"devcfg\") || {};\n    const d = flow.get(\"daily\") || {};\n    const now = Date.now();\n    const spray = (d.spraySec || 0) + (d.sprayStart ? (now - d.sprayStart) / 1000 : 0);\n    const levelOrder = { critical: 0, warning: 1, info: 2 };\n    const alerts = Object.values(flow.get(\"activeAlerts\") || {})\n        .sort((x, y) => (levelOrder[x.level] ?? 3) - (levelOrder[y.level] ?? 3));\n    const series = (flow.get(\"series\") || []).slice(-90)\n        .map(p => ({ t: p.ts, temp: p.temp, hum: p.hum, level: p.level }));\n    node.send({ payload: {\n        kind: \"snapshot\",\n        base: cfg.base,\n        online: flow.get(\"online\") !== false && !!flow.get(\"telemetry\"),\n        phase: flow.get(\"phase\") || \"day\",\n        cfg: { tempOn: dev.tempOn ?? 32, tempOff: dev.tempOff ?? 30, humOn: dev.humOn ?? 60, humOff: dev.humOff ?? 70,\n               startH: cfg.scheduleStartHour, endH: cfg.scheduleEndHour,\n               levels: dev.levels || [[32, 15, 20], [35, 30, 15], [38, 40, 10]], levelSave: dev.levelSave ?? 30,\n               manSprayMaxS: dev.manSprayMaxS ?? 60, manTimeoutS: dev.manTimeoutS ?? 120,\n               fillCheckS: dev.fillCheckS ?? 45, fillMaxTries: dev.fillMaxTries ?? 3, rainMismatchS: dev.rainMismatchS ?? 30,\n               stuckRisePct: cfg.stuckRisePct, reportHour: cfg.reportHour, remindS: cfg.remindS, remindMax: cfg.remindMax },\n        tel: flow.get(\"telemetry\") || {},\n        state: flow.get(\"state\") || {},\n        daily: { spraySec: Math.round(spray), limit: cfg.dailySprayLimitS, limitHit: !!d.limitHit, cycles: d.cycles || 0 },\n        alerts,\n        leakAlert: !!flow.get(\"leakAlert\"),\n        stuckAlert: !!flow.get(\"stuckAlert\"),\n        reportSent: flow.get(\"reportSentAt\") || null,\n        series,\n        log: (flow.get(\"history\") || []).slice(-12).reverse(),\n        lastAck: flow.get(\"lastAck\") || null,\n        e2e: flow.get(\"e2e\") || null,\n        rtt: (flow.get(\"rtt\") || []).slice(-40).map(r => r.ms)\n    } });\n    node.status({ fill: \"green\", shape: \"dot\", text: \"cập nhật \" + new Date().toLocaleTimeString(\"vi-VN\") });\n}, 300));\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1400,
+        "y": 520,
+        "wires": [
+            [
+                "ps2600000000002b"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000039",
+        "type": "ui-base",
+        "name": "Phun sương",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "none",
+        "titleBarStyle": "hidden",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "ps2600000000003a",
+        "type": "ui-theme",
+        "name": "Sáng – xanh ngọc",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0f766e",
+            "bgPage": "#f2f7f5",
+            "groupBg": "#f2f7f5",
+            "groupOutline": "#f2f7f5"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "0px",
+            "groupGap": "0px",
+            "groupBorderRadius": "0px",
+            "widgetGap": "0px"
+        }
+    },
+    {
+        "id": "ps2600000000003b",
+        "type": "ui-page",
+        "name": "Tổng quan",
+        "ui": "ps26000000000039",
+        "path": "/phunsuong",
+        "icon": "water",
+        "layout": "grid",
+        "theme": "ps2600000000003a",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ps2600000000003c",
+        "type": "ui-group",
+        "name": "Bảng điều khiển",
+        "page": "ps2600000000003b",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "ps2600000000002b",
+        "type": "ui-template",
+        "group": "ps2600000000003c",
+        "page": "",
+        "ui": "",
+        "name": "Giao diện phun sương",
+        "order": 1,
+        "width": "12",
+        "height": "0",
+        "head": "",
+        "format": "<template>\n  <div class=\"ps\">\n    <!-- ===== THANH TIÊU ĐỀ ===== -->\n    <header class=\"ps-top\">\n      <div class=\"brand\">\n        <div class=\"logo\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 40 40\"><path d=\"M20 4c6 8 11 14 11 20a11 11 0 0 1-22 0c0-6 5-12 11-20z\" fill=\"currentColor\"/><path d=\"M14 25a6 6 0 0 0 6 6\" stroke=\"#fff\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/></svg>\n        </div>\n        <div>\n          <h1>Dàn phun sương sân vườn</h1>\n          <p>Đề tài 26 · {{ s.base || 'phunsuong07/nhom07/garden01' }}</p>\n        </div>\n      </div>\n      <div class=\"pills\">\n        <span class=\"pill\" :class=\"s.online ? 'ok' : 'bad'\"><i></i>{{ s.online ? 'Thiết bị online' : 'Thiết bị offline' }}</span>\n        <span class=\"pill\" :class=\"mode === 'AUTO' ? 'teal' : 'amber'\">{{ mode === 'AUTO' ? 'Tự động (AUTO)' : (mode === 'MANUAL' ? 'Điều khiển tay (MANUAL)' : 'Chưa rõ chế độ') }}</span>\n        <span class=\"pill soft\">{{ s.phase === 'night' ? 'Ngoài giờ hoạt động' : 'Trong giờ hoạt động' }}</span>\n        <span class=\"clock\">{{ clock }}</span>\n      </div>\n    </header>\n\n    <!-- ===== CẢNH BÁO ĐANG CÓ ===== -->\n    <div v-if=\"alerts.length\" class=\"alert-bar\">\n      <div v-for=\"a in alerts\" :key=\"a.code\" class=\"alert-chip\" :class=\"a.level\">\n        <strong>{{ alertTitle(a.code) }}</strong><span>{{ a.msg }}</span>\n        <em v-if=\"a.acked\" class=\"ack\">✓ {{ a.ackBy }} đã xác nhận</em>\n        <em v-else-if=\"a.level === 'critical' && a.reminders\" class=\"ack warn\">đã nhắc {{ a.reminders }}/{{ cfgv.remindMax }}</em>\n      </div>\n      <button v-if=\"unacked\" class=\"btn ack-btn\" @click=\"cmd('ack')\">Đã biết – dừng nhắc lại ({{ unacked }})</button>\n    </div>\n\n    <div class=\"grid\">\n      <!-- ===== TRẠNG THÁI PHUN ===== -->\n      <section class=\"card hero\" :class=\"{ on: pumpOn }\">\n        <div class=\"hero-text\">\n          <span class=\"eyebrow\">Trạng thái phun sương</span>\n          <h2>{{ pumpOn ? 'Đang phun sương' : stateLabel }}</h2>\n          <p>{{ stateHint }}</p>\n          <div class=\"chips\">\n            <span class=\"chip\" :class=\"pumpOn ? 'chip-on' : ''\">Bơm {{ pumpOn ? 'BẬT' : 'TẮT' }}</span>\n            <span class=\"chip\" :class=\"fillOn ? 'chip-water' : ''\">Van cấp V2 {{ fillOn ? 'MỞ' : 'ĐÓNG' }}</span>\n            <span class=\"chip\" v-if=\"st.stateSec !== undefined\">{{ stateLabelShort }} · {{ fmtDur(st.stateSec) }}</span>\n            <span class=\"chip chip-lv\" v-if=\"mode === 'AUTO' && st.sprayLv && (st.state === 'SPRAYING' || st.state === 'PAUSE')\">Mức phun {{ st.sprayLv }} · {{ st.sprayS }} s / nghỉ {{ st.pauseS }} s<template v-if=\"st.sprayLim\"> · R10 bồn thấp</template></span>\n            <span class=\"chip chip-man\" v-if=\"mode === 'MANUAL'\">{{ st.hold ? 'Giữ MANUAL (lịch / hạn mức)' : 'Tự về AUTO sau ' + fmtDur(manualLeft) }}</span>\n            <span class=\"chip\" :class=\"tel.raining ? 'chip-rain' : 'chip-sun'\">{{ tel.raining ? '🌧 Đang mưa' : (st.rainLockS > 0 ? '⛅ Khóa sau mưa ' + fmtDur(st.rainLockS) : '☀️ Không mưa') }}</span>\n          </div>\n        </div>\n        <div class=\"nozzle\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 160 120\">\n            <rect x=\"20\" y=\"14\" width=\"120\" height=\"8\" rx=\"4\" class=\"pipe\"/>\n            <g v-for=\"(x, i) in [44, 80, 116]\" :key=\"i\">\n              <rect :x=\"x - 5\" y=\"20\" width=\"10\" height=\"10\" rx=\"2\" class=\"noz\"/>\n              <g class=\"mist\">\n                <circle v-for=\"k in 6\" :key=\"k\" :cx=\"x + ((k % 3) - 1) * 8\" :cy=\"38 + k * 10\" :r=\"2.4 + (k % 2)\" :style=\"{ animationDelay: (k * 0.18 + i * 0.1) + 's' }\"/>\n              </g>\n            </g>\n            <path d=\"M10 112h140\" class=\"ground\"/>\n          </svg>\n        </div>\n      </section>\n\n      <!-- ===== NHIỆT ĐỘ ===== -->\n      <section class=\"card kpi\">\n        <div class=\"kpi-head\"><span class=\"ico warm\">🌡</span><span>Nhiệt độ</span></div>\n        <div class=\"big\" :class=\"tempHot ? 'warm-t' : ''\">{{ fmt(tel.temp, 1) }}<small>°C</small></div>\n        <svg class=\"spark\" viewBox=\"0 0 200 48\" preserveAspectRatio=\"none\">\n          <polyline :points=\"spark('temp', rng.temp[0], rng.temp[1])\" class=\"line warm-l\"/>\n          <line :y1=\"yOf(cfgv.tempOn, rng.temp[0], rng.temp[1])\" :y2=\"yOf(cfgv.tempOn, rng.temp[0], rng.temp[1])\" x1=\"0\" x2=\"200\" class=\"thr\"/>\n        </svg>\n        <p class=\"note\"><span class=\"dash\"></span> ngưỡng bật phun ≥ {{ cfgv.tempOn }} °C · tắt khi ≤ {{ cfgv.tempOff }} °C</p>\n      </section>\n\n      <!-- ===== ĐỘ ẨM ===== -->\n      <section class=\"card kpi\">\n        <div class=\"kpi-head\"><span class=\"ico cool\">💧</span><span>Độ ẩm không khí</span></div>\n        <div class=\"big\" :class=\"humDry ? 'cool-t' : ''\">{{ fmt(tel.hum, 0) }}<small>%</small></div>\n        <svg class=\"spark\" viewBox=\"0 0 200 48\" preserveAspectRatio=\"none\">\n          <polyline :points=\"spark('hum', rng.hum[0], rng.hum[1])\" class=\"line cool-l\"/>\n          <line :y1=\"yOf(cfgv.humOn, rng.hum[0], rng.hum[1])\" :y2=\"yOf(cfgv.humOn, rng.hum[0], rng.hum[1])\" x1=\"0\" x2=\"200\" class=\"thr\"/>\n        </svg>\n        <p class=\"note\"><span class=\"dash\"></span> ngưỡng bật phun &lt; {{ cfgv.humOn }} % · tắt khi ≥ {{ cfgv.humOff }} %</p>\n      </section>\n\n      <!-- ===== BỒN NƯỚC ===== -->\n      <section class=\"card tank-card\">\n        <div class=\"kpi-head\"><span class=\"ico water\">🛢</span><span>Mức nước bồn</span></div>\n        <div class=\"tank-wrap\">\n          <div class=\"tank\">\n            <div class=\"tank-water\" :style=\"{ height: levelPct + '%' }\" :class=\"levelClass\"><div class=\"wave\"></div></div>\n            <div v-for=\"m in marks\" :key=\"m.v\" class=\"mark\" :style=\"{ bottom: m.v + '%' }\"><span>{{ m.v }}%</span></div>\n          </div>\n          <div class=\"tank-info\">\n            <div class=\"big\">{{ tel.levelOk === false ? '—' : fmt(tel.level, 0) }}<small>%</small></div>\n            <p class=\"lvl-text\" :class=\"levelClass\">{{ levelText }}</p>\n            <p v-if=\"st.fillLock\" class=\"lvl-text lv-bad\">⛔ Đã khóa châm bồn – kiểm tra nguồn nước</p>\n            <p v-else-if=\"st.fillFails\" class=\"lvl-text lv-low\">⚠️ Cấp nước hỏng {{ st.fillFails }}/{{ cfgv.fillMaxTries }} lần · thử lại sau {{ fmtDur(st.fillRetryS || 0) }}</p>\n            <button v-if=\"st.fillLock || st.fillFails\" class=\"btn sky small\" @click=\"cmd('fillreset')\" :disabled=\"busy\">Mở khóa châm bồn</button>\n            <ul class=\"legend\">\n              <li><b>90 %</b> đóng van cấp</li>\n              <li><b>30 %</b> mở van cấp</li>\n              <li><b>20 %</b> cho phép phun</li>\n              <li><b>10 %</b> khóa bơm</li>\n            </ul>\n          </div>\n        </div>\n      </section>\n\n      <!-- ===== ĐIỀU KHIỂN ===== -->\n      <section class=\"card control\">\n        <h3>Điều khiển từ xa</h3>\n        <div class=\"seg\">\n          <button :class=\"{ act: mode === 'AUTO' }\" @click=\"cmd('mode', 'auto')\" :disabled=\"busy\">Tự động</button>\n          <button :class=\"{ act: mode === 'MANUAL' }\" @click=\"cmd('mode', 'manual')\" :disabled=\"busy\">Điều khiển tay</button>\n        </div>\n        <div class=\"btn-row\">\n          <button class=\"btn primary\" @click=\"cmd('spray', 'on')\" :disabled=\"busy\">Bật phun</button>\n          <button class=\"btn ghost\" @click=\"cmd('spray', 'off')\" :disabled=\"busy\">Tắt phun</button>\n        </div>\n        <div class=\"btn-row\">\n          <button class=\"btn sky\" @click=\"cmd('fill', 'on')\" :disabled=\"busy\">Mở van cấp</button>\n          <button class=\"btn ghost\" @click=\"cmd('fill', 'off')\" :disabled=\"busy\">Đóng van cấp</button>\n        </div>\n        <button class=\"btn link\" @click=\"cmd('status')\" :disabled=\"busy\">Hỏi lại trạng thái thiết bị</button>\n        <p class=\"note muted\">Lệnh tay chuyển thiết bị sang MANUAL; luật an toàn R4 trên ESP32 vẫn chặn lệnh khi bồn cạn hoặc sắp tràn.</p>\n        <p v-if=\"!s.online\" class=\"note warn-t\">Thiết bị đang offline – lệnh sẽ không tới ESP32.</p>\n      </section>\n\n      <!-- ===== LUẬT TỰ ĐỘNG ===== -->\n      <section class=\"card rules\">\n        <h3>Luật tự động trên Node-RED</h3>\n        <div class=\"rule\">\n          <span class=\"tag\">R5</span><div><b>Lịch hoạt động</b><p>{{ cfgv.startH }}h – {{ cfgv.endH }}h · hiện {{ s.phase === 'night' ? 'ngoài giờ (tắt phun)' : 'trong giờ (AUTO)' }}</p></div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\">R6</span>\n          <div class=\"grow\"><b>Hạn mức phun hôm nay</b>\n            <div class=\"bar\"><i :style=\"{ width: dailyPct + '%' }\" :class=\"{ full: daily.limitHit }\"></i></div>\n            <p>{{ fmtDur(daily.spraySec || 0) }} / {{ fmtDur(daily.limit || 0) }}{{ daily.limitHit ? ' · đã khóa đến hết ngày' : '' }}</p>\n          </div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\">R7</span><div><b>Giám sát tín hiệu</b><p>Telemetry gần nhất {{ telAge }}</p></div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\" :class=\"{ red: s.leakAlert }\">R8</span><div><b>Phát hiện rò rỉ</b><p>{{ s.leakAlert ? 'Nghi rò rỉ – kiểm tra đường ống' : 'Bình thường' }}</p></div>\n        </div>\n      </section>\n\n      <!-- ===== TUẦN 8: KẾT NỐI ĐẦU-CUỐI ===== -->\n      <section class=\"card e2e\">\n        <div class=\"e2e-head\">\n          <h3>Kết nối đầu-cuối</h3>\n          <span class=\"e2e-pill\" :class=\"e2eVerdict\">{{ { ok: 'Ổn định', warn: 'Cần chú ý', bad: 'Đứt kết nối' }[e2eVerdict] || 'Đang đo…' }}</span>\n          <span v-if=\"e2e.reasons && e2e.reasons.length\" class=\"e2e-why\">{{ e2e.reasons.join(' · ') }}</span>\n        </div>\n        <div class=\"chain\">\n          <div class=\"hop\" :class=\"e2e.online ? 'ok' : 'bad'\"><b>ESP32</b><small>{{ e2e.online ? 'online' : 'offline' }} · dữ liệu {{ e2e.telAgeS ?? '—' }} s trước</small><small>khởi động lại {{ e2eL.reboots || 0 }} lần</small></div>\n          <span class=\"arr\">⇄</span>\n          <div class=\"hop\" :class=\"(e2eL.lossPct || 0) > 5 ? 'warn' : 'ok'\"><b>MQTT broker</b><small>nhận {{ e2eL.rx || 0 }} bản tin</small><small>mất {{ e2eL.lost || 0 }} ({{ fmt(e2eL.lossPct || 0, 1) }} %)</small></div>\n          <span class=\"arr\">⇄</span>\n          <div class=\"hop\" :class=\"(e2eR.p95 || 0) > 2000 ? 'warn' : 'ok'\"><b>Node-RED</b><small>khứ hồi TB {{ e2eR.avg ?? '—' }} ms</small><small>p95 {{ e2eR.p95 ?? '—' }} ms · ping mất {{ e2eR.lost || 0 }}/{{ e2eR.sent || 0 }}</small></div>\n          <span class=\"arr\">⇄</span>\n          <div class=\"hop\" :class=\"!e2eT.enabled ? 'off' : ((e2eT.pollAgeS ?? 999) > 90 ? 'warn' : 'ok')\"><b>Dashboard · Telegram</b><small>{{ e2eT.enabled ? 'Telegram hỏi tin ' + (e2eT.pollAgeS ?? '—') + ' s trước' : 'chưa bật Telegram' }}</small><small>gửi lại {{ e2eT.retries || 0 }} · lỗi {{ e2eT.fails || 0 }}</small></div>\n        </div>\n        <div class=\"e2e-foot\">\n          <div class=\"cmdstat\">\n            <span>Lệnh gửi <b>{{ e2eC.sent || 0 }}</b></span><span>thực hiện <b>{{ e2eC.ok || 0 }}</b></span>\n            <span>từ chối <b>{{ e2eC.rejected || 0 }}</b></span><span :class=\"{ hot: e2eC.timeout }\">quá hạn <b>{{ e2eC.timeout || 0 }}</b></span>\n            <span :class=\"{ hot: e2eC.blocked }\">chặn khi offline <b>{{ e2eC.blocked || 0 }}</b></span>\n          </div>\n          <div class=\"rtt-bars\" title=\"Độ trễ khứ hồi 40 lần ping gần nhất\">\n            <i v-for=\"(ms, i) in rttBars\" :key=\"i\" :style=\"{ height: ms.h + '%' }\" :class=\"{ slow: ms.v > 1000 }\"></i>\n          </div>\n        </div>\n      </section>\n\n      <!-- ===== TUẦN 7: LUẬT NGHIỆP VỤ + BẤT THƯỜNG ===== -->\n      <section class=\"card rules w7\">\n        <h3>Luật nghiệp vụ &amp; tình huống bất thường</h3>\n        <div class=\"rule\">\n          <span class=\"tag\">R9</span>\n          <div class=\"grow\"><b>Mức phun theo nhiệt độ</b>\n            <div class=\"lv-row\">\n              <span v-for=\"(l, i) in cfgv.levels\" :key=\"i\" class=\"lv\" :class=\"{ cur: curLevel === i + 1 }\">\n                M{{ i + 1 }} · ≥{{ l[0] }}°C<br><small>{{ l[1] }} s / {{ l[2] }} s</small>\n              </span>\n            </div>\n          </div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\" :class=\"{ amber: st.sprayLim }\">R10</span><div><b>Tiết kiệm nước</b><p>Bồn &lt; {{ cfgv.levelSave }} % chỉ phun mức 1{{ st.sprayLim ? ' · đang áp dụng' : '' }}</p></div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\" :class=\"{ amber: mode === 'MANUAL' }\">R11</span><div><b>Lệnh tay có thời hạn</b><p>Bơm tay tự tắt sau {{ fmtDur(cfgv.manSprayMaxS) }} · về AUTO sau {{ fmtDur(cfgv.manTimeoutS) }}<template v-if=\"mode === 'MANUAL'\"> · {{ st.hold ? 'đang giữ MANUAL' : 'còn ' + fmtDur(manualLeft) }}</template></p></div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\" :class=\"{ red: st.fillLock, amber: st.fillFails && !st.fillLock }\">E1</span><div><b>Mất nước cấp</b><p>{{ st.fillLock ? 'Đã khóa châm bồn' : (st.fillFails ? 'Hỏng ' + st.fillFails + '/' + cfgv.fillMaxTries + ' lần, đang chờ thử lại' : 'Van mở ' + cfgv.fillCheckS + ' s phải lên ≥ 2 % · bình thường') }}</p></div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\" :class=\"{ red: s.stuckAlert }\">E2</span><div><b>Van cấp kẹt mở</b><p>{{ s.stuckAlert ? 'Nước vẫn vào khi van đã đóng!' : 'Van đóng mà bồn tăng ≥ ' + cfgv.stuckRisePct + ' % → báo · bình thường' }}</p></div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\" :class=\"{ amber: st.rainSensorOk === false }\">E3</span><div><b>Cảm biến mưa lệch</b><p>{{ st.rainSensorOk === false ? 'DO và AO báo trái nhau – tạm coi là mưa' : 'DO và AO khớp nhau' }}</p></div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\">R12</span><div><b>Báo cáo ngày (Telegram)</b><p>Lúc {{ cfgv.reportHour }}h · {{ daily.cycles || 0 }} đợt phun hôm nay{{ s.reportSent ? ' · gửi gần nhất ' + s.reportSent.slice(11, 16) : '' }}</p></div>\n        </div>\n        <div class=\"rule\">\n          <span class=\"tag\" :class=\"{ red: unacked }\">R13</span><div><b>Nhắc cảnh báo nghiêm trọng</b><p>Mỗi {{ fmtDur(cfgv.remindS) }}, tối đa {{ cfgv.remindMax }} lần đến khi xác nhận{{ unacked ? ' · ' + unacked + ' cảnh báo chờ' : '' }}</p></div>\n        </div>\n      </section>\n\n      <!-- ===== NHẬT KÝ ===== -->\n      <section class=\"card logs\">\n        <h3>Nhật ký gần đây</h3>\n        <ul>\n          <li v-for=\"(e, i) in logs\" :key=\"i\" :class=\"e.level\">\n            <time>{{ (e.time || '').slice(11) }}</time>\n            <span class=\"src\">{{ srcLabel(e.source) }}</span>\n            <span class=\"msg\">{{ e.msg }}</span>\n          </li>\n          <li v-if=\"!logs.length\" class=\"empty\">Chưa có sự kiện</li>\n        </ul>\n      </section>\n    </div>\n\n    <transition name=\"fade\">\n      <div v-if=\"toast\" class=\"toast\" :class=\"toast.ok ? 'ok' : 'bad'\">\n        <strong>{{ toast.title || (toast.ok ? 'ESP32 đã thực hiện' : 'ESP32 từ chối') }}</strong><span>{{ toast.msg }}</span>\n      </div>\n    </transition>\n  </div>\n</template>\n\n<script>\nexport default {\n  data () {\n    return { snap: null, now: Date.now(), toast: null, busy: false, lastAckAt: 0, mountedAt: Date.now() }\n  },\n  watch: {\n    msg: function (m) { this.take(m) }\n  },\n  mounted () {\n    this.take(this.msg)\n    this.timer = setInterval(() => { this.now = Date.now() }, 1000)\n  },\n  unmounted () { clearInterval(this.timer) },\n  computed: {\n    s () { return this.snap || {} },\n    tel () { return this.s.tel || {} },\n    st () { return this.s.state || {} },\n    daily () { return this.s.daily || {} },\n    cfgv () { return this.s.cfg || { tempOn: 32, tempOff: 30, humOn: 60, humOff: 70, startH: 8, endH: 18, levels: [], remindMax: 3 } },\n    mode () { return this.st.mode },\n    pumpOn () { return !!this.st.pump },\n    fillOn () { return !!this.st.fill },\n    alerts () { return this.s.alerts || [] },\n    e2e () { return this.s.e2e || {} },\n    e2eVerdict () { return this.e2e.verdict || '' },\n    e2eL () { return this.e2e.link || {} },\n    e2eR () { return this.e2e.rtt || {} },\n    e2eC () { return this.e2e.cmd || {} },\n    e2eT () { return this.e2e.tg || {} },\n    rttBars () {\n      const r = this.s.rtt || []\n      const mx = Math.max(200, ...r)\n      return r.map(v => ({ v, h: Math.max(6, Math.round(v / mx * 100)) }))\n    },\n    unacked () { return this.alerts.filter(a => !a.acked).length },\n    curLevel () { return (this.st.state === 'SPRAYING' || this.st.state === 'PAUSE') ? this.st.sprayLv : 0 },\n    manualLeft () {\n      // đếm lùi trên trình duyệt giữa hai bản tin state\n      const base = Number(this.st.manualLeftS)\n      if (!isFinite(base) || base < 0) return 0\n      return Math.max(0, base - Math.round((this.now - (this.st.ts || this.now)) / 1000))\n    },\n    logs () { return (this.s.log || []).slice(0, 9) },\n    levelPct () { const v = Number(this.tel.level); return isFinite(v) ? Math.max(0, Math.min(100, v)) : 0 },\n    levelClass () {\n      const v = this.levelPct\n      if (this.tel.levelOk === false) return 'lv-bad'\n      if (v < 10) return 'lv-bad'\n      if (v < 30) return 'lv-low'\n      if (v >= 95) return 'lv-high'\n      return 'lv-ok'\n    },\n    levelText () {\n      const v = this.levelPct\n      if (this.tel.levelOk === false) return 'Cảm biến mực nước lỗi'\n      if (v < 10) return 'Bồn cạn – bơm bị khóa'\n      if (v < 20) return 'Thấp – chưa cho phép phun'\n      if (v < 30) return 'Thấp – đang/ sẽ cấp nước'\n      if (v >= 95) return 'Sắp tràn – van cấp bị chặn'\n      if (v >= 90) return 'Đầy'\n      return 'Đủ nước'\n    },\n    marks () { return [{ v: 10 }, { v: 30 }, { v: 90 }] },\n    rng () {\n      const ser = this.s.series || []\n      const span = (key, thr, pad) => {\n        const v = ser.map(p => p[key]).filter(x => typeof x === 'number').concat([thr])\n        return [Math.min(...v) - pad, Math.max(...v) + pad]\n      }\n      return { temp: span('temp', this.cfgv.tempOn, 0.8), hum: span('hum', this.cfgv.humOn, 3) }\n    },\n    tempHot () { return Number(this.tel.temp) >= this.cfgv.tempOn },\n    humDry () { return Number(this.tel.hum) < this.cfgv.humOn },\n    stateLabel () {\n      return ({ IDLE: 'Đang chờ', SPRAYING: 'Đang phun sương', PAUSE: 'Nghỉ giữa hai đợt', RAIN_LOCK: 'Khóa do mưa', FAULT: 'Lỗi – đã dừng an toàn' })[this.st.state] || 'Chưa có dữ liệu'\n    },\n    stateLabelShort () {\n      return ({ IDLE: 'Chờ', SPRAYING: 'Phun', PAUSE: 'Nghỉ', RAIN_LOCK: 'Khóa mưa', FAULT: 'Lỗi' })[this.st.state] || this.st.state\n    },\n    stateHint () {\n      if (!this.s.online) return 'Không liên lạc được với ESP32.'\n      if (this.pumpOn) return 'Bơm đang đẩy nước lên 16 béc trên giàn cao 2,5 m.'\n      if (this.st.state === 'RAIN_LOCK') return 'Trời mưa hoặc vừa tạnh, hệ thống tạm khóa phun.'\n      if (this.st.state === 'FAULT') return 'Kiểm tra cảm biến hoặc mức nước bồn.'\n      if (this.mode === 'MANUAL') return this.st.hold ? 'Chế độ tay (giữ theo lịch / hạn mức): chỉ phun khi có lệnh.' : 'Chế độ tay: chỉ phun khi có lệnh, tự về AUTO khi hết hạn (R11).'\n      return `Tự phun khi ≥ ${this.cfgv.tempOn} °C, độ ẩm < ${this.cfgv.humOn} % và không mưa.`\n    },\n    dailyPct () { const l = this.daily.limit || 1; return Math.min(100, (this.daily.spraySec || 0) / l * 100) },\n    telAge () {\n      if (!this.tel.ts) return 'chưa có'\n      const sec = Math.max(0, Math.round((this.now - this.tel.ts) / 1000))\n      return sec < 2 ? 'vừa xong' : sec + ' giây trước'\n    },\n    clock () { return new Date(this.now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) }\n  },\n  methods: {\n    take (m) {\n      if (!m || !m.payload || m.payload.kind !== 'snapshot') return\n      this.snap = m.payload\n      const a = m.payload.lastAck\n      if (a && a.at && a.at > this.lastAckAt) {\n        this.lastAckAt = a.at\n        this.busy = false\n        if (a.at > this.mountedAt - 2000) this.showToast(a)\n      }\n    },\n    showToast (a) {\n      this.toast = a\n      clearTimeout(this.toastTimer)\n      this.toastTimer = setTimeout(() => { this.toast = null }, 4500)\n    },\n    cmd (c, v) {\n      this.busy = true\n      setTimeout(() => { this.busy = false }, 4000)\n      this.send({ payload: v === undefined ? { cmd: c } : { cmd: c, value: v } })\n    },\n    fmt (v, d) {\n      const n = Number(v)\n      if (v === null || v === undefined || !isFinite(n)) return '—'\n      return n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d })\n    },\n    fmtDur (sec) {\n      sec = Math.round(Number(sec) || 0)\n      if (sec < 60) return sec + ' s'\n      const m = Math.floor(sec / 60), r = sec % 60\n      return m + ' ph' + (r ? ' ' + r + ' s' : '')\n    },\n    yOf (v, lo, hi) { return 46 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 44 },\n    spark (key, lo, hi) {\n      const pts = (this.s.series || []).filter(p => typeof p[key] === 'number')\n      if (pts.length < 2) return ''\n      const n = pts.length\n      return pts.map((p, i) => (i / (n - 1) * 200).toFixed(1) + ',' + this.yOf(p[key], lo, hi).toFixed(1)).join(' ')\n    },\n    alertTitle (c) {\n      return ({ LEAK: 'Nghi rò rỉ', DEVICE_SILENT: 'Mất tín hiệu', DEVICE_OFFLINE: 'Thiết bị offline', DAILY_LIMIT: 'Hết hạn mức phun',\n        RAIN: 'Có mưa', TANK_DRY: 'Bồn cạn', OVERFLOW: 'Bồn sắp tràn', DHT_FAULT: 'Lỗi DHT22', LEVEL_FAULT: 'Lỗi cảm biến mực nước',\n        FILL_NO_FLOW: 'Không lên nước', FILL_LOCK: 'Khóa châm bồn', RAIN_SENSOR: 'Cảm biến mưa lệch', VALVE_STUCK: 'Van cấp kẹt mở' })[c] || c\n    },\n    srcLabel (s) {\n      return ({ device: 'ESP32', 'node-red': 'Node-RED', dashboard: 'Dashboard', telegram: 'Telegram', manual: 'Nút inject',\n        R5: 'Luật R5', R6: 'Luật R6' })[s] || s || ''\n    }\n  }\n}\n</script>\n\n<style scoped>\n.ps { --ink:#10231d; --mut:#5b6b66; --line:#e3ebe8; --teal:#0f766e; --teal2:#14b8a6; --sky:#0284c7; --sky2:#e0f2fe;\n  --warm:#ea580c; --amber:#b45309; --red:#dc2626; --green:#15803d; --card:#ffffff; --bg:#f2f7f5;\n  font-family: \"Be Vietnam Pro\", \"Segoe UI\", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink);\n  background: radial-gradient(1200px 400px at 10% -10%, #d9f5ee 0%, rgba(217,245,238,0) 60%),\n              radial-gradient(900px 380px at 100% 0%, #e0f2fe 0%, rgba(224,242,254,0) 55%), var(--bg);\n  padding: 22px 22px 40px; min-height: 100vh; box-sizing: border-box; }\n.ps * { box-sizing: border-box; }\n.ps-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }\n.brand { display: flex; gap: 14px; align-items: center; }\n.logo { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #14b8a6, #0284c7); color: #fff;\n  display: grid; place-items: center; box-shadow: 0 8px 20px rgba(2,132,199,.25); }\n.logo svg { width: 30px; height: 30px; }\nh1 { font-size: 24px; line-height: 1.15; margin: 0; font-weight: 800; letter-spacing: -.01em; }\n.brand p { margin: 3px 0 0; color: var(--mut); font-size: 13px; }\n.pills { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }\n.pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;\n  background: #fff; border: 1px solid var(--line); }\n.pill i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(0,0,0,.05); }\n.pill.ok { color: var(--green); } .pill.bad { color: var(--red); background: #fef2f2; border-color: #fecaca; }\n.pill.teal { color: var(--teal); background: #ecfdf8; border-color: #b6ece0; }\n.pill.amber { color: var(--amber); background: #fffbeb; border-color: #fde68a; }\n.pill.soft { color: var(--mut); }\n.clock { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--mut); padding-left: 4px; }\n.alert-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }\n.alert-chip { display: flex; gap: 10px; align-items: baseline; padding: 11px 14px; border-radius: 14px; font-size: 14px; border: 1px solid; }\n.alert-chip.critical { background: #fef2f2; border-color: #fecaca; color: #991b1b; }\n.alert-chip.warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }\n.alert-chip.info { background: #f0f9ff; border-color: #bae6fd; color: #075985; }\n.alert-chip .ack { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 600; white-space: nowrap; color: #15803d; }\n.alert-chip .ack.warn { color: #b45309; }\n.ack-btn { align-self: flex-start; background: #fff; border: 1px solid #fecaca; color: #991b1b; padding: 8px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; }\n.chip-lv { background: #ecfdf8; color: #0f766e; }\n.chip-man { background: #fffbeb; color: #b45309; }\n.btn.small { padding: 6px 12px; font-size: 13px; margin-top: 6px; }\n.w7 .lv-row { display: flex; gap: 5px; margin-top: 6px; flex-wrap: nowrap; }\n.w7 .lv { padding: 4px 6px; white-space: nowrap; border-radius: 10px; border: 1px solid var(--line); font-size: 12px; line-height: 1.35; color: var(--mut); background: #fff; }\n.w7 .lv.cur { border-color: #0f766e; background: #ecfdf8; color: #0f766e; font-weight: 700; }\n.tag.amber { background: #fef3c7; color: #b45309; }\n.e2e { grid-column: span 12; display: flex; flex-direction: column; gap: 14px; }\n.e2e-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }\n.e2e-head h3 { margin: 0; }\n.e2e-pill { padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #eef2f1; color: var(--mut); }\n.e2e-pill.ok { background: #dcfce7; color: #15803d; }\n.e2e-pill.warn { background: #fef3c7; color: #b45309; }\n.e2e-pill.bad { background: #fee2e2; color: #b91c1c; }\n.e2e-why { font-size: 13px; color: #b45309; }\n.chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; }\n.hop { border: 1px solid var(--line); border-left: 4px solid #94a3b8; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; background: #fff; }\n.hop b { font-size: 14px; }\n.hop small { font-size: 12.5px; color: var(--mut); }\n.hop.ok { border-left-color: #16a34a; }\n.hop.warn { border-left-color: #f59e0b; }\n.hop.bad { border-left-color: #dc2626; background: #fff5f5; }\n.hop.off { border-left-color: #cbd5e1; }\n.arr { align-self: center; color: var(--mut); font-size: 18px; }\n.e2e-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }\n.cmdstat { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--mut); }\n.cmdstat b { color: var(--ink, #10231d); }\n.cmdstat .hot b { color: #b91c1c; }\n.rtt-bars { display: flex; align-items: flex-end; gap: 2px; height: 34px; min-width: 200px; }\n.rtt-bars i { display: block; width: 5px; background: #5eead4; border-radius: 2px 2px 0 0; }\n.rtt-bars i.slow { background: #f59e0b; }\n@media (max-width: 900px) { .chain { grid-template-columns: 1fr; } .arr { transform: rotate(90deg); justify-self: center; } }\n.rules.w7 { grid-column: span 12; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 22px; }\n.rules.w7 h3 { grid-column: 1 / -1; }\n.rules.w7 .rule:nth-of-type(-n+4) { border-top: 0; padding-top: 2px; }\n@media (max-width: 1200px) { .rules.w7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rules.w7 .rule:nth-of-type(-n+4) { border-top: 1px solid var(--line); } }\n@media (max-width: 760px) { .rules.w7 { grid-template-columns: 1fr; } }\n.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; grid-auto-flow: row dense; }\n.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px;\n  box-shadow: 0 1px 2px rgba(16,35,29,.04), 0 8px 24px rgba(16,35,29,.05); }\nh3 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }\n.hero { grid-column: span 6; display: flex; justify-content: space-between; align-items: center; gap: 12px;\n  background: linear-gradient(135deg, #ffffff 0%, #f1fbf8 100%); }\n.hero.on { background: linear-gradient(135deg, #ecfeff 0%, #d5f5ee 100%); border-color: #a7e6d7; }\n.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--teal); font-weight: 700; }\n.hero h2 { margin: 6px 0 6px; font-size: 30px; font-weight: 800; letter-spacing: -.01em; }\n.hero p { margin: 0 0 12px; color: var(--mut); font-size: 14px; max-width: 34ch; }\n.chips { display: flex; flex-wrap: wrap; gap: 6px; }\n.chip { font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: #f1f5f4; color: var(--mut); }\n.chip-on { background: var(--teal); color: #fff; } .chip-rain { background: #dbeafe; color: #1d4ed8; } .chip-sun { background: #fef3c7; color: #92400e; } .chip-water { background: var(--sky); color: #fff; }\n.nozzle { width: 170px; flex: none; }\n.nozzle svg { width: 100%; }\n.pipe { fill: #94a3b8; } .noz { fill: #475569; } .ground { stroke: #cbd5e1; stroke-width: 3; stroke-linecap: round; }\n.mist circle { fill: #7dd3fc; opacity: 0; }\n.hero.on .mist circle { animation: drop 1.3s infinite ease-in; }\n@keyframes drop { 0% { opacity: 0; transform: translateY(-14px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(16px); } }\n.kpi { grid-column: span 3; }\n.kpi-head { display: flex; align-items: center; gap: 8px; color: var(--mut); font-weight: 600; font-size: 14px; }\n.ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #f1f5f4; font-size: 16px; }\n.ico.warm { background: #fff1e7; } .ico.cool { background: var(--sky2); } .ico.water { background: #e0f7f3; }\n.big { font-size: 42px; font-weight: 800; letter-spacing: -.02em; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }\n.big small { font-size: 18px; font-weight: 700; color: var(--mut); margin-left: 3px; }\n.big.sm { font-size: 26px; margin: 14px 0 6px; }\n.warm-t { color: var(--warm); } .cool-t { color: var(--sky); } .warn-t { color: var(--red); font-weight: 600; }\n.spark { width: 100%; height: 48px; display: block; }\n.line { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }\n.warm-l { stroke: #f97316; } .cool-l { stroke: #0ea5e9; }\n.thr { stroke: #94a3b8; stroke-dasharray: 4 4; stroke-width: 1; vector-effect: non-scaling-stroke; }\n.dash { display: inline-block; width: 16px; border-top: 2px dashed #94a3b8; vertical-align: middle; margin-right: 4px; }\n.note { margin: 8px 0 0; font-size: 13px; color: var(--mut); line-height: 1.45; }\n.muted { color: #8a9893; }\n.tank-card { grid-column: span 3; }\n.tank-wrap { display: flex; gap: 16px; align-items: stretch; margin-top: 10px; }\n.tank { position: relative; width: 92px; min-height: 250px; border-radius: 22px; border: 3px solid #cfe0dc; background: #f8fbfa; overflow: hidden; flex: none; }\n.tank-water { position: absolute; left: 0; right: 0; bottom: 0; transition: height 1s ease; background: linear-gradient(180deg, #38bdf8, #0284c7); }\n.tank-water.lv-low { background: linear-gradient(180deg, #fcd34d, #f59e0b); }\n.tank-water.lv-bad { background: linear-gradient(180deg, #fca5a5, #dc2626); }\n.tank-water.lv-high { background: linear-gradient(180deg, #818cf8, #4f46e5); }\n.wave { position: absolute; top: -6px; left: -50%; width: 200%; height: 12px; background: radial-gradient(circle at 10px -4px, transparent 10px, rgba(255,255,255,.55) 11px) 0 0 / 20px 12px repeat-x; animation: wave 3s linear infinite; }\n@keyframes wave { to { transform: translateX(20px); } }\n.mark { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(16,35,29,.35); }\n.mark span { position: absolute; right: 4px; top: -16px; font-size: 10.5px; font-weight: 700; color: rgba(16,35,29,.6); }\n.tank-info { display: flex; flex-direction: column; min-width: 0; }\n.tank-info .big { margin-top: 0; }\n.lvl-text { margin: 0 0 10px; font-weight: 700; font-size: 14px; }\n.lvl-text.lv-ok { color: var(--green); } .lvl-text.lv-low { color: var(--amber); } .lvl-text.lv-bad { color: var(--red); } .lvl-text.lv-high { color: #4f46e5; }\n.legend { list-style: none; margin: auto 0 0; padding: 0; font-size: 12.5px; color: var(--mut); display: grid; gap: 4px; }\n.legend b { color: var(--ink); display: inline-block; min-width: 38px; }\n.control { grid-column: span 4; }\n.seg { display: grid; grid-template-columns: 1fr 1fr; background: #eef4f2; border-radius: 14px; padding: 4px; margin-bottom: 12px; }\n.seg button { border: 0; background: transparent; padding: 10px; border-radius: 11px; font: inherit; font-weight: 700; color: var(--mut); cursor: pointer; }\n.seg button.act { background: #fff; color: var(--teal); box-shadow: 0 2px 8px rgba(16,35,29,.1); }\n.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }\n.btn { border: 1px solid transparent; border-radius: 14px; padding: 12px 10px; font: inherit; font-weight: 700; cursor: pointer; transition: transform .08s, box-shadow .2s; }\n.btn:active { transform: translateY(1px); }\n.btn:disabled, .seg button:disabled { opacity: .55; cursor: wait; }\n.btn.primary { background: linear-gradient(135deg, #14b8a6, #0f766e); color: #fff; box-shadow: 0 6px 16px rgba(15,118,110,.28); }\n.btn.sky { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; box-shadow: 0 6px 16px rgba(2,132,199,.25); }\n.btn.ghost { background: #fff; border-color: var(--line); color: var(--ink); }\n.btn.link { background: transparent; color: var(--teal); padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }\n.rules { grid-column: span 5; }\n.rule { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }\n.rule:first-of-type { border-top: 0; padding-top: 2px; }\n.rule p { margin: 3px 0 0; font-size: 13px; color: var(--mut); }\n.rule b { font-size: 14px; }\n.grow { flex: 1; }\n.tag { flex: none; font-size: 12px; font-weight: 800; color: var(--teal); background: #e6f6f2; border-radius: 8px; padding: 4px 7px; }\n.tag.red { color: var(--red); background: #fee2e2; }\n.bar { height: 8px; border-radius: 99px; background: #edf2f1; overflow: hidden; margin-top: 7px; }\n.bar i { display: block; height: 100%; background: linear-gradient(90deg, #14b8a6, #0284c7); border-radius: 99px; transition: width .6s; }\n.bar i.full { background: linear-gradient(90deg, #f97316, #dc2626); }\n.logs { grid-column: span 12; }\n.logs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }\n.logs li { display: grid; grid-template-columns: 72px 92px 1fr; gap: 10px; align-items: baseline; font-size: 13.5px; padding: 8px 12px; border-radius: 12px; background: #f8fbfa; border-left: 4px solid #cbd5e1; }\n.logs li.warning { border-left-color: #f59e0b; background: #fffbeb; }\n.logs li.critical { border-left-color: #dc2626; background: #fef2f2; }\n.logs li.empty { display: block; color: var(--mut); }\n.logs time { font-variant-numeric: tabular-nums; color: var(--mut); }\n.logs .src { font-weight: 700; color: var(--teal); font-size: 12.5px; }\n.toast { position: fixed; right: 22px; bottom: 22px; z-index: 50; display: flex; flex-direction: column; gap: 3px; max-width: 360px;\n  background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: 0 12px 32px rgba(16,35,29,.18); border-left: 6px solid var(--green); font-size: 14px; }\n.toast.bad { border-left-color: var(--red); }\n.fade-enter-active, .fade-leave-active { transition: opacity .3s, transform .3s; }\n.fade-enter-from, .fade-leave-to { opacity: 0; transform: translateY(10px); }\n@media (max-width: 1200px) {\n  .hero { grid-column: span 12; } .kpi { grid-column: span 4; } .tank-card { grid-column: span 4; grid-row: auto; }\n  .control { grid-column: span 6; } .rules { grid-column: span 6; }\n}\n@media (max-width: 760px) {\n  .ps { padding: 16px 14px 32px; }\n  .kpi, .tank-card, .control, .rules { grid-column: span 12; }\n  .hero { flex-direction: column; align-items: flex-start; } .nozzle { width: 140px; }\n  h1 { font-size: 20px; } .hero h2 { font-size: 24px; }\n  .logs li { grid-template-columns: 68px 1fr; font-size: 13px; } .logs .src { display: none; }\n}\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1640,
+        "y": 520,
+        "wires": [
+            [
+                "ps2600000000002c"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000002c",
+        "type": "function",
+        "name": "Lệnh từ Dashboard",
+        "func": "// Lệnh bấm trên Dashboard -> kiểm tra hợp lệ -> gửi xuống ESP32 (qua node \"Gửi lệnh xuống thiết bị\")\n// Tuần 7: nút \"Đã biết – dừng nhắc\" (R13, xử lý ngay tại Node-RED) và \"Mở khóa châm bồn\" (E1, gửi fillreset)\nconst p = msg.payload || {};\nif (p.cmd === \"ack\") {\n    const act = flow.get(\"activeAlerts\") || {};\n    const time = new Date().toLocaleString(\"sv-SE\");\n    const list = Object.values(act).filter(a => !a.acked);\n    if (!list.length) return null;\n    for (const a of list) { a.acked = true; a.ackBy = \"Dashboard\"; a.ackAt = time; }\n    flow.set(\"activeAlerts\", act);\n    node.status({ fill: \"green\", shape: \"dot\", text: `xác nhận ${list.length} cảnh báo` });\n    return [null, { payload: { type: \"RULE\", code: \"ALERT_ACK\", level: \"info\", source: \"dashboard\",\n        msg: `Dashboard xác nhận ${list.length} cảnh báo: ${list.map(a => a.code).join(\", \")} – dừng nhắc lại (R13)` } }];\n}\nconst allowed = { mode: [\"auto\", \"manual\"], spray: [\"on\", \"off\"], fill: [\"on\", \"off\"], status: [undefined], fillreset: [undefined] };\nif (!(p.cmd in allowed) || !allowed[p.cmd].includes(p.value)) {\n    node.warn(\"Lệnh Dashboard không hợp lệ: \" + JSON.stringify(p));\n    return null;\n}\nconst payload = p.value === undefined ? { cmd: p.cmd } : { cmd: p.cmd, value: p.value };\nnode.status({ fill: \"blue\", shape: \"dot\", text: JSON.stringify(payload) });\nreturn [{ payload, source: \"dashboard\" }, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1400,
+        "y": 600,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ],
+            [
+                "ps2600000000001e"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000002d",
+        "type": "comment",
+        "name": "⑥ TẦNG 4 – TELEGRAM BOT (token đặt bằng biến môi trường TELEGRAM_BOT_TOKEN)",
+        "info": "Lệnh: /trangthai /phun_bat /phun_tat /tudong /dieukhientay /capnuoc_mo /capnuoc_dong /canhbao /xacnhan /mokhoacap /baocao /id /help\nChỉ chat ID có trong cfg.telegram.allowedChatIds (node 'Cấu hình') hoặc biến môi trường TELEGRAM_ALLOWED_IDS mới điều khiển được.",
+        "x": 400,
+        "y": 1240,
+        "wires": [],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000002e",
+        "type": "inject",
+        "name": "Bắt đầu nhận tin",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 3,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 1300,
+        "wires": [
+            [
+                "ps26000000000030"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000002f",
+        "type": "inject",
+        "name": "Mỗi 60 s (dự phòng)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 1340,
+        "wires": [
+            [
+                "ps26000000000030"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000030",
+        "type": "function",
+        "name": "Telegram: hỏi tin mới",
+        "func": "// Hỏi Telegram có tin nhắn mới (long polling 20 s). Chạy vòng lặp: xử lý xong -> hỏi tiếp\nconst token = env.get(\"TELEGRAM_BOT_TOKEN\");\nconst api = env.get(\"TELEGRAM_API_BASE\") || \"https://api.telegram.org\";\nif (!token) { node.status({ fill: \"yellow\", shape: \"ring\", text: \"chưa đặt TELEGRAM_BOT_TOKEN\" }); return null; }\nconst busySince = flow.get(\"tgBusy\") || 0;\nif (busySince && Date.now() - busySince < 45000) return null;   // đang chờ lần hỏi trước\nflow.set(\"tgBusy\", Date.now());\nconst offset = flow.get(\"tgOffset\") || 0;\nmsg.method = \"GET\";\nmsg.url = `${api}/bot${token}/getUpdates?timeout=20&offset=${offset}&allowed_updates=%5B%22message%22%5D`;\nmsg.requestTimeout = 30000;\ndelete msg.payload;\nnode.status({ fill: \"blue\", shape: \"ring\", text: \"đang chờ tin nhắn…\" });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 1320,
+        "wires": [
+            [
+                "ps26000000000031"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000031",
+        "type": "http request",
+        "name": "getUpdates",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 590,
+        "y": 1320,
+        "wires": [
+            [
+                "ps26000000000032"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000032",
+        "type": "function",
+        "name": "Telegram: kiểm tra chat ID + đổi lệnh",
+        "func": "// Xử lý tin nhắn Telegram: kiểm tra chat ID được phép -> đổi lệnh -> gửi ESP32 / trả lời\nflow.set(\"tgBusy\", 0);\nconst cfg = flow.get(\"cfg\") || {};\nconst tg = cfg.telegram || {};\nconst envIds = String(env.get(\"TELEGRAM_ALLOWED_IDS\") || \"\").split(\",\").map(s => s.trim()).filter(Boolean);\nconst allowed = new Set([...(tg.allowedChatIds || []).map(String), ...envIds]);\nconst res = msg.payload;\nconst next = { delay: 500 };\nif (msg.statusCode !== 200 || !res || res.ok !== true) {\n    node.status({ fill: \"red\", shape: \"dot\", text: `lỗi Telegram ${msg.statusCode || \"\"} – thử lại sau 5 s` });\n    return [null, null, null, { delay: 5000 }, null];\n}\nconst tgh = flow.get(\"tgHealth\") || { sendOkAt: 0, fails: 0, retries: 0, pollAt: 0 };\ntgh.pollAt = Date.now(); flow.set(\"tgHealth\", tgh);   // Tuần 8: sức khỏe kênh Telegram\nconst cmds = [], replies = [], logs = [], reports = [];\nconst esc = s => String(s ?? \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\nconst tel = flow.get(\"telemetry\") || {}, st = flow.get(\"state\") || {};\nconst fmt = (v, d) => (typeof v === \"number\") ? v.toFixed(d).replace(\".\", \",\") : \"—\";\nconst stateVi = { IDLE: \"Đang chờ\", SPRAYING: \"Đang phun\", PAUSE: \"Nghỉ giữa đợt\", RAIN_LOCK: \"Khóa do mưa\", FAULT: \"Lỗi – dừng an toàn\" };\nconst HELP = \"<b>🌿 Bot dàn phun sương – đề tài 26</b>\\n\" +\n    \"/trangthai – xem nhiệt độ, độ ẩm, mức nước, bơm\\n\" +\n    \"/phun_bat – bật phun (chuyển sang điều khiển tay)\\n\" +\n    \"/phun_tat – tắt phun\\n\" +\n    \"/tudong – chế độ tự động (AUTO)\\n\" +\n    \"/dieukhientay – chế độ điều khiển tay (MANUAL)\\n\" +\n    \"/capnuoc_mo – mở van cấp nước vào bồn\\n\" +\n    \"/capnuoc_dong – đóng van cấp\\n\" +\n    \"/canhbao – các cảnh báo đang có\\n\" +\n    \"/xacnhan – đã biết các cảnh báo, dừng nhắc lại\\n\" +\n    \"/mokhoacap – mở khóa châm bồn sau khi đã kiểm tra nguồn nước\\n\" +\n    \"/baocao – báo cáo hôm nay (phun, nhiệt độ, cảnh báo)\\n\" +\n    \"/ketnoi – sức khỏe kết nối ESP32 ↔ broker ↔ Node-RED\\n\" +\n    \"/id – xem chat ID của bạn\";\nconst MAP = {\n    \"/phun_bat\": { cmd: \"spray\", value: \"on\", say: \"Đã gửi lệnh BẬT PHUN\" },\n    \"/phun_tat\": { cmd: \"spray\", value: \"off\", say: \"Đã gửi lệnh TẮT PHUN\" },\n    \"/tudong\": { cmd: \"mode\", value: \"auto\", say: \"Đã gửi lệnh chuyển AUTO\" },\n    \"/dieukhientay\": { cmd: \"mode\", value: \"manual\", say: \"Đã gửi lệnh chuyển MANUAL\" },\n    \"/capnuoc_mo\": { cmd: \"fill\", value: \"on\", say: \"Đã gửi lệnh MỞ VAN CẤP\" },\n    \"/capnuoc_dong\": { cmd: \"fill\", value: \"off\", say: \"Đã gửi lệnh ĐÓNG VAN CẤP\" },\n    \"/mokhoacap\": { cmd: \"fillreset\", say: \"Đã gửi lệnh MỞ KHÓA CHÂM BỒN\" }\n};\nconst names = flow.get(\"alertNames\") || {};\nlet offset = flow.get(\"tgOffset\") || 0;\nfor (const u of (res.result || [])) {\n    offset = Math.max(offset, u.update_id + 1);\n    const m = u.message;\n    if (!m || typeof m.text !== \"string\") continue;\n    const chatId = m.chat.id;\n    const who = esc(m.from && (m.from.username ? \"@\" + m.from.username : m.from.first_name) || chatId);\n    const cmd = m.text.trim().split(/\\s+/)[0].toLowerCase().replace(/@.*$/, \"\");   // bỏ \"@TenBot\" khi gõ trong nhóm\n    if (cmd === \"/id\" || cmd === \"/start\" && !allowed.has(String(chatId))) {\n        replies.push({ chatId, text: `Chat ID của bạn: <code>${chatId}</code>` +\n            (allowed.has(String(chatId)) ? \"\\nChat này đã được phép điều khiển.\" : \"\\nNhờ nhóm thêm số này vào allowedChatIds trong node 'Cấu hình'.\") });\n        continue;\n    }\n    if (!allowed.has(String(chatId))) {\n        replies.push({ chatId, text: \"⛔ Chat này chưa được phép điều khiển dàn phun sương.\\nGửi /id để lấy chat ID rồi nhờ nhóm thêm vào danh sách.\" });\n        logs.push({ payload: { type: \"SECURITY\", code: \"TG_DENIED\", level: \"warning\", source: \"telegram\",\n            msg: `Từ chối lệnh \"${m.text.slice(0, 40)}\" từ chat ${chatId} (${who}) – không có trong danh sách` } });\n        continue;\n    }\n    if (cmd === \"/start\" || cmd === \"/help\" || cmd === \"/trogiup\") { replies.push({ chatId, text: HELP }); continue; }\n    if (cmd === \"/trangthai\" || cmd === \"/status\") {\n        const online = flow.get(\"online\") !== false && !!flow.get(\"telemetry\");\n        replies.push({ chatId, text: `<b>📊 Trạng thái dàn phun sương</b>\\n` +\n            `Thiết bị: ${online ? \"🟢 online\" : \"🔴 offline\"} · Chế độ: <b>${esc(st.mode || \"—\")}</b>\\n` +\n            `Trạng thái: ${esc(stateVi[st.state] || st.state || \"—\")}\\n` +\n            `🌡 Nhiệt độ: <b>${fmt(tel.temp, 1)} °C</b> · 💧 Độ ẩm: <b>${fmt(tel.hum, 0)} %</b>\\n` +\n            `🛢 Mức nước bồn: <b>${fmt(tel.level, 0)} %</b>\\n` +\n            `🌧 Mưa: ${tel.raining ? \"có\" : \"không\"}\\n` +\n            `⚙️ Bơm: <b>${st.pump ? \"BẬT\" : \"TẮT\"}</b> · Van cấp: <b>${st.fill ? \"MỞ\" : \"ĐÓNG\"}</b>` +\n            (st.sprayLv ? `\\n💦 Mức phun: <b>${st.sprayLv}</b> (phun ${st.sprayS} s / nghỉ ${st.pauseS} s)${st.sprayLim ? \" – R10 hạ mức do bồn thấp\" : \"\"}` : \"\") +\n            (st.mode === \"MANUAL\" ? (st.hold ? \"\\n✋ Đang giữ MANUAL (lịch / hạn mức)\" : `\\n✋ Tự về AUTO sau ${st.manualLeftS} s`) : \"\") +\n            (st.fillLock ? \"\\n⛔ Đã KHÓA châm bồn – kiểm tra nguồn nước rồi gõ /mokhoacap\" :\n                (st.fillFails ? `\\n⚠️ Cấp nước hỏng ${st.fillFails} lần, thử lại sau ${st.fillRetryS} s` : \"\")) +\n            (st.rainSensorOk === false ? \"\\n⚠️ Cảm biến mưa báo lệch\" : \"\") });\n        continue;\n    }\n    if (cmd === \"/canhbao\") {\n        const act = Object.values(flow.get(\"activeAlerts\") || {});\n        replies.push({ chatId, text: act.length ? \"<b>⚠️ Cảnh báo đang có</b>\\n\" + act.map(a => `• ${esc(a.msg)} <i>(từ ${esc(a.since.slice(11))}` +\n                (a.acked ? `, đã xác nhận: ${esc(a.ackBy)}` : \"\") + \")</i>\").join(\"\\n\") +\n                (act.some(a => !a.acked) ? \"\\n\\nGõ /xacnhan để dừng nhắc lại.\" : \"\")\n            : \"✅ Không có cảnh báo nào.\" });\n        continue;\n    }\n    if (cmd === \"/xacnhan\") {   // R13: người nhận đã biết -> dừng nhắc lại\n        const act = flow.get(\"activeAlerts\") || {};\n        const list = Object.values(act).filter(a => !a.acked);\n        if (!list.length) { replies.push({ chatId, text: \"Không có cảnh báo nào cần xác nhận.\" }); continue; }\n        const at = new Date().toLocaleString(\"sv-SE\");\n        for (const a of list) { a.acked = true; a.ackBy = who; a.ackAt = at; }\n        flow.set(\"activeAlerts\", act);\n        logs.push({ payload: { type: \"RULE\", code: \"ALERT_ACK\", level: \"info\", source: \"telegram\",\n            msg: `${who} xác nhận ${list.length} cảnh báo: ${list.map(a => a.code).join(\", \")} – dừng nhắc lại (R13)` } });\n        replies.push({ chatId, text: `👍 Đã ghi nhận ${who} xác nhận:\\n` + list.map(a => `• ${esc(names[a.code] || a.code)}`).join(\"\\n\") +\n            \"\\nBot sẽ không nhắc lại các cảnh báo này. Khi lỗi hết, bot vẫn báo ✅.\" });\n        continue;\n    }\n    if (cmd === \"/baocao\") { reports.push({ kind: \"report\", chatId }); continue; }\n    if (cmd === \"/ketnoi\") {   // Tuần 8: sức khỏe đầu-cuối\n        const e = flow.get(\"e2e\") || {};\n        const L = e.link || {}, R = e.rtt || {}, C = e.cmd || {};\n        const icon = { ok: \"🟢\", warn: \"🟡\", bad: \"🔴\" }[e.verdict] || \"⚪\";\n        replies.push({ chatId, text: `<b>${icon} Kết nối đầu-cuối</b>\\n` +\n            `ESP32: ${e.online ? \"online\" : \"OFFLINE\"} · dữ liệu cách đây ${e.telAgeS ?? \"—\"} s · khởi động lại ${L.reboots || 0} lần\\n` +\n            `Bản tin nhận ${L.rx || 0}, mất ${L.lost || 0} (${L.lossPct ?? 0} %)\\n` +\n            `Khứ hồi (ping): TB ${R.avg ?? \"—\"} ms · p95 ${R.p95 ?? \"—\"} ms · mất ${R.lost || 0}/${R.sent || 0}\\n` +\n            `Lệnh: gửi ${C.sent || 0} · thực hiện ${C.ok || 0} · từ chối ${C.rejected || 0} · quá hạn ${C.timeout || 0} · chặn (offline) ${C.blocked || 0}` +\n            ((e.reasons || []).length ? \"\\n⚠️ \" + e.reasons.map(esc).join(\"\\n⚠️ \") : \"\") });\n        continue;\n    }\n    if (MAP[cmd]) {\n        const c = MAP[cmd];\n        cmds.push({ payload: c.value === undefined ? { cmd: c.cmd } : { cmd: c.cmd, value: c.value }, source: \"telegram\", chatId });\n        replies.push({ chatId, text: `⏳ ${c.say} (từ ${who}), chờ ESP32 xác nhận…` });\n        continue;\n    }\n    replies.push({ chatId, text: \"Không hiểu lệnh. Gõ /help để xem danh sách lệnh.\" });\n}\nflow.set(\"tgOffset\", offset);\nnode.status({ fill: \"green\", shape: \"dot\", text: `offset ${offset} · ${new Date().toLocaleTimeString(\"vi-VN\")}` });\nreturn [cmds.length ? cmds : null, replies.length ? replies : null, logs.length ? logs : null, next, reports.length ? reports : null];",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 1320,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ],
+            [
+                "ps26000000000034"
+            ],
+            [
+                "ps2600000000001e"
+            ],
+            [
+                "ps26000000000033"
+            ],
+            [
+                "ps26000000000072"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000033",
+        "type": "delay",
+        "name": "chờ rồi hỏi tiếp",
+        "pauseType": "delayv",
+        "timeout": "1",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 600,
+        "y": 1400,
+        "wires": [
+            [
+                "ps26000000000030"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps2600000000003d",
+        "type": "catch",
+        "name": "Lỗi mạng Telegram",
+        "scope": [
+            "ps26000000000031"
+        ],
+        "uncaught": false,
+        "x": 600,
+        "y": 1360,
+        "wires": [
+            [
+                "ps26000000000032"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000037",
+        "type": "function",
+        "name": "Telegram: soạn tin cảnh báo",
+        "func": "// Soạn tin cảnh báo gửi tới mọi chat ID được phép (chặn gửi lặp cùng mã trong alertRepeatS giây)\nconst cfg = flow.get(\"cfg\") || {};\nconst tg = cfg.telegram || {};\nconst envIds = String(env.get(\"TELEGRAM_ALLOWED_IDS\") || \"\").split(\",\").map(s => s.trim()).filter(Boolean);\nconst ids = [...new Set([...(tg.allowedChatIds || []).map(String), ...envIds])];\nif (!ids.length) return null;\nconst e = msg.payload || {};\nconst key = e.type + \":\" + e.code + (e.type === \"REMIND\" ? \":\" + e.n : \"\");\nconst sent = context.get(\"sent\") || {};\nif (sent[key] && Date.now() - sent[key] < (tg.alertRepeatS || 60) * 1000) return null;\nsent[key] = Date.now(); context.set(\"sent\", sent);\n\nconst esc = s => String(s ?? \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\nconst tel = flow.get(\"telemetry\") || {};\nconst f = (v, d) => (typeof v === \"number\") ? v.toFixed(d).replace(\".\", \",\") : \"—\";\nconst T = {\n    LEAK:          [\"🚰\", \"NGHI RÒ RỈ NƯỚC\", \"Kiểm tra đường ống, bộ lọc và van cấp V2. Bơm và van cấp đang tắt mà mực nước vẫn giảm.\"],\n    TANK_DRY:      [\"🪣\", \"BỒN CẠN – BƠM ĐÃ BỊ KHÓA\", \"Kiểm tra nguồn nước máy và van cấp V2. Bơm chỉ chạy lại khi mức nước ≥ 20 %.\"],\n    OVERFLOW:      [\"🌊\", \"BỒN SẮP TRÀN\", \"Van cấp đã được lệnh đóng. Nếu mức nước vẫn tăng, van V2 có thể bị kẹt – khóa van tay.\"],\n    RAIN:          [\"🌧\", \"CÓ MƯA – ĐÃ DỪNG PHUN\", \"Hệ thống tự khóa phun đến khi tạnh và hết thời gian chờ.\"],\n    DHT_FAULT:     [\"🛠\", \"LỖI CẢM BIẾN DHT22\", \"Kiểm tra dây cảm biến nhiệt độ – độ ẩm. Thiết bị đã dừng phun an toàn.\"],\n    LEVEL_FAULT:   [\"🛠\", \"LỖI CẢM BIẾN MỨC NƯỚC\", \"Kiểm tra HC-SR04 trên nắp bồn. Bơm và van cấp đã dừng.\"],\n    DEVICE_SILENT: [\"📡\", \"MẤT TÍN HIỆU THIẾT BỊ\", \"30 giây không nhận được dữ liệu. Kiểm tra Wi-Fi và nguồn của ESP32.\"],\n    DEVICE_OFFLINE:[\"🔌\", \"THIẾT BỊ OFFLINE\", \"Broker báo ESP32 mất kết nối (Last Will).\"],\n    DAILY_LIMIT:   [\"⏱\", \"ĐÃ HẾT HẠN MỨC PHUN HÔM NAY\", \"Node-RED khóa phun đến hết ngày để tiết kiệm nước.\"],\n    // ---- Tuần 7 ----\n    FILL_NO_FLOW:  [\"🚱\", \"MỞ VAN CẤP MÀ BỒN KHÔNG LÊN NƯỚC\", \"Kiểm tra nước máy, khóa tổng và van cấp V2. ESP32 đã đóng van và sẽ tự thử lại.\"],\n    FILL_LOCK:     [\"⛔\", \"ĐÃ KHÓA CHÂM BỒN (HỎNG 3 LẦN LIỀN)\", \"Kiểm tra nguồn nước, sửa xong gõ /mokhoacap hoặc /capnuoc_mo để mở khóa.\"],\n    RAIN_SENSOR:   [\"🛠\", \"CẢM BIẾN MƯA BÁO LỆCH\", \"Ngõ DO và AO báo trái nhau. Lau tấm cảm biến, chỉnh biến trở module. Tạm thời hệ thống coi như có mưa (không phun).\"],\n    VALVE_STUCK:   [\"🚨\", \"NGHI VAN CẤP KẸT MỞ\", \"Van cấp đã được lệnh đóng mà nước vẫn vào bồn – khóa van tay ngay để tránh tràn.\"]\n};\nconst t = T[e.code] || [\"⚠️\", e.code || \"CẢNH BÁO\", \"\"];\nlet text;\nif (e.type === \"REMIND\") {   // R13: nhắc lại cảnh báo nghiêm trọng chưa ai xác nhận\n    text = `🔁 <b>NHẮC LẠI (${e.n}/${e.max}) – ${t[1]}</b>\\n${esc(e.msg)}\\n` +\n        `Cảnh báo đã kéo dài ${Math.round(e.ageS / 60)} phút ${e.ageS % 60} giây và chưa ai xác nhận.\\n` +\n        (t[2] ? `👉 ${t[2]}\\n` : \"\") + (e.n < e.max ? \"Gõ /xacnhan để dừng nhắc lại.\" : \"Đây là lần nhắc cuối.\") + `\\n🕒 ${esc(e.time)}`;\n} else if (e.type === \"ALERT\") {\n    text = `${t[0]} <b>${t[1]}</b>\\n${esc(e.msg)}\\n\\n` +\n        `Số đo gần nhất: 🌡 ${f(tel.temp, 1)} °C · 💧 ${f(tel.hum, 0)} % · 🛢 bồn ${f(tel.level, 0)} %\\n` +\n        (t[2] ? `👉 ${t[2]}\\n` : \"\") + (e.level === \"critical\" ? \"Gõ /xacnhan khi đã biết để dừng nhắc lại.\\n\" : \"\") + `🕒 ${esc(e.time)}`;\n} else {\n    const SHORT = { LEAK: \"rò rỉ\", TANK_DRY: \"bồn cạn\", OVERFLOW: \"bồn sắp tràn\", RAIN: \"mưa\", DHT_FAULT: \"lỗi DHT22\",\n        LEVEL_FAULT: \"lỗi cảm biến mức nước\", DEVICE_SILENT: \"mất tín hiệu\", DEVICE_OFFLINE: \"thiết bị offline\", DAILY_LIMIT: \"hạn mức phun\",\n        FILL_NO_FLOW: \"lỗi cấp nước\", FILL_LOCK: \"khóa châm bồn\", RAIN_SENSOR: \"cảm biến mưa lệch\", VALVE_STUCK: \"van cấp kẹt mở\" };\n    text = `✅ <b>Hết cảnh báo ${SHORT[e.code] || e.code}</b>\\n${esc(e.msg)}\\n🕒 ${esc(e.time)}`;\n}\nnode.status({ fill: e.type === \"ALERT\" ? \"red\" : \"green\", shape: \"dot\", text: `${e.type} ${e.code} -> ${ids.length} chat` });\nreturn [ids.map(chatId => ({ chatId, text }))];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1400,
+        "y": 460,
+        "wires": [
+            [
+                "ps26000000000034"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000034",
+        "type": "function",
+        "name": "Telegram: sendMessage",
+        "func": "// Gửi tin nhắn Telegram (sendMessage). Vào: { chatId, text }\nconst token = env.get(\"TELEGRAM_BOT_TOKEN\");\nconst api = env.get(\"TELEGRAM_API_BASE\") || \"https://api.telegram.org\";\nif (!token || !msg.chatId) return null;\nreturn { method: \"POST\", url: `${api}/bot${token}/sendMessage`, headers: { \"content-type\": \"application/json\" },\n    payload: { chat_id: msg.chatId, text: msg.text, parse_mode: \"HTML\", disable_web_page_preview: true },\n    chatId: msg.chatId, text: msg.text, attempt: msg.attempt || 1 };   // Tuần 8: giữ text để gửi lại khi lỗi",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 1420,
+        "wires": [
+            [
+                "ps26000000000035"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000035",
+        "type": "http request",
+        "name": "sendMessage",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1330,
+        "y": 1420,
+        "wires": [
+            [
+                "ps26000000000036"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000036",
+        "type": "function",
+        "name": "Telegram: kết quả gửi",
+        "func": "// Kiểm tra kết quả gửi tin. Tuần 8: lỗi mạng / 5xx / 429 thì gửi lại tối đa 3 lần (5 s, 10 s hoặc theo retry_after)\nconst ok = msg.statusCode === 200 && msg.payload && msg.payload.ok;\nconst tg = flow.get(\"tgHealth\") || { sendOkAt: 0, fails: 0, retries: 0, pollAt: 0 };\nif (ok) {\n    tg.sendOkAt = Date.now(); flow.set(\"tgHealth\", tg);\n    node.status({ fill: \"green\", shape: \"dot\", text: `đã gửi tới ${msg.chatId}` + (msg.attempt > 1 ? ` (lần ${msg.attempt})` : \"\") });\n    return [null, null];\n}\nconst code = msg.statusCode;\nconst att = msg.attempt || 1;\nconst retryable = !code || typeof code === \"string\" || code >= 500 || code === 429;   // 4xx khác: sai chat ID/định dạng -> không gửi lại\nif (retryable && att < 3) {\n    tg.retries++; flow.set(\"tgHealth\", tg);\n    const after = (msg.payload && msg.payload.parameters && msg.payload.parameters.retry_after) || 0;\n    const wait = code === 429 ? Math.max(1, after) * 1000 : 5000 * att;\n    node.status({ fill: \"yellow\", shape: \"ring\", text: `lỗi ${code || \"mạng\"} – gửi lại sau ${wait / 1000} s (lần ${att + 1})` });\n    return [{ chatId: msg.chatId, text: msg.text, attempt: att + 1, delay: wait }, null];\n}\ntg.fails++; flow.set(\"tgHealth\", tg);\nnode.status({ fill: \"red\", shape: \"dot\", text: `lỗi gửi ${code}` });\nnode.warn(\"Telegram sendMessage lỗi: \" + JSON.stringify(msg.payload).slice(0, 200));\nreturn [null, { payload: { type: \"NET\", code: \"TG_SEND_FAIL\", level: \"warning\", source: \"telegram\",\n    msg: `Gửi Telegram tới chat ${msg.chatId} thất bại sau ${att} lần (mã ${code || \"lỗi mạng\"})` } }];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1530,
+        "y": 1420,
+        "wires": [
+            [
+                "ps2600000000008a"
+            ],
+            [
+                "ps2600000000001e"
+            ]
+        ],
+        "z": "ps26000000000001"
+    },
+    {
+        "id": "ps26000000000070",
+        "type": "comment",
+        "z": "ps26000000000001",
+        "name": "⑦ TUẦN 7 – R12 báo cáo ngày, R13 nhắc cảnh báo nghiêm trọng (E2 nằm trong node Telemetry)",
+        "info": "R9–R11, E1, E3 chạy trên ESP32 (firmware V5).\nE2 van cấp kẹt mở: node 'Telemetry + R8 rò rỉ + E2 kẹt van'.\nR12: mỗi phút kiểm tra, đúng reportHour gửi báo cáo tới mọi chat ID được phép; /baocao xem bất cứ lúc nào.\nR13: cảnh báo critical chưa ai /xacnhan thì nhắc lại sau mỗi remindS giây, tối đa remindMax lần.",
+        "x": 420,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "ps26000000000073",
+        "type": "inject",
+        "z": "ps26000000000001",
+        "name": "Demo: gửi báo cáo ngay",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "now",
+        "payloadType": "str",
+        "x": 170,
+        "y": 1560,
+        "wires": [
+            [
+                "ps26000000000072"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000072",
+        "type": "function",
+        "z": "ps26000000000001",
+        "name": "R12 Báo cáo cuối ngày",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 1560,
+        "wires": [
+            [
+                "ps26000000000034"
+            ],
+            [
+                "ps2600000000001e"
+            ]
+        ],
+        "func": "// R12: Báo cáo cuối ngày qua Telegram\n// Vào: \"Mỗi phút\" (đúng giờ cfg.reportHour thì gửi 1 lần/ngày) | nút demo (payload \"now\") | lệnh /baocao (kind \"report\")\nconst cfg = flow.get(\"cfg\");\nif (!cfg) return null;\nconst now = new Date();\nconst today = now.toLocaleDateString(\"sv-SE\");\nlet target = null, why = \"\";\nif (msg.kind === \"report\") { target = [String(msg.chatId)]; why = \" (theo yêu cầu /baocao)\"; }\nelse if (msg.payload === \"now\") { target = \"all\"; why = \" (nút demo)\"; }\nelse {\n    if (now.getHours() !== cfg.reportHour || context.get(\"sentDay\") === today) return null;\n    context.set(\"sentDay\", today);\n    target = \"all\";\n}\nconst tg = cfg.telegram || {};\nconst envIds = String(env.get(\"TELEGRAM_ALLOWED_IDS\") || \"\").split(\",\").map(s => s.trim()).filter(Boolean);\nconst ids = target === \"all\" ? [...new Set([...(tg.allowedChatIds || []).map(String), ...envIds])] : target;\n\nconst names = flow.get(\"alertNames\") || {};\nconst d0 = flow.get(\"daily\") || {};\nconst d = d0.day === today ? d0 : { spraySec: 0, sprayStart: null, cycles: 0, limitHit: false };\nconst spray = Math.round((d.spraySec || 0) + (d.sprayStart ? (Date.now() - d.sprayStart) / 1000 : 0));\nconst ds0 = flow.get(\"dayStats\") || {};\nconst ds = ds0.day === today ? ds0 : {};\nconst da0 = flow.get(\"dayAlerts\") || {};\nconst counts = da0.day === today ? da0.counts : {};\nconst lat = flow.get(\"latency\") || [];\nconst tel = flow.get(\"telemetry\") || {};\nconst act = Object.values(flow.get(\"activeAlerts\") || {});\nconst n = (v, k = 1) => (typeof v === \"number\") ? v.toFixed(k).replace(\".\", \",\") : \"—\";\nconst dur = s => s < 60 ? `${s} s` : `${Math.floor(s / 60)} ph ${s % 60} s`;\nconst pct = Math.round(spray / cfg.dailySprayLimitS * 100);\nconst alertList = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([c, k]) => `${names[c] || c} ×${k}`);\nconst nAlerts = Object.values(counts).reduce((a, b) => a + b, 0);\nconst esc = s => String(s ?? \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\n\nconst text = `📋 <b>BÁO CÁO NGÀY ${today.split(\"-\").reverse().join(\"/\")}</b> · ${now.toLocaleTimeString(\"vi-VN\", { hour: \"2-digit\", minute: \"2-digit\" })}\\n` +\n    `💦 Thời gian phun: <b>${dur(spray)}</b> / hạn mức ${dur(cfg.dailySprayLimitS)} (${pct} %)` + (d.limitHit ? \" – đã chạm hạn mức\" : \"\") + `\\n` +\n    `🔁 Số đợt phun: <b>${d.cycles || 0}</b>\\n` +\n    `🌡 Nhiệt độ: cao nhất <b>${n(ds.tMax)} °C</b> · thấp nhất ${n(ds.tMin)} °C\\n` +\n    `💧 Độ ẩm thấp nhất: ${n(ds.hMin, 0)} %\\n` +\n    `🛢 Bồn thấp nhất: ${n(ds.lvMin, 0)} % · hiện tại <b>${n(tel.level, 0)} %</b>\\n` +\n    (nAlerts ? `⚠️ Cảnh báo trong ngày (${nAlerts}): ${esc(alertList.join(\", \"))}\\n` : \"✅ Không có cảnh báo nào trong ngày\\n\") +\n    (act.length ? `🔴 Đang hiệu lực: ${esc(act.map(a => names[a.code] || a.code).join(\", \"))}\\n` : \"\") +\n    `📡 Lệnh điều khiển: độ trễ TB ${lat.length ? Math.round(lat.reduce((a, b) => a + b, 0) / lat.length) + \" ms\" : \"—\"}`;\n\nflow.set(\"reportSentAt\", now.toLocaleString(\"sv-SE\"));\nnode.status({ fill: \"green\", shape: \"dot\", text: `đã gửi ${now.toLocaleTimeString(\"vi-VN\")} → ${ids.length} chat${why}` });\nreturn [ids.length ? ids.map(chatId => ({ chatId, text })) : null,\n    { payload: { type: \"RULE\", code: \"DAILY_REPORT\", level: \"info\", source: \"node-red\",\n        msg: `Báo cáo ngày: phun ${dur(spray)} (${pct}% hạn mức), ${d.cycles || 0} đợt, ${nAlerts} cảnh báo → ${ids.length} chat` + why } }];"
+    },
+    {
+        "id": "ps26000000000074",
+        "type": "inject",
+        "z": "ps26000000000001",
+        "name": "Mỗi 10 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 1620,
+        "wires": [
+            [
+                "ps26000000000075"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000075",
+        "type": "function",
+        "z": "ps26000000000001",
+        "name": "R13 Nhắc cảnh báo nghiêm trọng",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 1620,
+        "wires": [
+            [
+                "ps26000000000037"
+            ],
+            [
+                "ps2600000000001e"
+            ]
+        ],
+        "func": "// R13: cảnh báo mức critical còn hiệu lực mà chưa ai xác nhận (/xacnhan hoặc nút trên Dashboard)\n// -> nhắc lại sau mỗi cfg.remindS giây, tối đa cfg.remindMax lần. Hết lỗi (ALERT_CLEAR) thì tự dừng.\nconst cfg = flow.get(\"cfg\");\nif (!cfg) return null;\nconst act = flow.get(\"activeAlerts\") || {};\nconst now = Date.now();\nconst time = new Date().toLocaleString(\"sv-SE\");\nconst reminds = [], logs = [];\nlet waiting = 0;\nfor (const a of Object.values(act)) {\n    if (a.level !== \"critical\" || a.acked) continue;\n    if ((a.reminders || 0) >= cfg.remindMax) continue;\n    waiting++;\n    if (now - (a.lastNotify || a.ts || now) < cfg.remindS * 1000) continue;\n    a.reminders = (a.reminders || 0) + 1;\n    a.lastNotify = now;\n    const ageS = Math.round((now - (a.ts || now)) / 1000);\n    reminds.push({ payload: { type: \"REMIND\", code: a.code, level: a.level, msg: a.msg, n: a.reminders,\n        max: cfg.remindMax, ageS, time } });\n    logs.push({ payload: { type: \"RULE\", code: \"ALERT_REMIND\", level: \"warning\", source: \"node-red\",\n        msg: `Nhắc lại lần ${a.reminders}/${cfg.remindMax}: ${a.code} – chưa ai xác nhận sau ${ageS}s` } });\n}\nflow.set(\"activeAlerts\", act);\nnode.status({ fill: waiting ? \"red\" : \"green\", shape: \"dot\",\n    text: waiting ? `${waiting} cảnh báo chờ xác nhận` : \"không có cảnh báo chờ xác nhận\" });\nreturn [reminds.length ? reminds : null, logs.length ? logs : null];"
+    },
+    {
+        "id": "ps26000000000076",
+        "type": "inject",
+        "z": "ps26000000000001",
+        "name": "Lệnh: mở khóa châm bồn",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"cmd\":\"fillreset\"}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 960,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000080",
+        "type": "comment",
+        "z": "ps26000000000001",
+        "name": "⑧ TUẦN 8 – Tích hợp đầu-cuối: seq/mất bản tin, khởi động lại, SYNC, lệnh quá hạn, ping, lưu bộ đếm",
+        "info": "Xem sức khỏe: Dashboard (thẻ Kết nối đầu-cuối), http://localhost:1880/phunsuong/e2e, Telegram /ketnoi.\nLệnh khi ESP32 offline bị chặn ngay trong node 'Gửi lệnh xuống thiết bị'.\nGửi lại tin Telegram: node 'Telegram: kết quả gửi' + 'chờ gửi lại'.",
+        "x": 400,
+        "y": 1700,
+        "wires": []
+    },
+    {
+        "id": "ps26000000000085",
+        "type": "function",
+        "z": "ps26000000000001",
+        "name": "Theo dõi đường truyền (seq)",
+        "func": "// Tuần 8: mọi bản tin JSON từ ESP32 V5.1 có \"seq\" tăng dần\n//  - seq nhảy cóc  -> bản tin bị mất trên đường truyền (đếm, không báo từng cái)\n//  - seq/up quay về nhỏ -> ESP32 vừa khởi động lại -> ghi DEVICE_REBOOT và đồng bộ lại luật (SYNC)\n// Bản tin retained (broker phát lại khi Node-RED kết nối) không tính\nif (msg.retain) return null;\nlet p = msg.payload;\nif (Buffer.isBuffer(p)) p = p.toString();\nif (typeof p === \"string\") { try { p = JSON.parse(p); } catch (e) { return null; } }\nif (!p || typeof p !== \"object\" || typeof p.seq !== \"number\") return null;\nconst now = Date.now();\nconst L = flow.get(\"link\") || { rx: 0, lost: 0, dup: 0, reboots: 0, lastSeq: null, lastUp: null, lastRxAt: 0, lastTelAt: 0, gapLogAt: 0, since: now };\n// Dự phòng: đang nhận dữ liệu trực tiếp từ ESP32 thì chắc chắn ESP32 online (kể cả khi lỡ bản tin status retained)\nlet wasOff = false;\nif (flow.get(\"online\") !== true) { wasOff = flow.get(\"online\") === false; flow.set(\"online\", true); }\nL.rx++; L.lastRxAt = now;\nif (msg.topic.endsWith(\"/telemetry\")) L.lastTelAt = now;\nconst out = [null, null];\nlet reboot = false, gap = 0;\nif (L.lastSeq !== null) {\n    if (p.seq > L.lastSeq + 1) gap = p.seq - L.lastSeq - 1;\n    else if (p.seq <= L.lastSeq) {\n        if (p.seq <= 3 || (typeof p.up === \"number\" && L.lastUp !== null && p.up + 5 < L.lastUp)) reboot = true;\n        else L.dup++;\n    }\n} else if (typeof p.up === \"number\" && p.up < 20 && p.seq <= 5) {\n    reboot = false;   // Node-RED vừa chạy, thiết bị cũng vừa chạy: không coi là khởi động lại\n}\nif (gap > 0) {\n    L.lost += gap;\n    if (now - L.gapLogAt > 60000) {   // ghi nhật ký tối đa 1 lần/phút\n        L.gapLogAt = now;\n        out[0] = { payload: { type: \"NET\", code: \"SEQ_GAP\", level: \"warning\", source: \"node-red\",\n            msg: `Mất ${gap} bản tin (seq ${L.lastSeq} → ${p.seq}); tổng mất ${L.lost}/${L.rx + L.lost}` } };\n    }\n}\nif (wasOff && !reboot) {\n    out[0] = { payload: { type: \"ALERT_CLEAR\", code: \"DEVICE_OFFLINE\", level: \"info\", source: \"node-red\",\n        msg: \"Thiết bị online (suy ra từ dữ liệu nhận được)\" } };\n    out[1] = { why: \"thiết bị vừa online lại\" };\n}\nif (reboot) {\n    L.reboots++;\n    out[0] = { payload: { type: \"EVENT\", code: \"DEVICE_REBOOT\", level: \"warning\", source: \"node-red\",\n        msg: `ESP32 khởi động lại (seq ${L.lastSeq} → ${p.seq}${typeof p.up === \"number\" ? \", chạy được \" + p.up + \" s\" : \"\"}) – đồng bộ lại luật` } };\n    out[1] = { why: \"ESP32 vừa khởi động lại\" };\n}\nif (typeof p.up === \"number\") L.lastUp = p.up;\nL.lastSeq = p.seq;\nflow.set(\"link\", L);\nconst total = L.rx + L.lost;\nnode.status({ fill: L.lost ? \"yellow\" : \"green\", shape: \"dot\",\n    text: `seq ${p.seq} · mất ${L.lost}/${total} · khởi động lại ${L.reboots}` });\nreturn out;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 1760,
+        "wires": [
+            [
+                "ps2600000000001e"
+            ],
+            [
+                "ps26000000000086"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000086",
+        "type": "delay",
+        "z": "ps26000000000001",
+        "name": "chờ 3 s (state mới)",
+        "pauseType": "delay",
+        "timeout": "3",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 690,
+        "y": 1760,
+        "wires": [
+            [
+                "ps26000000000087"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000087",
+        "type": "function",
+        "z": "ps26000000000001",
+        "name": "SYNC đồng bộ luật",
+        "func": "// Tuần 8: sau khi ESP32 khởi động lại / online lại, hoặc Node-RED lỡ thời điểm chuyển lịch (đang tắt lúc 8h, 18h),\n// trạng thái thiết bị có thể trái với luật lịch R5. Kiểm tra lại mỗi phút và khi có sự kiện.\n//  - Ngoài giờ mà ESP32 đang AUTO  -> gửi lại spray=off + hold (R5)\n//  - Trong giờ mà ESP32 còn giữ MANUAL (hold) từ lịch đêm, chưa chạm hạn mức -> gửi mode=auto\n// (R6 hạn mức tự ép lại trong node State + R6.) Người dùng vừa chủ động đổi chế độ (< 30 phút) thì tôn trọng.\nconst cfg = flow.get(\"cfg\");\nif (!cfg || flow.get(\"online\") !== true) return null;\nconst st = flow.get(\"state\") || {};\nconst phase = flow.get(\"phase\");\nif (!st.mode || !phase) return null;\nconst now = Date.now();\nif (now - (context.get(\"last\") || 0) < 20000) return null;\nconst um = flow.get(\"userModeAt\");\nif (um && now - um.at < 30 * 60000) return null;\nconst today = new Date().toLocaleDateString(\"sv-SE\");\nconst d = flow.get(\"daily\") || {};\nconst limitHit = d.day === today && !!d.limitHit;\nconst why = msg.why || \"kiểm tra định kỳ\";\nlet cmd = null, text = null;\nif (phase === \"night\" && st.mode === \"AUTO\") {\n    cmd = { cmd: \"spray\", value: \"off\", hold: true };\n    text = `Ngoài giờ mà ESP32 đang AUTO (${why}) → gửi lại lệnh tắt phun + giữ MANUAL (R5)`;\n} else if (phase === \"day\" && st.mode === \"MANUAL\" && st.hold === true && !limitHit) {\n    cmd = { cmd: \"mode\", value: \"auto\" };\n    text = `Trong giờ mà ESP32 còn giữ MANUAL từ lịch đêm (${why}) → gửi lại AUTO (bù lệnh vào giờ bị lỡ)`;\n}\nif (!cmd) return null;\ncontext.set(\"last\", now);\nnode.status({ fill: \"blue\", shape: \"dot\", text: `${new Date().toLocaleTimeString(\"vi-VN\")} ${cmd.cmd}=${cmd.value}` });\nreturn [{ payload: cmd, source: \"SYNC\" },\n        { payload: { type: \"RULE\", code: \"RESYNC\", level: \"info\", source: \"node-red\", msg: text } }];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 900,
+        "y": 1760,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ],
+            [
+                "ps2600000000001e"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000081",
+        "type": "inject",
+        "z": "ps26000000000001",
+        "name": "Mỗi 2 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 1820,
+        "wires": [
+            [
+                "ps26000000000082"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000082",
+        "type": "function",
+        "z": "ps26000000000001",
+        "name": "Lệnh quá hạn + tổng hợp E2E",
+        "func": "// Tuần 8: (1) lệnh quá cfg.cmdTimeoutS chưa có ack -> báo \"không phản hồi\" cho người gửi\n//         (2) tổng hợp sức khỏe đầu-cuối vào flow.e2e (Dashboard, /phunsuong/e2e, Telegram /ketnoi)\nconst cfg = flow.get(\"cfg\");\nif (!cfg) return null;\nconst now = Date.now();\nconst pending = flow.get(\"pending\") || {};\nconst timedOut = flow.get(\"timedOut\") || {};\nconst stats = flow.get(\"cmdStats\") || { sent: 0, ok: 0, rejected: 0, timeout: 0, blocked: 0, late: 0 };\nconst ps = flow.get(\"pingStats\") || { sent: 0, ok: 0, lost: 0, late: 0 };\nconst logs = [], replies = [];\nfor (const [id, p] of Object.entries(pending)) {\n    if (now - p.ts < cfg.cmdTimeoutS * 1000) continue;\n    delete pending[id];\n    timedOut[id] = p;\n    if (p.source === \"ping\") { ps.lost++; continue; }\n    stats.timeout++;\n    const what = `${p.cmd}${p.value === \"\" || p.value === undefined ? \"\" : \"=\" + p.value}`;\n    const text = `ESP32 không phản hồi lệnh ${what} sau ${cfg.cmdTimeoutS} s – lệnh có thể chưa được thực hiện`;\n    logs.push({ payload: { type: \"CMD_TIMEOUT\", code: what, level: \"warning\", source: p.source, msg: text } });\n    if (p.source === \"dashboard\") flow.set(\"lastAck\", { at: now, ok: false, title: \"Không có phản hồi\", cmd: p.cmd, value: p.value, msg: text, source: p.source });\n    if (p.chatId) replies.push({ chatId: p.chatId, text: `⚠️ ${text}. Gõ /trangthai hoặc /ketnoi để kiểm tra.` });\n}\nfor (const [id, p] of Object.entries(timedOut)) if (now - p.ts > 300000) delete timedOut[id];\nflow.set(\"pending\", pending); flow.set(\"timedOut\", timedOut); flow.set(\"cmdStats\", stats);\n\n// đếm số ping đã gửi = ok + lost + đang chờ\nconst pingPending = Object.values(pending).filter(p => p.source === \"ping\").length;\nps.sent = ps.ok + ps.lost + pingPending;\nflow.set(\"pingStats\", ps);\n\nconst L = flow.get(\"link\") || { rx: 0, lost: 0, dup: 0, reboots: 0, lastRxAt: 0, lastTelAt: 0 };\nconst rtt = (flow.get(\"rtt\") || []).filter(r => now - r.t < 15 * 60000).map(r => r.ms).sort((a, b) => a - b);\nconst pct = q => rtt.length ? rtt[Math.min(rtt.length - 1, Math.floor(q * rtt.length))] : null;\nconst tg = flow.get(\"tgHealth\") || { sendOkAt: 0, fails: 0, retries: 0, pollAt: 0 };\nconst hasTg = !!env.get(\"TELEGRAM_BOT_TOKEN\");\nconst online = flow.get(\"online\") === true;\nconst telAgeS = L.lastTelAt ? Math.round((now - L.lastTelAt) / 1000) : null;\nconst total = L.rx + L.lost;\nconst lossPct = total ? Math.round(L.lost / total * 1000) / 10 : 0;\nconst reasons = [];\nlet verdict = \"ok\";\nif (!online) { verdict = \"bad\"; reasons.push(\"ESP32 offline (Last Will)\"); }\nelse if (telAgeS === null || telAgeS > 30) { verdict = \"bad\"; reasons.push(\"Không có telemetry > 30 s\"); }\nif (lossPct > 5) { if (verdict === \"ok\") verdict = \"warn\"; reasons.push(`Mất ${lossPct} % bản tin`); }\nif (pct(0.95) !== null && pct(0.95) > 2000) { if (verdict === \"ok\") verdict = \"warn\"; reasons.push(`Khứ hồi p95 ${pct(0.95)} ms > 2 s`); }\nif (hasTg && tg.pollAt && now - tg.pollAt > 90000) { if (verdict === \"ok\") verdict = \"warn\"; reasons.push(\"Telegram không hỏi tin được > 90 s\"); }\nconst recentTimeout = logs.length > 0 || (flow.get(\"lastTimeoutAt\") || 0) > now - 120000;\nif (logs.length) flow.set(\"lastTimeoutAt\", now);\nif (recentTimeout) { if (verdict === \"ok\") verdict = \"warn\"; reasons.push(\"Có lệnh không phản hồi trong 2 phút qua\"); }\nflow.set(\"e2e\", {\n    at: now, verdict, reasons, online, telAgeS,\n    link: { rx: L.rx, lost: L.lost, lossPct, dup: L.dup, reboots: L.reboots, lastSeq: L.lastSeq },\n    rtt: { n: rtt.length, last: (flow.get(\"rtt\") || []).slice(-1).map(r => r.ms)[0] ?? null,\n           avg: rtt.length ? Math.round(rtt.reduce((a, b) => a + b, 0) / rtt.length) : null,\n           p50: pct(0.5), p95: pct(0.95), max: rtt.length ? rtt[rtt.length - 1] : null, sent: ps.sent, lost: ps.lost },\n    cmd: stats,\n    tg: { enabled: hasTg, pollAgeS: tg.pollAt ? Math.round((now - tg.pollAt) / 1000) : null,\n          lastSendAgeS: tg.sendOkAt ? Math.round((now - tg.sendOkAt) / 1000) : null, fails: tg.fails, retries: tg.retries }\n});\nnode.status({ fill: { ok: \"green\", warn: \"yellow\", bad: \"red\" }[verdict], shape: \"dot\",\n    text: `E2E ${verdict} · khứ hồi ${pct(0.5) ?? \"—\"} ms · mất ${lossPct} %` });\nreturn [logs.length ? logs : null, replies.length ? replies : null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 1820,
+        "wires": [
+            [
+                "ps2600000000001e"
+            ],
+            [
+                "ps26000000000034"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000083",
+        "type": "inject",
+        "z": "ps26000000000001",
+        "name": "Mỗi 30 s (ping)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "10",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 1880,
+        "wires": [
+            [
+                "ps26000000000084"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000084",
+        "type": "function",
+        "z": "ps26000000000001",
+        "name": "Ping đo khứ hồi",
+        "func": "// Tuần 8: đo độ trễ khứ hồi Node-RED -> broker -> ESP32 -> broker -> Node-RED bằng {\"cmd\":\"ping\"}\n// (ESP32 V5.1 trả \"pong\" ngay, không đổi trạng thái; không ghi nhật ký)\nif (flow.get(\"online\") !== true) return null;\nreturn { payload: { cmd: \"ping\" }, source: \"ping\" };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 1880,
+        "wires": [
+            [
+                "ps2600000000001b"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000088",
+        "type": "inject",
+        "z": "ps26000000000001",
+        "name": "Mỗi 5 s (lưu)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "10",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 1940,
+        "wires": [
+            [
+                "ps26000000000089"
+            ]
+        ]
+    },
+    {
+        "id": "ps26000000000089",
+        "type": "function",
+        "z": "ps26000000000001",
+        "name": "Lưu bộ đếm trong ngày",
+        "func": "// Tuần 8: lưu bộ đếm trong ngày ra file (mỗi 5 s, chỉ khi có thay đổi) để Node-RED khởi động lại giữa ngày\n// không làm mất hạn mức R6 / số liệu R12\nconst cfg = flow.get(\"cfg\");\nif (!cfg || !cfg.stateFile) return null;\nconst today = new Date().toLocaleDateString(\"sv-SE\");\nconst d0 = flow.get(\"daily\") || {};\nif (d0.day !== today) return null;\nconst d = Object.assign({}, d0);\nlet sprayingAt = null;\nif (d.sprayStart) {   // gộp phần đang phun, nhớ mốc để đếm tiếp nếu Node-RED khởi động lại khi bơm còn chạy\n    const t = Date.now();\n    d.spraySec = (d.spraySec || 0) + (t - d.sprayStart) / 1000; d.sprayStart = null; sprayingAt = t;\n}\nconst body = { day: today, daily: d, sprayingAt, dayStats: flow.get(\"dayStats\") || null, dayAlerts: flow.get(\"dayAlerts\") || null };\nconst key = JSON.stringify(body);\nif (key === context.get(\"lastKey\")) return null;\ncontext.set(\"lastKey\", key);\nbody.savedAt = new Date().toLocaleString(\"sv-SE\");\ntry {\n    fs.writeFileSync(cfg.stateFile + \".tmp\", JSON.stringify(body, null, 1));\n    fs.renameSync(cfg.stateFile + \".tmp\", cfg.stateFile);   // ghi file tạm rồi đổi tên: không để file hỏng nửa chừng\n    node.status({ fill: \"green\", shape: \"dot\", text: \"đã lưu \" + body.savedAt.slice(11) });\n} catch (e) {\n    node.status({ fill: \"red\", shape: \"dot\", text: e.message });\n}\nreturn null;",
+        "outputs": 0,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "fs",
+                "module": "fs"
+            }
+        ],
+        "x": 420,
+        "y": 1940,
+        "wires": []
+    },
+    {
+        "id": "ps2600000000008a",
+        "type": "delay",
+        "z": "ps26000000000001",
+        "name": "chờ gửi lại (Telegram)",
+        "pauseType": "delayv",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1330,
+        "y": 1480,
+        "wires": [
+            [
+                "ps26000000000034"
+            ]
+        ]
+    },
+    {
+        "id": "ps2600000000008b",
+        "type": "http in",
+        "z": "ps26000000000001",
+        "name": "",
+        "url": "/phunsuong/e2e",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 150,
+        "y": 2000,
+        "wires": [
+            [
+                "ps2600000000008c"
+            ]
+        ]
+    },
+    {
+        "id": "ps2600000000008c",
+        "type": "function",
+        "z": "ps26000000000001",
+        "name": "Sức khỏe đầu-cuối",
+        "func": "// Tuần 8: http://localhost:1880/phunsuong/e2e – sức khỏe đầu-cuối dạng JSON\nmsg.payload = {\n    e2e: flow.get(\"e2e\") || null,\n    rttSamples: (flow.get(\"rtt\") || []).slice(-60),\n    pendingCommands: Object.values(flow.get(\"pending\") || {}).map(p => ({ cmd: p.cmd, value: p.value, source: p.source, ageMs: Date.now() - p.ts }))\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 2000,
+        "wires": [
+            [
+                "ps2600000000008d"
+            ]
+        ]
+    },
+    {
+        "id": "ps2600000000008d",
+        "type": "http response",
+        "z": "ps26000000000001",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 610,
+        "y": 2000,
+        "wires": []
+    },
+    {
+        "id": "ps26000000000090",
+        "type": "function",
+        "z": "ps26000000000001",
+        "name": "Đối chiếu cảnh báo với ESP32",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 390,
+        "wires": [
+            [
+                "ps2600000000001e"
+            ]
+        ],
+        "func": "// Tuần 9: ESP32 V5.2 gửi kèm state danh sách cảnh báo đang hiệu lực (state retained + gửi lại mỗi 30 s).\n// Event ALERT / ALERT_CLEAR chỉ đi một lần lúc đổi trạng thái: mất nếu lúc đó ESP32 mất mạng, và Node-RED\n// khởi động lại thì quên hết. Đối chiếu để bổ sung cảnh báo bị lỡ và xóa cảnh báo đã hết.\n// Chỉ đụng tới mã cảnh báo do ESP32 sinh ra; LEAK, VALVE_STUCK, DAILY_LIMIT, DEVICE_* là của Node-RED.\n// Chờ 1,5 s rồi mới đối chiếu: event ALERT đi trước state nhưng trong Node-RED nhánh state chạy xong sớm hơn,\n// đối chiếu ngay sẽ ghi trùng cảnh báo vừa tới. Có state mới trong lúc chờ thì chỉ đối chiếu bản mới nhất.\nconst s = msg.payload || {};\nif (!Array.isArray(s.alerts)) return null;   // firmware cũ (V5.1 trở về trước) không có trường này\ncontext.set(\"latest\", s.alerts);\nclearTimeout(context.get(\"timer\"));\ncontext.set(\"timer\", setTimeout(() => { context.set(\"timer\", null); reconcile(context.get(\"latest\")); }, 1500));\nreturn null;\n\nfunction reconcile(alerts) {\n    const DEVICE = { RAIN: \"warning\", TANK_DRY: \"critical\", OVERFLOW: \"warning\", DHT_FAULT: \"critical\",\n        LEVEL_FAULT: \"critical\", FILL_NO_FLOW: \"warning\", FILL_LOCK: \"critical\", RAIN_SENSOR: \"warning\" };\n    const names = flow.get(\"alertNames\") || {};\n    const act = flow.get(\"activeAlerts\") || {};\n    const now = new Set(alerts);\n    const out = [];\n    for (const code of Object.keys(DEVICE)) {\n        const on = now.has(code), known = !!act[code];\n        if (on && !known) out.push({ payload: { type: \"ALERT\", code, level: DEVICE[code], source: \"device\",\n            msg: `${names[code] || code} – đang hiệu lực trên ESP32 (đối chiếu trạng thái, có thể đã xảy ra lúc mất kết nối)` } });\n        if (!on && known) out.push({ payload: { type: \"ALERT_CLEAR\", code, level: \"info\", source: \"device\",\n            msg: `Hết ${(names[code] || code).toLowerCase()} (đối chiếu trạng thái ESP32)` } });\n    }\n    if (out.length) node.status({ fill: \"yellow\", shape: \"dot\", text: `${new Date().toLocaleTimeString(\"vi-VN\")} sửa ${out.length} cảnh báo` });\n    else node.status({ fill: \"green\", shape: \"dot\", text: `khớp (${alerts.length} cảnh báo)` });\n    if (out.length) node.send([out]);\n}"
+    },
+    {
+        "id": "ps26000000000091",
+        "type": "comment",
+        "z": "ps26000000000001",
+        "name": "⑨ TUẦN 9 – Đối chiếu cảnh báo: state.alerts (V5.2) ↔ cảnh báo đang hiệu lực trên Node-RED",
+        "info": "Bổ sung cảnh báo xảy ra lúc mất kết nối và khôi phục danh sách cảnh báo sau khi Node-RED khởi động lại.",
+        "x": 420,
+        "y": 1960,
+        "wires": []
+    }
+]
