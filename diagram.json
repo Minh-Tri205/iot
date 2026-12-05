@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "author": "Nhom de tai 26 - Dan phun suong",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -115,
+      "left": -140,
+      "attrs": {
+        "temperature": "28",
+        "humidity": "45"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potRain",
+      "top": -30,
+      "left": -260,
+      "attrs": {
+        "value": "1023"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "swRain",
+      "top": 130,
+      "left": -220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sonarTank",
+      "top": 230,
+      "left": -260,
+      "attrs": {
+        "distance": "40"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relayPump",
+      "top": -60,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relayFill",
+      "top": 180,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -80,
+      "left": 380,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 160,
+      "left": 380,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledPump",
+      "top": -120,
+      "left": 480,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledFill",
+      "top": 120,
+      "left": 480,
+      "attrs": {
+        "color": "yellow"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "esp:4",
+      "green",
+      []
+    ],
+    [
+      "potRain:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "potRain:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potRain:SIG",
+      "esp:34",
+      "orange",
+      []
+    ],
+    [
+      "swRain:1",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "swRain:2",
+      "esp:27",
+      "violet",
+      []
+    ],
+    [
+      "swRain:3",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sonarTank:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "sonarTank:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sonarTank:TRIG",
+      "esp:33",
+      "cyan",
+      []
+    ],
+    [
+      "sonarTank:ECHO",
+      "esp:35",
+      "magenta",
+      []
+    ],
+    [
+      "relayPump:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "relayPump:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relayPump:IN",
+      "esp:26",
+      "blue",
+      []
+    ],
+    [
+      "relayPump:COM",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "relayPump:NO",
+      "r1:1",
+      "blue",
+      []
+    ],
+    [
+      "r1:2",
+      "ledPump:A",
+      "blue",
+      []
+    ],
+    [
+      "ledPump:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relayFill:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "relayFill:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relayFill:IN",
+      "esp:13",
+      "yellow",
+      []
+    ],
+    [
+      "relayFill:COM",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "relayFill:NO",
+      "r3:1",
+      "yellow",
+      []
+    ],
+    [
+      "r3:2",
+      "ledFill:A",
+      "yellow",
+      []
+    ],
+    [
+      "ledFill:C",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
