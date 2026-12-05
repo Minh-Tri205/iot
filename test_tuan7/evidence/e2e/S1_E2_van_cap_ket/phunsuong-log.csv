@@ -1,0 +1,7 @@
+﻿"Thời gian","Loại","Mã","Mức","Nguồn","Nội dung"
+"2026-11-21 10:53:26","ALERT_CLEAR","DEVICE_OFFLINE","info","device","Thiết bị online"
+"2026-11-21 10:53:26","NET","MQTT_CONNECTED","info","device","Kết nối MQTT, số lần kết nối lại: 0"
+"2026-11-21 10:53:41","ALERT","VALVE_STUCK","critical","node-red","Nghi van cấp kẹt mở: bồn tăng 5.0% trong 60s khi van cấp đã đóng và bơm tắt"
+"2026-11-21 10:54:36","ALERT_CLEAR","VALVE_STUCK","info","node-red","Mực nước không còn tăng khi van cấp đóng"
+"2026-11-21 10:54:38","ACTUATOR","FILL_ON","info","device","[R3] Mực nước thấp -> mở van cấp"
+"2026-11-21 10:56:22","ACTUATOR","FILL_OFF","info","device","[R3] Bồn đầy -> đóng van cấp"

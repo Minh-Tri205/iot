@@ -1,0 +1,50 @@
+[
+ {
+  "time": "2026-11-21 10:53:26",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 10:53:26",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 10:53:41",
+  "type": "ALERT",
+  "code": "VALVE_STUCK",
+  "level": "critical",
+  "source": "node-red",
+  "msg": "Nghi van cấp kẹt mở: bồn tăng 5.0% trong 60s khi van cấp đã đóng và bơm tắt"
+ },
+ {
+  "time": "2026-11-21 10:54:36",
+  "type": "ALERT_CLEAR",
+  "code": "VALVE_STUCK",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Mực nước không còn tăng khi van cấp đóng"
+ },
+ {
+  "time": "2026-11-21 10:54:38",
+  "type": "ACTUATOR",
+  "code": "FILL_ON",
+  "level": "info",
+  "source": "device",
+  "msg": "[R3] Mực nước thấp -> mở van cấp"
+ },
+ {
+  "time": "2026-11-21 10:56:22",
+  "type": "ACTUATOR",
+  "code": "FILL_OFF",
+  "level": "info",
+  "source": "device",
+  "msg": "[R3] Bồn đầy -> đóng van cấp"
+ }
+]

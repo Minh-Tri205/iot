@@ -1,0 +1,284 @@
+# E1e – E1 Mất nước cấp
+# Bước: Sau FILL_LOCK gửi {"cmd":"fillreset"}
+# Mong đợi: Mở khóa, AUTO tự châm lại theo R3
+
+log0
+@t 28
+@h 45
+@ao 3500
+@do 1
+@d 40
+@run 6
+@d 80
+@run 265
+@mqtt {"id":"t7","cmd":"fillreset"}
+@run 4
+
+----- Kết quả chạy -----
+[t=    0.0] === Dàn phun sương – Firmware V5 (Tuần 7: luật nghiệp vụ + tình huống bất thường) ===
+[t=    0.0] Topic gốc: phunsuong07/nhom07/garden01
+[t=    0.0] Lệnh: p1/p0 (bơm = phun), f1/f0 (van cấp), on/off (phun), a1/a0 (auto/manual), s (trạng thái), c (thông số), fr (mở khóa châm bồn), net0/net1 (giả lập mất/có mạng), log0/log1 (log PUB), h (trợ giúp)
+[t=    0.0] ===== THÔNG SỐ CALIBRATION =====
+[t=    0.0] R1 nhiệt bật/tắt: 32.0 / 30.0 °C
+[t=    0.0] R1 ẩm bật/tắt   : 60 / 70 %
+[t=    0.0] R9 mức 1: T >= 32°C -> phun 15s / nghỉ 20s
+[t=    0.0] R9 mức 2: T >= 35°C -> phun 30s / nghỉ 15s
+[t=    0.0] R9 mức 3: T >= 38°C -> phun 40s / nghỉ 10s
+[t=    0.0] R10 bồn < 30% -> chỉ phun mức 1
+[t=    0.0] R11 bơm tay tự tắt sau 60s, MANUAL về AUTO sau 120s
+[t=    0.0] E1 van cấp mở 45s phải tăng >= 2%, thử lại sau 60s, khóa sau 3 lần
+[t=    0.0] E3 DO ướt & AO > 2500 hoặc DO khô & AO < 1000 kéo dài 30s -> cảnh báo
+[t=    0.0] R2 AO ướt < 1500, xác nhận 2 lần, khóa sau mưa 30s
+[t=    0.0] Bồn: rỗng 100cm, đầy 20cm
+[t=    0.0] R3 châm bật/tắt : 30 / 90 %
+[t=    0.0] R4 khóa bơm < 10%, phun lại >= 20%, chống tràn >= 95%
+[t=    0.0] Lọc: DHT TB 3 lần, mưa TB 10 mẫu, siêu âm trung vị 5 lần, lỗi sau 3 lần hỏng
+[t=    0.0] Chế độ thời gian: DEMO
+[t=    0.0] MQTT: broker.hivemq.com:1883, topic gốc phunsuong07/nhom07/garden01
+[t=    0.0] [CMD][SERIAL] Tắt log PUB
+[t=    0.0] [NET] Wi-Fi OK, IP=10.13.37.2, RSSI=-52 dBm
+[t=    0.0] [MQTT] Đang kết nối broker.hivemq.com:1883 (client ps26-nhom07-8b45d2)...
+@@CONNECT ps26-nhom07-8b45d2	phunsuong07/nhom07/garden01/status	1	offline
+[t=    0.0] [MQTT] Đã kết nối (lần kết nối lại: 0)
+@@PUB 0.0	1	phunsuong07/nhom07/garden01/status	online
+@@SUB phunsuong07/nhom07/garden01/cmd
+[t=    0.0] [SUB] Đăng ký phunsuong07/nhom07/garden01/cmd (QoS 1)
+@@PUB 0.0	1	phunsuong07/nhom07/garden01/config	{"tempOn":32,"tempOff":30,"humOn":60,"humOff":70,"rainAoWet":1500,"rainLockS":30,"levels":[[32,15,20],[35,30,15],[38,40,10]],"levelSave":30,"manSprayMaxS":60,"manTimeoutS":120,"fillCheckS":45,"fillMinRise":2,"fillRetryS":60,"fillMaxTries":3,"rainMismatchS":30,"fillOn":30,"fillOff":90,"levelDry":10,"levelSprayMin":20,"levelOverflow":95,"demoTiming":true}
+@@PUB 0.0	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":0,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":0}
+@@PUB 0.0	0	phunsuong07/nhom07/garden01/event	{"type":"NET","code":"MQTT_CONNECTED","level":"info","msg":"Kết nối MQTT, số lần kết nối lại: 0","mode":"AUTO","state":"IDLE","up":0}
+[t=    2.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+[t=    4.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=75% (d=40.0cm) | Bơm=OFF VanCấp=OFF | NET=MQTT OK
+@@PUB 5.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":75,"dist":40,"dhtOk":true,"levelOk":true,"up":5}
+[t=    6.1] [R3] Mực nước thấp -> mở van cấp
+@@PUB 6.1	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_ON","level":"info","msg":"[R3] Mực nước thấp -> mở van cấp","mode":"AUTO","state":"IDLE","up":6}
+[t=    6.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 6.1	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":true,"stateSec":6,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":6}
+[t=    8.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 10.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":10}
+[t=   10.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   12.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   14.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 15.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":15}
+[t=   16.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   18.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 20.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":20}
+[t=   20.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   22.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   24.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 25.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":25}
+[t=   26.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   28.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 30.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":30}
+[t=   30.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   32.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   34.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 35.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":35}
+@@PUB 36.1	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":true,"stateSec":36,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":36}
+[t=   36.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   38.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 40.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":40}
+[t=   40.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   42.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   44.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 45.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":45}
+[t=   46.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   48.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 50.0	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":50}
+[t=   50.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=   52.3] [E1] Mở van cấp 45s mà bồn tăng 0.0% <  2% (lần 1/3) -> đóng van, thử lại sau 60s
+@@PUB 52.3	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_OFF","level":"info","msg":"[E1] Mở van cấp 45s mà bồn tăng 0.0% <  2% (lần 1/3) -> đóng van, thử lại sau 60s","mode":"AUTO","state":"IDLE","up":52}
+@@PUB 52.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":52}
+[t=   52.3] [ALERT] FILL_NO_FLOW: Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại
+@@PUB 52.3	0	phunsuong07/nhom07/garden01/event	{"type":"ALERT","code":"FILL_NO_FLOW","level":"warning","msg":"Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại","mode":"AUTO","state":"IDLE","up":52}
+[t=   52.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 60s] | NET=MQTT OK
+@@PUB 52.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":52}
+@@PUB 52.3	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":52,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":1,"fillLock":false,"fillRetryS":60,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":52}
+[t=   54.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 57s] | NET=MQTT OK
+[t=   56.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 55s] | NET=MQTT OK
+@@PUB 57.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":57}
+[t=   58.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 53s] | NET=MQTT OK
+[t=   60.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 51s] | NET=MQTT OK
+@@PUB 62.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":62}
+[t=   62.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 49s] | NET=MQTT OK
+[t=   64.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 47s] | NET=MQTT OK
+[t=   66.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 45s] | NET=MQTT OK
+@@PUB 67.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":67}
+[t=   68.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 43s] | NET=MQTT OK
+[t=   70.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 41s] | NET=MQTT OK
+@@PUB 72.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":72}
+[t=   72.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 39s] | NET=MQTT OK
+[t=   74.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 37s] | NET=MQTT OK
+[t=   76.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 35s] | NET=MQTT OK
+@@PUB 77.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":77}
+[t=   78.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 33s] | NET=MQTT OK
+[t=   80.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 31s] | NET=MQTT OK
+@@PUB 82.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":82}
+@@PUB 82.3	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":82,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":1,"fillLock":false,"fillRetryS":29,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":82}
+[t=   82.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 29s] | NET=MQTT OK
+[t=   84.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 27s] | NET=MQTT OK
+[t=   86.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 25s] | NET=MQTT OK
+@@PUB 87.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":87}
+[t=   88.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 23s] | NET=MQTT OK
+[t=   90.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 21s] | NET=MQTT OK
+@@PUB 92.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":92}
+[t=   92.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 19s] | NET=MQTT OK
+[t=   94.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 17s] | NET=MQTT OK
+[t=   96.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 15s] | NET=MQTT OK
+@@PUB 97.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":97}
+[t=   98.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 13s] | NET=MQTT OK
+[t=  100.5] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 11s] | NET=MQTT OK
+@@PUB 102.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":102}
+[t=  102.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 9s] | NET=MQTT OK
+[t=  104.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 7s] | NET=MQTT OK
+[t=  106.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 5s] | NET=MQTT OK
+@@PUB 107.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":107}
+[t=  108.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 3s] | NET=MQTT OK
+[t=  110.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 1/3, thử lại sau 1s] | NET=MQTT OK
+@@PUB 112.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":112}
+@@PUB 112.3	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":112,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":1,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":112}
+[t=  112.6] [R3][E1] Thử mở van cấp lại (đã hỏng 1/3 lần)
+@@PUB 112.6	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_ON","level":"info","msg":"[R3][E1] Thử mở van cấp lại (đã hỏng 1/3 lần)","mode":"AUTO","state":"IDLE","up":112}
+[t=  112.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 112.6	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":true,"stateSec":112,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":1,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":112}
+[t=  114.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  116.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 117.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":117}
+[t=  118.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  120.6] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 122.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":122}
+[t=  122.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  124.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  126.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 127.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":127}
+[t=  128.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  130.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 132.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":132}
+[t=  132.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  134.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  136.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 137.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":137}
+[t=  138.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  140.7] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 142.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":142}
+@@PUB 142.6	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":true,"stateSec":142,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":1,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":142}
+[t=  142.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  144.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  146.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 147.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":147}
+[t=  148.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  150.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 152.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":152}
+[t=  152.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  154.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  156.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 157.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":157}
+[t=  158.8] [E1] Mở van cấp 45s mà bồn tăng 0.0% <  2% (lần 2/3) -> đóng van, thử lại sau 60s
+@@PUB 158.8	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_OFF","level":"info","msg":"[E1] Mở van cấp 45s mà bồn tăng 0.0% <  2% (lần 2/3) -> đóng van, thử lại sau 60s","mode":"AUTO","state":"IDLE","up":158}
+[t=  158.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 60s] | NET=MQTT OK
+@@PUB 158.8	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":158,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":2,"fillLock":false,"fillRetryS":60,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":158}
+[t=  160.8] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 57s] | NET=MQTT OK
+@@PUB 162.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":162}
+[t=  162.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 55s] | NET=MQTT OK
+[t=  164.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 53s] | NET=MQTT OK
+[t=  166.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 51s] | NET=MQTT OK
+@@PUB 167.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":167}
+[t=  168.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 49s] | NET=MQTT OK
+[t=  170.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 47s] | NET=MQTT OK
+@@PUB 172.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":172}
+[t=  172.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 45s] | NET=MQTT OK
+[t=  174.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 43s] | NET=MQTT OK
+[t=  176.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 41s] | NET=MQTT OK
+@@PUB 177.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":177}
+[t=  178.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 39s] | NET=MQTT OK
+[t=  180.9] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 37s] | NET=MQTT OK
+@@PUB 182.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":182}
+[t=  183.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 35s] | NET=MQTT OK
+[t=  185.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 33s] | NET=MQTT OK
+[t=  187.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 31s] | NET=MQTT OK
+@@PUB 187.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":187}
+@@PUB 188.8	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":188,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":2,"fillLock":false,"fillRetryS":29,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":188}
+[t=  189.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 29s] | NET=MQTT OK
+[t=  191.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 27s] | NET=MQTT OK
+@@PUB 192.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":192}
+[t=  193.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 25s] | NET=MQTT OK
+[t=  195.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 23s] | NET=MQTT OK
+[t=  197.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 21s] | NET=MQTT OK
+@@PUB 197.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":197}
+[t=  199.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 19s] | NET=MQTT OK
+[t=  201.0] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 17s] | NET=MQTT OK
+@@PUB 202.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":202}
+[t=  203.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 15s] | NET=MQTT OK
+[t=  205.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 13s] | NET=MQTT OK
+[t=  207.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 11s] | NET=MQTT OK
+@@PUB 207.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":207}
+[t=  209.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 9s] | NET=MQTT OK
+[t=  211.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 7s] | NET=MQTT OK
+@@PUB 212.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":212}
+[t=  213.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 5s] | NET=MQTT OK
+[t=  215.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 3s] | NET=MQTT OK
+[t=  217.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 hỏng 2/3, thử lại sau 1s] | NET=MQTT OK
+@@PUB 217.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":217}
+@@PUB 218.8	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":218,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":2,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":218}
+[t=  219.1] [R3][E1] Thử mở van cấp lại (đã hỏng 2/3 lần)
+@@PUB 219.1	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_ON","level":"info","msg":"[R3][E1] Thử mở van cấp lại (đã hỏng 2/3 lần)","mode":"AUTO","state":"IDLE","up":219}
+[t=  219.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 219.1	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":true,"stateSec":219,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":2,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":219}
+[t=  221.1] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 222.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":222}
+[t=  223.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  225.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  227.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 227.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":227}
+[t=  229.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  231.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 232.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":232}
+[t=  233.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  235.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  237.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 237.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":237}
+[t=  239.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  241.2] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 242.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":242}
+[t=  243.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  245.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  247.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 247.5	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":247}
+@@PUB 249.1	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":true,"stateSec":249,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":2,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":249}
+[t=  249.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  251.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 252.5	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":252}
+[t=  253.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  255.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  257.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 257.5	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":257}
+[t=  259.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  261.3] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 262.5	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":262}
+[t=  263.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+[t=  265.4] [E1] Mở van cấp 45s mà bồn tăng 0.0% <  2% (lần 3/3) -> đóng van, KHÓA châm bồn
+@@PUB 265.4	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_OFF","level":"info","msg":"[E1] Mở van cấp 45s mà bồn tăng 0.0% <  2% (lần 3/3) -> đóng van, KHÓA châm bồn","mode":"AUTO","state":"IDLE","up":265}
+@@PUB 265.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":265}
+[t=  265.4] [ALERT] FILL_LOCK: Cấp nước hỏng 3 lần liền – khóa van cấp, cần kiểm tra nguồn nước
+@@PUB 265.4	0	phunsuong07/nhom07/garden01/event	{"type":"ALERT","code":"FILL_LOCK","level":"critical","msg":"Cấp nước hỏng 3 lần liền – khóa van cấp, cần kiểm tra nguồn nước","mode":"AUTO","state":"IDLE","up":265}
+[t=  265.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 KHÓA CẤP] | NET=MQTT OK
+@@PUB 265.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":265}
+@@PUB 265.4	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":265,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":3,"fillLock":true,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":265}
+[t=  267.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 KHÓA CẤP] | NET=MQTT OK
+[t=  269.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=OFF [E1 KHÓA CẤP] | NET=MQTT OK
+@@PUB 270.3	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":270}
+[t=  271.0] [SUB] phunsuong07/nhom07/garden01/cmd {"id":"t7","cmd":"fillreset"}
+[t=  271.0] [E1] Xóa lỗi cấp nước: lệnh mở khóa
+[t=  271.0] [CMD][MQTT] [E1] Đã mở khóa châm bồn
+@@PUB 271.0	0	phunsuong07/nhom07/garden01/cmd/ack	{"id":"t7","cmd":"fillreset","value":"","ok":true,"msg":"[E1] Đã mở khóa châm bồn","mode":"AUTO","state":"IDLE"}
+@@PUB 271.0	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":false,"stateSec":271,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":271}
+@@PUB 271.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":271}
+[t=  271.4] [ALERT] FILL_NO_FLOW: Hết lỗi cấp nước (nước đã vào bồn hoặc đã mở khóa)
+@@PUB 271.4	0	phunsuong07/nhom07/garden01/event	{"type":"ALERT_CLEAR","code":"FILL_NO_FLOW","level":"info","msg":"Hết lỗi cấp nước (nước đã vào bồn hoặc đã mở khóa)","mode":"AUTO","state":"IDLE","up":271}
+[t=  271.4] [ALERT] FILL_LOCK: Đã mở khóa châm bồn
+@@PUB 271.4	0	phunsuong07/nhom07/garden01/event	{"type":"ALERT_CLEAR","code":"FILL_LOCK","level":"info","msg":"Đã mở khóa châm bồn","mode":"AUTO","state":"IDLE","up":271}
+[t=  271.4] [R3] Mực nước thấp -> mở van cấp
+@@PUB 271.4	0	phunsuong07/nhom07/garden01/event	{"type":"ACTUATOR","code":"FILL_ON","level":"info","msg":"[R3] Mực nước thấp -> mở van cấp","mode":"AUTO","state":"IDLE","up":271}
+[t=  271.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK
+@@PUB 271.4	0	phunsuong07/nhom07/garden01/telemetry	{"temp":28,"hum":45,"rainAo":3500,"raining":false,"level":25,"dist":80,"dhtOk":true,"levelOk":true,"up":271}
+@@PUB 271.4	1	phunsuong07/nhom07/garden01/state	{"mode":"AUTO","state":"IDLE","pump":false,"fill":true,"stateSec":271,"rainLockS":0,"sprayLv":0,"sprayLim":false,"sprayS":30,"pauseS":15,"manualLeftS":-1,"hold":false,"fillFails":0,"fillLock":false,"fillRetryS":0,"rainSensorOk":true,"rssi":-52,"reconnects":0,"up":271}
+[t=  273.4] [AUTO|IDLE] T=28.0°C H=45.0% | Mưa: AO=3500 DO=KHÔ -> KHÔNG MƯA | Bồn=25% (d=80.0cm) | Bơm=OFF VanCấp=ON | NET=MQTT OK

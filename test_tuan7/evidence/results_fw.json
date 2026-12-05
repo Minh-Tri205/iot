@@ -1,0 +1,210 @@
+[
+ {
+  "id": "R9a",
+  "group": "R9 Mức phun",
+  "steps": "DHT22 33 °C / 40 %",
+  "expect": "Phun mức 1: 15 s phun, 20 s nghỉ",
+  "actual": "Mức 1: phun 16s, nghỉ 20s | IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s)",
+  "ok": true
+ },
+ {
+  "id": "R9b",
+  "group": "R9 Mức phun",
+  "steps": "DHT22 36 °C / 40 %",
+  "expect": "Phun mức 2: 30 s phun, 15 s nghỉ",
+  "actual": "Mức 2: phun 30s, nghỉ 16s; Nhiệt tăng lên 36.0°C -> nâng R9 mức 2: phun 30s/nghỉ 15s | IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s)",
+  "ok": true
+ },
+ {
+  "id": "R9c",
+  "group": "R9 Mức phun",
+  "steps": "DHT22 39 °C / 40 %",
+  "expect": "Phun mức 3: 40 s phun, 10 s nghỉ",
+  "actual": "Mức 3: phun 40s, nghỉ 10s; Nhiệt tăng lên 39.0°C -> nâng R9 mức 3: phun 40s/nghỉ 10s | IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)",
+  "ok": true
+ },
+ {
+  "id": "R9d",
+  "group": "R9 Mức phun",
+  "steps": "33 °C bắt đầu phun mức 1, sau 6 s kéo DHT22 lên 39 °C",
+  "expect": "Nâng lên mức 3 giữa đợt (SPRAY_LEVEL_UP), đợt kéo dài 40 s",
+  "actual": "t=22s SPRAY_LEVEL_UP: Nhiệt tăng lên 39.0°C -> nâng R9 mức 3: phun 40s/nghỉ 10s; đợt kéo dài 40s",
+  "ok": true
+ },
+ {
+  "id": "R9e",
+  "group": "R9 Mức phun",
+  "steps": "Đang phun mức 3 (39 °C), hạ DHT22 xuống 29 °C",
+  "expect": "Dừng ngay theo R1 (đã mát), không chờ hết đợt",
+  "actual": "SPRAYING -> IDLE (R1: đã mát)",
+  "ok": true
+ },
+ {
+  "id": "R10a",
+  "group": "R10 Tiết kiệm nước",
+  "steps": "HC-SR04 78 cm (bồn 27,5 %), DHT22 39 °C / 40 %",
+  "expect": "Chỉ phun mức 1 (15 s), log ghi R10 bồn < 30 %",
+  "actual": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s, R10 bồn < 30% nên hạ về mức 1)",
+  "ok": true
+ },
+ {
+  "id": "R10b",
+  "group": "R10 Tiết kiệm nước",
+  "steps": "Như R10a; trong lúc nghỉ kéo HC-SR04 lên 50 cm (62,5 %)",
+  "expect": "Đợt sau phun lại mức 3",
+  "actual": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s, R10 bồn < 30% nên hạ về mức 1) || IDLE -> SPRAYING (R1: nóng và khô; R9 mức 3: phun 40s/nghỉ 10s)",
+  "ok": true
+ },
+ {
+  "id": "R11a",
+  "group": "R11 Lệnh tay có thời hạn",
+  "steps": "Gửi {\"cmd\":\"spray\",\"value\":\"on\"} rồi để yên 130 s",
+  "expect": "Bơm tự tắt sau 60 s (MANUAL_SPRAY_TIMEOUT), sau 120 s tự về AUTO (MANUAL_TIMEOUT)",
+  "actual": "ACK: Bật phun (bơm ON, tự tắt sau 60s) (tự về AUTO sau 120s) | sau 60s: [R11] Bơm chạy ở chế độ tay quá 60s -> tự tắt | sau 121s: [R11] 120s không có lệnh tay mới -> tự về AUTO",
+  "ok": true
+ },
+ {
+  "id": "R11b",
+  "group": "R11 Lệnh tay có thời hạn",
+  "steps": "Gửi {\"cmd\":\"spray\",\"value\":\"off\",\"hold\":true} (như luật R5 ban đêm), chờ 200 s",
+  "expect": "Giữ MANUAL, không tự về AUTO",
+  "actual": "ACK: Dừng phun (bơm OFF) (giữ MANUAL) | sau 200 s: mode=MANUAL, hold=True, không tự về AUTO",
+  "ok": true
+ },
+ {
+  "id": "R11c",
+  "group": "R11 Lệnh tay có thời hạn",
+  "steps": "Gửi lệnh MANUAL, sau 100 s gửi lệnh đóng van cấp",
+  "expect": "Đồng hồ đếm lại: về AUTO 120 s sau lệnh thứ 2",
+  "actual": "Lệnh 2 lúc t=106s, về AUTO lúc t=227s (sau 121s)",
+  "ok": true
+ },
+ {
+  "id": "R11d",
+  "group": "R11 Lệnh tay có thời hạn",
+  "steps": "AUTO đang phun mức 3 (39 °C) thì gửi mode=manual",
+  "expect": "Bơm không chạy mãi: tự tắt sau 60 s kể từ lúc bật (V4.1 bơm chạy không dừng)",
+  "actual": "Bơm bật lúc t=8s, t=68s MANUAL_SPRAY_TIMEOUT: [R11] Bơm chạy ở chế độ tay quá 60s -> tự tắt",
+  "ok": true
+ },
+ {
+  "id": "E1a",
+  "group": "E1 Mất nước cấp",
+  "steps": "HC-SR04 80 cm (bồn 25 %), không kéo lại (giả lập mất nước máy), chờ 270 s",
+  "expect": "R3 mở van; sau 45 s không lên ≥ 2 % thì đóng + FILL_NO_FLOW; thử lại sau 60 s; hỏng 3 lần → FILL_LOCK (critical)",
+  "actual": "Mở van 3 lần, đóng do E1 3 lần; t=52s FILL_NO_FLOW: Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại; t=265s FILL_LOCK: Cấp nước hỏng 3 lần liền – khóa van cấp, cần kiểm tra nguồn nước",
+  "ok": true
+ },
+ {
+  "id": "E1b",
+  "group": "E1 Mất nước cấp",
+  "steps": "Bồn 25 %, nước vào đều (≈ 0,6 %/s) – cấp nước bình thường",
+  "expect": "Không báo nhầm FILL_NO_FLOW; đầy 90 % thì R3 đóng van",
+  "actual": "Không cảnh báo E1; t=111s FILL_OFF: [R3] Bồn đầy -> đóng van cấp",
+  "ok": true
+ },
+ {
+  "id": "E1c",
+  "group": "E1 Mất nước cấp",
+  "steps": "Như E1a nhưng sau lần hỏng 1, nước máy có lại (nước vào khi thử lại)",
+  "expect": "Lần thử lại thành công → ALERT_CLEAR FILL_NO_FLOW",
+  "actual": "t=52s FILL_NO_FLOW: Mở van cấp mà bồn không lên nước – đã đóng van, sẽ thử lại → t=117s FILL_NO_FLOW: Hết lỗi cấp nước (nước đã vào bồn hoặc đã mở khóa)",
+  "ok": true
+ },
+ {
+  "id": "E1d",
+  "group": "E1 Mất nước cấp",
+  "steps": "Sau E1a (đã FILL_LOCK) gửi {\"cmd\":\"fill\",\"value\":\"on\"} (kiểm tra xong, mở tay)",
+  "expect": "Mở khóa: ALERT_CLEAR FILL_LOCK, van cấp mở lại",
+  "actual": "ACK: [E1] Mở khóa châm bồn, van cấp ON (tự về AUTO sau 120s) | t=271s FILL_LOCK: Đã mở khóa châm bồn",
+  "ok": true
+ },
+ {
+  "id": "E1e",
+  "group": "E1 Mất nước cấp",
+  "steps": "Sau FILL_LOCK gửi {\"cmd\":\"fillreset\"}",
+  "expect": "Mở khóa, AUTO tự châm lại theo R3",
+  "actual": "ACK: [E1] Đã mở khóa châm bồn | t=271s FILL_LOCK: Đã mở khóa châm bồn",
+  "ok": true
+ },
+ {
+  "id": "E3a",
+  "group": "E3 Cảm biến mưa lệch",
+  "steps": "Biến trở mưa để khô (AO 3500), gạt công tắc DO sang ướt, 36 °C / 40 %; sau 40 s gạt lại",
+  "expect": "R2 dừng phun; sau 30 s cảnh báo RAIN_SENSOR; gạt lại → hết cảnh báo; suốt thời gian không phun",
+  "actual": "t=8s RAIN: Có mưa – dừng phun; sau 28s RAIN_SENSOR; t=46s RAIN_SENSOR: Cảm biến mưa DO và AO khớp trở lại; không phun",
+  "ok": true
+ },
+ {
+  "id": "E3b",
+  "group": "E3 Cảm biến mưa lệch",
+  "steps": "Biến trở mưa vặn rất ướt (AO 800), công tắc DO để khô, chờ 40 s",
+  "expect": "Cảnh báo RAIN_SENSOR sau 30 s",
+  "actual": "t=36s RAIN_SENSOR: Cảm biến mưa DO và AO báo trái nhau – tạm coi là có mưa",
+  "ok": true
+ },
+ {
+  "id": "E3c",
+  "group": "E3 Cảm biến mưa lệch",
+  "steps": "Mưa thật: AO 800 và DO ướt cùng lúc, chờ 60 s",
+  "expect": "Chỉ có cảnh báo RAIN, KHÔNG báo nhầm RAIN_SENSOR",
+  "actual": "t=8s RAIN: Có mưa – dừng phun; không có RAIN_SENSOR",
+  "ok": true
+ },
+ {
+  "id": "REG1",
+  "group": "Hồi quy R1–R2",
+  "steps": "36 °C / 40 % đang phun, vặn mưa (AO 800 + DO ướt) 10 s rồi tạnh",
+  "expect": "SPRAYING → RAIN_LOCK, tạnh 30 s → IDLE rồi phun lại",
+  "actual": "IDLE -> SPRAYING → SPRAYING -> RAIN_LOCK → RAIN_LOCK -> IDLE → IDLE -> SPRAYING",
+  "ok": true
+ },
+ {
+  "id": "REG2",
+  "group": "Hồi quy R4",
+  "steps": "HC-SR04 95 cm (bồn 6 %), gửi spray=on",
+  "expect": "ESP32 từ chối [R4] bồn cạn, có cảnh báo TANK_DRY",
+  "actual": "[R4] Bồn cạn hoặc cảm biến mực nước lỗi – không bật phun",
+  "ok": true
+ },
+ {
+  "id": "REG3",
+  "group": "Hồi quy R4",
+  "steps": "Đang phun thì ngắt DHT22 (đọc lỗi) 10 s rồi nối lại",
+  "expect": "FAULT (dừng an toàn) → hết lỗi về IDLE",
+  "actual": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s) → SPRAYING -> FAULT (DHT22 lỗi) → FAULT -> IDLE (hết lỗi) → IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)",
+  "ok": true
+ },
+ {
+  "id": "REG4",
+  "group": "Hồi quy mạng",
+  "steps": "Gõ net0, kéo DHT22 36 °C / 40 % trong lúc mất mạng, 40 s sau gõ net1",
+  "expect": "Luật vẫn chạy tại thiết bị khi mất mạng; net1 → MQTT_RECONNECTED",
+  "actual": "Serial lúc mất mạng: [SM] IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s); t=50s MQTT_RECONNECTED: Kết nối MQTT, số lần kết nối lại: 1",
+  "ok": true
+ },
+ {
+  "id": "REG5",
+  "group": "Hồi quy R4",
+  "steps": "HC-SR04 22 cm (bồn 97,5 %), gửi fill=on",
+  "expect": "ESP32 từ chối [R4] bồn sắp tràn",
+  "actual": "[R4] Bồn sắp tràn – không mở van cấp",
+  "ok": true
+ },
+ {
+  "id": "R3h",
+  "group": "R3 khi MANUAL giữ",
+  "steps": "Gửi {\"cmd\":\"spray\",\"value\":\"off\",\"hold\":true} (như R5 ban đêm), rồi kéo HC-SR04 80 cm (25 %)",
+  "expect": "Vẫn MANUAL giữ nhưng R3 tự mở van cấp (V4.1: ban đêm bồn không tự châm)",
+  "actual": "t=8s FILL_ON: [R3] Mực nước thấp -> mở van cấp; mode=MANUAL hold=True",
+  "ok": true
+ },
+ {
+  "id": "R3m",
+  "group": "R3 khi MANUAL giữ",
+  "steps": "Gửi mode=manual (người bấm, không giữ), rồi kéo HC-SR04 80 cm",
+  "expect": "R3 KHÔNG tự mở van (MANUAL do người bấm)",
+  "actual": "Không tự mở van – người vận hành tự điều khiển",
+  "ok": true
+ }
+]

@@ -1,0 +1,131 @@
+[
+ {
+  "time": "2026-11-21 10:53:26",
+  "type": "ALERT_CLEAR",
+  "code": "DEVICE_OFFLINE",
+  "level": "info",
+  "source": "device",
+  "msg": "Thiết bị online"
+ },
+ {
+  "time": "2026-11-21 10:53:26",
+  "type": "NET",
+  "code": "MQTT_CONNECTED",
+  "level": "info",
+  "source": "device",
+  "msg": "Kết nối MQTT, số lần kết nối lại: 0"
+ },
+ {
+  "time": "2026-11-21 10:53:28",
+  "type": "RULE",
+  "code": "DAILY_REPORT",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Báo cáo ngày: phun 0 s (0% hạn mức), 0 đợt, 0 cảnh báo → 1 chat"
+ },
+ {
+  "time": "2026-11-21 10:53:42",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 1: phun 15s/nghỉ 20s)"
+ },
+ {
+  "time": "2026-11-21 10:53:44",
+  "type": "RULE",
+  "code": "SPRAY_LEVEL_UP",
+  "level": "info",
+  "source": "device",
+  "msg": "Nhiệt tăng lên 36.0°C -> nâng R9 mức 2: phun 30s/nghỉ 15s"
+ },
+ {
+  "time": "2026-11-21 10:54:12",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "SPRAYING -> PAUSE (R9: hết thời gian phun của mức)"
+ },
+ {
+  "time": "2026-11-21 10:54:28",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "PAUSE -> IDLE (R9: hết thời gian nghỉ của mức)"
+ },
+ {
+  "time": "2026-11-21 10:54:30",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "IDLE -> SPRAYING (R1: nóng và khô; R9 mức 2: phun 30s/nghỉ 15s)"
+ },
+ {
+  "time": "2026-11-21 10:55:00",
+  "type": "STATE",
+  "code": "STATE_CHANGE",
+  "level": "info",
+  "source": "device",
+  "msg": "SPRAYING -> PAUSE (R9: hết thời gian phun của mức)"
+ },
+ {
+  "time": "2026-11-21 10:55:00",
+  "type": "ALERT",
+  "code": "DAILY_LIMIT",
+  "level": "warning",
+  "source": "node-red",
+  "msg": "Đã phun 60s, vượt hạn mức 60s/ngày – khóa phun đến hết ngày"
+ },
+ {
+  "time": "2026-11-21 10:55:00",
+  "type": "CMD",
+  "code": "spray=off",
+  "level": "info",
+  "source": "R6",
+  "msg": "Gửi lệnh spray=off (giữ MANUAL)"
+ },
+ {
+  "time": "2026-11-21 10:55:00",
+  "type": "ACK",
+  "code": "spray=off",
+  "level": "info",
+  "source": "R6",
+  "msg": "OK: Dừng phun (bơm OFF) (giữ MANUAL) (độ trễ 44 ms)",
+  "latencyMs": 44
+ },
+ {
+  "time": "2026-11-21 10:55:04",
+  "type": "ALERT",
+  "code": "RAIN",
+  "level": "warning",
+  "source": "device",
+  "msg": "Có mưa – dừng phun"
+ },
+ {
+  "time": "2026-11-21 10:55:14",
+  "type": "ALERT_CLEAR",
+  "code": "RAIN",
+  "level": "info",
+  "source": "device",
+  "msg": "Tạnh mưa"
+ },
+ {
+  "time": "2026-11-21 10:57:16",
+  "type": "RULE",
+  "code": "DAILY_REPORT",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Báo cáo ngày: phun 1 ph 0 s (100% hạn mức), 2 đợt, 2 cảnh báo → 1 chat (theo yêu cầu /baocao)"
+ },
+ {
+  "time": "2026-11-21 10:57:16",
+  "type": "RULE",
+  "code": "DAILY_REPORT",
+  "level": "info",
+  "source": "node-red",
+  "msg": "Báo cáo ngày: phun 1 ph 0 s (100% hạn mức), 2 đợt, 2 cảnh báo → 1 chat (nút demo)"
+ }
+]

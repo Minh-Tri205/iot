@@ -1,0 +1,19 @@
+--- 10:53:26 → chat 111111111
+✅ <b>Hết cảnh báo thiết bị offline</b>
+Thiết bị online
+🕒 2026-11-21 10:53:26
+
+--- 10:53:41 → chat 111111111
+🚨 <b>NGHI VAN CẤP KẸT MỞ</b>
+Nghi van cấp kẹt mở: bồn tăng 5.0% trong 60s khi van cấp đã đóng và bơm tắt
+
+Số đo gần nhất: 🌡 28,0 °C · 💧 45 % · 🛢 bồn 80 %
+👉 Van cấp đã được lệnh đóng mà nước vẫn vào bồn – khóa van tay ngay để tránh tràn.
+Gõ /xacnhan khi đã biết để dừng nhắc lại.
+🕒 2026-11-21 10:53:41
+
+--- 10:54:36 → chat 111111111
+✅ <b>Hết cảnh báo van cấp kẹt mở</b>
+Mực nước không còn tăng khi van cấp đóng
+🕒 2026-11-21 10:54:36
+
