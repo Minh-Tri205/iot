@@ -1,0 +1,5 @@
+# Thư viện cho Wokwi web (tab Library Manager)
+DHT sensor library
+Adafruit Unified Sensor
+PubSubClient
+ArduinoJson
